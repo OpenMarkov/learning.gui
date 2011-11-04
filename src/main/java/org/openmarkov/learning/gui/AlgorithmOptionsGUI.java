@@ -1,0 +1,33 @@
+/*
+ * To change this template, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package org.openmarkov.learning.gui;
+
+
+/**
+ * This abstract class represents the dialog that shows the user the options
+ * and parameters of each learning algorithm.
+ * @author joliva
+ */
+public abstract class AlgorithmOptionsGUI extends javax.swing.JDialog{
+    
+	/**
+     * Messages string resource.
+     */
+    static StringResource stringResource = 
+    		StringResourceLoader.getUniqueInstance().getBundleMessages();
+    
+    /**
+     * Dialog that shows the user the options and parameters of each learning 
+     * algorithm.
+     * @param parent
+     * @param modal
+     */
+    public AlgorithmOptionsGUI(java.awt.Frame parent, boolean modal){
+        super(parent, modal);
+    }
+    
+    public abstract String getOptionsString();
+    
+}
