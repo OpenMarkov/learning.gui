@@ -13,6 +13,8 @@ package org.openmarkov.learning.gui;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
+import org.openmarkov.core.learning.LearningManager;
+
 /**
  * This abstract class represents the dialog that shows the user the options
  * and parameters of the PC algorithm.
@@ -23,8 +25,7 @@ public class PCOptionsGUI extends AlgorithmOptionsGUI {
     private static PCOptionsGUI aPCOptionsGUI = null;
     
     //Default values for Metric and alpha parameter and degree of accuracy
-    private static String independenceTester = LearningMain.
-    	independenceTesters[0];
+    private static String independenceTester = LearningManager.independenceTesters[0];
     private static String degreeOfAccuracy = "0.95";
     private static String alphaParameter = "0.5";
             
@@ -68,7 +69,7 @@ public class PCOptionsGUI extends AlgorithmOptionsGUI {
 
         testerLabel.setText("Test de independencia:");
 
-        testerComboBox.setModel(new javax.swing.DefaultComboBoxModel(LearningMain.independenceTesters));
+        testerComboBox.setModel(new javax.swing.DefaultComboBoxModel(LearningManager.independenceTesters));
 
         alphaText.setText("0.5");
 
