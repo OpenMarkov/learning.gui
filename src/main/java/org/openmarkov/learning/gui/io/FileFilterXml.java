@@ -7,7 +7,8 @@ package org.openmarkov.learning.gui.io;
 
 import java.io.File;
 
-import openmarkov.gui.localize.*;
+import org.openmarkov.core.gui.localize.StringResource;
+import org.openmarkov.core.gui.localize.StringResourceLoader;
 
 /**
  * Class that filter only the files that contain Xml nets.

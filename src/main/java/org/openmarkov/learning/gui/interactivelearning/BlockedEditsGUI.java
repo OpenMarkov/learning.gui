@@ -13,6 +13,8 @@ package org.openmarkov.learning.gui.interactivelearning;
 
 import java.util.ArrayList;
 
+import org.openmarkov.core.gui.localize.StringResource;
+import org.openmarkov.core.gui.localize.StringResourceLoader;
 import org.openmarkov.core.learning.editionsgenerator.EditAndScorePair;
 
 /**

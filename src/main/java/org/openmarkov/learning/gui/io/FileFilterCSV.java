@@ -2,10 +2,8 @@ package org.openmarkov.learning.gui.io;
 
 import java.io.File;
 
-import org.openmarkov.learning.gui.io.FileFilterBasic;
-
-import openmarkov.gui.localize.StringResource;
-import openmarkov.gui.localize.StringResourceLoader;
+import org.openmarkov.core.gui.localize.StringResource;
+import org.openmarkov.core.gui.localize.StringResourceLoader;
 
 
 public class FileFilterCSV extends FileFilterBasic {

@@ -1,5 +1,5 @@
 /*
- * NewLearningGUI.java
+ * LearningGUI.java
  *
  * Created on 5 de junio de 2008, 19:59
  */
@@ -11,6 +11,7 @@ import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -26,10 +27,23 @@ import javax.swing.SpinnerNumberModel;
 import javax.swing.UIManager;
 import javax.swing.UnsupportedLookAndFeelException;
 
+import org.apache.commons.io.FilenameUtils;
 import org.openmarkov.core.exception.ConstraintViolationException;
-import org.openmarkov.core.exception.NotEnoughMemoryException;
+import org.openmarkov.core.exception.InvalidStateException;
 import org.openmarkov.core.exception.ProbNodeNotFoundException;
+import org.openmarkov.core.gui.configuration.OpenMarkovPreferences;
+import org.openmarkov.core.gui.dialog.io.FileChooser;
+import org.openmarkov.core.gui.dialog.io.FileFilterPGMX;
+import org.openmarkov.core.gui.dialog.io.NetsIO;
+import org.openmarkov.core.gui.loader.element.OpenMarkovLogoIcon;
+import org.openmarkov.core.gui.localize.StringResource;
+import org.openmarkov.core.gui.localize.StringResourceLoader;
+import org.openmarkov.core.gui.plugin.ToolPlugin;
+import org.openmarkov.core.gui.window.MainPanel;
+import org.openmarkov.core.gui.window.edition.NetworkPanel;
 import org.openmarkov.core.learning.LearningManager;
+import org.openmarkov.core.learning.io.CaseDatabaseReader;
+import org.openmarkov.core.learning.io.CaseDatabaseWriter;
 import org.openmarkov.core.learning.preprocess.AbsentValues;
 import org.openmarkov.core.learning.preprocess.Discretization;
 import org.openmarkov.core.learning.util.ModelNetUse;
@@ -37,14 +51,19 @@ import org.openmarkov.core.model.network.NodeType;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.VariableType;
-import org.openmarkov.core.model.network.constraint.compound.BNConstraint;
+import org.openmarkov.core.model.network.type.BayesianNetworkType;
 import org.openmarkov.learning.gui.interactivelearning.InteractiveLearningGUI;
-import org.openmarkov.learning.gui.io.DataBaseIO;
 import org.openmarkov.learning.gui.io.FileFilterArff;
 import org.openmarkov.learning.gui.io.FileFilterDbc;
 import org.openmarkov.learning.gui.io.FileFilterElv;
 import org.openmarkov.learning.gui.io.FileFilterXls;
 import org.openmarkov.learning.gui.io.FileFilterXml;
+import org.openmarkov.learning.io.ArffDataBaseIO;
+import org.openmarkov.learning.io.CSVDataBaseIO;
+import org.openmarkov.learning.io.DatabaseReaderFactory;
+import org.openmarkov.learning.io.DatabaseWriterFactory;
+import org.openmarkov.learning.io.ElviraDataBaseIO;
+import org.openmarkov.learning.io.ExcelDataBaseIO;
 
 /** GUI to the learning option
  * @author joliva
@@ -53,8 +72,9 @@ import org.openmarkov.learning.gui.io.FileFilterXml;
  * @version 1.0
  * @since OpenMarkov 1.0 */
 @SuppressWarnings("serial")
+@ToolPlugin( name="Learning", command="Tools.Learning")
 public class LearningGUI extends javax.swing.JDialog {
-	
+    
     private static ProbNet probNet;
     private static ProbNet oldProbNet;
     
@@ -64,13 +84,11 @@ public class LearningGUI extends javax.swing.JDialog {
     
     private static boolean[] isNumeric;
     
-    private static int fileType = -1;
-    
     private static String sourcePath = null;
     private static String filePath = null;
     private static String fileName = null;
     
-    private static LearningGUI aLearningGUI = null;
+//    private static LearningGUI aLearningGUI = null;
     
     /**
      * Directory where the dialog box searches the files.
@@ -98,39 +116,39 @@ public class LearningGUI extends javax.swing.JDialog {
 	 * @param parent the parent for the LearningGUI frame
 	 * @return anAboutBox dialog
 	 */
-	public static LearningGUI getUniqueInstance(JFrame parent) {
-		
-		if (aLearningGUI == null) { // singleton
-			aLearningGUI = new LearningGUI(parent);
-		}
-		/* The dialog is already created but not visible. We have to
-		 * reload the data and model network because they could have 
-		 * been changed.
-		 */
-		else { 
-			if (caseFileChooser.getSelectedFile() != null){
-				if (caseFileChooser.getSelectedFile().isFile()){
-					loadCaseFile();
-				}
-				else {
-					caseFileChooser.setSelectedFile(null);
-					caseFileTextPane.setText("");
-					JOptionPane.showMessageDialog(
-							null, "No se ha podido encontrar " +
-									"el archivo abierto anteriormente: " +
-									caseFileChooser.getSelectedFile().getName(),
-							stringResource.getString("ErrorWindow.Title.Label"),
-							JOptionPane.ERROR_MESSAGE);
-				}
-			}
-			if (((fromArchiveRadioButton.isSelected()) && 
-					(modelNetFileChooser.getSelectedFile() != null)) ||
-					(fromCarmenRadioButton.isSelected()))
-					loadModelNet();
-			aLearningGUI.setVisible(true);
-		}
-		return aLearningGUI;
-	}
+//	public static LearningGUI getUniqueInstance(JFrame parent) {
+//		
+//		if (aLearningGUI == null) { // singleton
+//			aLearningGUI = new LearningGUI(parent);
+//		}
+//		/* The dialog is already created but not visible. We have to
+//		 * reload the data and model network because they could have 
+//		 * been changed.
+//		 */
+//		else { 
+//			if (caseFileChooser.getSelectedFile() != null){
+//				if (caseFileChooser.getSelectedFile().isFile()){
+//					loadCaseFile();
+//				}
+//				else {
+//					caseFileChooser.setSelectedFile(null);
+//					caseFileTextPane.setText("");
+//					JOptionPane.showMessageDialog(
+//							null, "No se ha podido encontrar " +
+//									"el archivo abierto anteriormente: " +
+//									caseFileChooser.getSelectedFile().getName(),
+//							stringResource.getString("ErrorWindow.Title.Label"),
+//							JOptionPane.ERROR_MESSAGE);
+//				}
+//			}
+//			if (((fromArchiveRadioButton.isSelected()) && 
+//					(modelNetFileChooser.getSelectedFile() != null)) ||
+//					(fromCarmenRadioButton.isSelected()))
+//					loadModelNet();
+//			aLearningGUI.setVisible(true);
+//		}
+//		return aLearningGUI;
+//	}
     
     
     /** Creates new form NewLearningGUI */
@@ -180,7 +198,6 @@ public class LearningGUI extends javax.swing.JDialog {
         variablesButtonGroup.add(selectedVariablesRadioButton);
         variablesButtonGroup.add(modelNetVariablesRadioButton);
         setVisible(true);
-        aLearningGUI = this;
     }
     
     private static void loadModelNet(){
@@ -1074,9 +1091,8 @@ public class LearningGUI extends javax.swing.JDialog {
     private static void loadCaseFile(){
     	String path = caseFileChooser.getSelectedFile().getAbsolutePath();
         if ((path != null) && (!path.equals(""))){
-            fileType = DataBaseIO.getFileType(caseFileChooser.
-                    getSelectedFile().getName());
-            if(fileType == -1){
+            CaseDatabaseReader reader = DatabaseReaderFactory.getReader (FilenameUtils.getExtension (path)); 
+            if(reader == null){
             	JOptionPane.showMessageDialog(
     					null, "El formato del fichero de datos no " +
                         "es " + "correcto.\nLos formatos admitidos son: " +
@@ -1099,7 +1115,7 @@ public class LearningGUI extends javax.swing.JDialog {
                 try {
                     //Load the database
                     if (sourcePath != null) {
-                        probNet = DataBaseIO.openDataBaseFile(sourcePath);
+                        cases = reader.load(sourcePath, probNet);
                         oldProbNet = probNet.copy();
                         oldProbNet.additionalProperties = probNet.additionalProperties;
                         setVariables();
@@ -1130,10 +1146,13 @@ public class LearningGUI extends javax.swing.JDialog {
                         noModelNetRadioButton.setSelected(true);
                         modelNet = null;
                     }
-                } catch (NotEnoughMemoryException ex) {
+                } catch (InvalidStateException ex) {
                     Logger.getLogger(LearningGUI.class.getName()).log
                             (Level.SEVERE, null, ex);
-                } 
+                } catch (IOException ex) {
+                    Logger.getLogger(LearningGUI.class.getName()).log
+                            (Level.SEVERE, null, ex);
+                }                 
             }
         }
         else
@@ -1251,9 +1270,8 @@ public class LearningGUI extends javax.swing.JDialog {
             String path = savePreprocessFileChooser.getSelectedFile().
                     getAbsolutePath();
             if ((path != null) && (!path.equals(""))){
-                fileType = DataBaseIO.getFileType(savePreprocessFileChooser.
-                        getSelectedFile().getName());
-                if(fileType == -1){
+                CaseDatabaseWriter writer = DatabaseWriterFactory.getWriter (FilenameUtils.getExtension (path));
+                if(writer == null){
                 	JOptionPane.showMessageDialog(
         					null, "El formato del fichero de datos no " +
                             "es " + "correcto.\nLos formatos admitidos son: " +
@@ -1269,7 +1287,7 @@ public class LearningGUI extends javax.swing.JDialog {
                         probNet.additionalProperties = oldProbNet.additionalProperties;
                         probNet = AbsentValues.preprocess(getSelectedVariables()
                                 , selectedPreprocessOptions, probNet,
-                                DataBaseIO.getCases());
+                                cases);
                         if (probNet == null) {
                         	JOptionPane.showMessageDialog(
                 					null, "Ha de seleccionar las " +
@@ -1289,26 +1307,7 @@ public class LearningGUI extends javax.swing.JDialog {
 
                         cases = Discretization.getCases();
                         
-                        switch (fileType){
-                            case (DataBaseIO.ARFF):
-                                ArffDataBaseIO.writeArffDataBase(path, probNet,
-                                        cases);
-                                break;
-                            case (DataBaseIO.XLS):
-                                ExcelDataBaseIO.writeExcelDataBase(path,
-                                        probNet, cases);
-                                break;
-                            case (DataBaseIO.DBC):
-                                ElviraDataBaseIO.writeElviraDbc(path, probNet,
-                                        cases);
-                                break;
-                            case (DataBaseIO.CSV):
-                                CSVDataBaseIO.writeCSVDataBase(path, probNet,
-                                        cases);
-                                break;
-                            default:
-                                break;
-                        }
+                        writer.save(path, probNet, cases);
                     } catch (Exception ex) {
                         Logger.getLogger(LearningGUI.class.getName()).log(
                                 Level.SEVERE, null, ex);
@@ -1340,8 +1339,7 @@ public class LearningGUI extends javax.swing.JDialog {
                 probNet.additionalProperties = oldProbNet.additionalProperties;
                 try{
 	                probNet = AbsentValues.preprocess(getSelectedVariables(),
-	                        selectedPreprocessOptions, probNet, DataBaseIO.
-	                        getCases());
+	                        selectedPreprocessOptions, probNet, cases);
 	                if (probNet == null){
 	                	JOptionPane.showMessageDialog(
 	        					null, "Ha de seleccionar las variables" +
@@ -1376,29 +1374,32 @@ public class LearningGUI extends javax.swing.JDialog {
                 }
                 
                 /* force BNConstraint */
-                try{
-                    probNet.addConstraint(
-                    		BNConstraint.getUniqueInstance(), false);
-                } catch(ConstraintViolationException ex){}
-
+                try
+                {
+                    probNet.setNetworkType (BayesianNetworkType.getUniqueInstance ());
+                }
+                catch (ConstraintViolationException ex)
+                {
+                }
                 String algorithm = (String) algorithmComboBox.getSelectedItem();
                 //Initialize learningManager
                 LearningManager learningManager = new LearningManager(probNet, cases);
-                if(algorithm.equals(LearningManager.algorithms[0])){
-                	HillClimberOptionsGUI hillClimberOptions = 
-                			HillClimberOptionsGUI.getUniqueInstance(parent);
-                	learningManager.initHillClimberAlgorithm(algorithm, 
-                			hillClimberOptions.getMetric(), modelNet,
-                			modelNetUse, hillClimberOptions.getAlphaParameter());
-                }
-                else if(algorithm.equals(LearningManager.algorithms[1])){
-                	PCOptionsGUI pcOptions = 
-                			PCOptionsGUI.getUniqueInstance(parent);
-                	learningManager.initPCAlgorithm(algorithm, 
-                			pcOptions.getIndependenceTester(), pcOptions.
-                			getDegreeOfAccuracy(),modelNet, modelNetUse, 
-                			pcOptions.getAlphaParameter());
-                }
+                //TODO Make this dynamic
+//                if(algorithm.equals(LearningManager.algorithms[0])){
+//                	HillClimberOptionsGUI hillClimberOptions = 
+//                			HillClimberOptionsGUI.getUniqueInstance(parent);
+//                	learningManager.initHillClimberAlgorithm(algorithm, 
+//                			hillClimberOptions.getMetric(), modelNet,
+//                			modelNetUse, hillClimberOptions.getAlphaParameter());
+//                }
+//                else if(algorithm.equals(LearningManager.algorithms[1])){
+//                	PCOptionsGUI pcOptions = 
+//                			PCOptionsGUI.getUniqueInstance(parent);
+//                	learningManager.initPCAlgorithm(algorithm, 
+//                			pcOptions.getIndependenceTester(), pcOptions.
+//                			getDegreeOfAccuracy(),modelNet, modelNetUse, 
+//                			pcOptions.getAlphaParameter());
+//                }
 
                 
                 if (automaticLearningRadioButton.isSelected()){

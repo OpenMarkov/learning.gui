@@ -4,6 +4,9 @@
  */
 package org.openmarkov.learning.gui;
 
+import org.openmarkov.core.gui.localize.StringResource;
+import org.openmarkov.core.gui.localize.StringResourceLoader;
+
 
 /**
  * This abstract class represents the dialog that shows the user the options

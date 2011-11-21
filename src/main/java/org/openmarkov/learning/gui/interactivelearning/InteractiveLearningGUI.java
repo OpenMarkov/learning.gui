@@ -27,6 +27,8 @@ import org.openmarkov.core.exception.ConstraintViolationException;
 import org.openmarkov.core.exception.NonProjectablePotentialException;
 import org.openmarkov.core.exception.NotEnoughMemoryException;
 import org.openmarkov.core.exception.WrongCriterionException;
+import org.openmarkov.core.gui.localize.StringResource;
+import org.openmarkov.core.gui.localize.StringResourceLoader;
 import org.openmarkov.core.learning.LearningManager;
 import org.openmarkov.core.learning.editionsgenerator.EditAndScorePair;
 import org.openmarkov.learning.gui.interactivelearning.EditionsTable.EditSelectionListener;
