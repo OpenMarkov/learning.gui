@@ -42,6 +42,7 @@ import org.openmarkov.core.gui.plugin.ToolPlugin;
 import org.openmarkov.core.gui.window.MainPanel;
 import org.openmarkov.core.gui.window.edition.NetworkPanel;
 import org.openmarkov.core.learning.LearningManager;
+import org.openmarkov.core.learning.io.CaseDatabase;
 import org.openmarkov.core.learning.io.CaseDatabaseReader;
 import org.openmarkov.core.learning.io.CaseDatabaseWriter;
 import org.openmarkov.core.learning.preprocess.AbsentValues;
@@ -75,18 +76,18 @@ import org.openmarkov.learning.io.ExcelDataBaseIO;
 @ToolPlugin( name="Learning", command="Tools.Learning")
 public class LearningGUI extends javax.swing.JDialog {
     
-    private static ProbNet probNet;
-    private static ProbNet oldProbNet;
+    private ProbNet probNet;
+    private ProbNet oldProbNet;
     
-    private static ProbNet modelNet;
+    private ProbNet modelNet;
     
-    private static int[][] cases = null;
+    private int[][] cases = null;
     
-    private static boolean[] isNumeric;
+    private boolean[] isNumeric;
     
-    private static String sourcePath = null;
-    private static String filePath = null;
-    private static String fileName = null;
+    private String sourcePath = null;
+    private String filePath = null;
+    private String fileName = null;
     
 //    private static LearningGUI aLearningGUI = null;
     
@@ -98,7 +99,7 @@ public class LearningGUI extends javax.swing.JDialog {
     /**
      * Messages string resource.
      */
-    private static StringResource stringResource;
+    private StringResource stringResource;
     
     private JFrame parent;
     
@@ -200,7 +201,7 @@ public class LearningGUI extends javax.swing.JDialog {
         setVisible(true);
     }
     
-    private static void loadModelNet(){
+    private void loadModelNet(){
     	if(fromArchiveRadioButton.isSelected()){
             if ((filePath != null) && (!filePath.equals(""))){
                 modelNetTextPane.setText(fileName);
@@ -1088,7 +1089,7 @@ public class LearningGUI extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_loadCaseFileButtonActionPerformed
     
-    private static void loadCaseFile(){
+    private void loadCaseFile(){
     	String path = caseFileChooser.getSelectedFile().getAbsolutePath();
         if ((path != null) && (!path.equals(""))){
             CaseDatabaseReader reader = DatabaseReaderFactory.getReader (FilenameUtils.getExtension (path)); 
@@ -1115,7 +1116,9 @@ public class LearningGUI extends javax.swing.JDialog {
                 try {
                     //Load the database
                     if (sourcePath != null) {
-                        cases = reader.load(sourcePath, probNet);
+                        CaseDatabase database = reader.load(sourcePath);
+                        cases = database.getCases ();
+                        probNet = database.getProbNet ();
                         oldProbNet = probNet.copy();
                         oldProbNet.additionalProperties = probNet.additionalProperties;
                         setVariables();
@@ -1307,7 +1310,7 @@ public class LearningGUI extends javax.swing.JDialog {
 
                         cases = Discretization.getCases();
                         
-                        writer.save(path, probNet, cases);
+                        writer.save(path, new CaseDatabase(probNet, cases));
                     } catch (Exception ex) {
                         Logger.getLogger(LearningGUI.class.getName()).log(
                                 Level.SEVERE, null, ex);
@@ -1637,7 +1640,7 @@ private void algorithmComboBoxActionPerformed(java.awt.event.ActionEvent evt) {/
         numIntervalsPanel.removeAll();
     }
     
-    private static void setVariables(){
+    private void setVariables(){
         varSelectionPanel.removeAll();
         ausentValuesPanel.removeAll();
         discretizePanel.removeAll();
@@ -1776,25 +1779,25 @@ private void algorithmComboBoxActionPerformed(java.awt.event.ActionEvent evt) {/
     private javax.swing.JLabel AlgorithmLabel;
     private javax.swing.JRadioButton InteractiveLearningRadioButton;
     private javax.swing.ButtonGroup LearningTypeButtonGroup;
-    private static javax.swing.JCheckBox addLinkModelNet;
+    private javax.swing.JCheckBox addLinkModelNet;
     private javax.swing.JComboBox algorithmComboBox;
-    private static javax.swing.JRadioButton allVariablesRadioButton;
-    private static javax.swing.JComboBox ausentValuesComboBox;
-    private static javax.swing.JPanel ausentValuesPanel;
+    private javax.swing.JRadioButton allVariablesRadioButton;
+    private javax.swing.JComboBox ausentValuesComboBox;
+    private javax.swing.JPanel ausentValuesPanel;
     private javax.swing.JRadioButton automaticLearningRadioButton;
-    private static javax.swing.JButton cancelButton;
-    private static javax.swing.JFileChooser caseFileChooser;
-    private static javax.swing.JTextPane caseFileTextPane;
-    private static javax.swing.JCheckBox deleteLinksModelNet;
-    private static javax.swing.JComboBox discretizeComboBox;
-    private static javax.swing.JPanel discretizePanel;
-    private static javax.swing.JRadioButton fromArchiveRadioButton;
-    private static javax.swing.JRadioButton fromCarmenRadioButton;
+    private javax.swing.JButton cancelButton;
+    private javax.swing.JFileChooser caseFileChooser;
+    private javax.swing.JTextPane caseFileTextPane;
+    private javax.swing.JCheckBox deleteLinksModelNet;
+    private javax.swing.JComboBox discretizeComboBox;
+    private javax.swing.JPanel discretizePanel;
+    private javax.swing.JRadioButton fromArchiveRadioButton;
+    private javax.swing.JRadioButton fromCarmenRadioButton;
     private javax.swing.JPanel generalPanel;
     private javax.swing.JTabbedPane generalTabbedPane;
-    private static javax.swing.JCheckBox invertLinksModelNet;
+    private javax.swing.JCheckBox invertLinksModelNet;
     private javax.swing.JLabel jLabel1;
-    private static javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
@@ -1813,28 +1816,28 @@ private void algorithmComboBoxActionPerformed(java.awt.event.ActionEvent evt) {/
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JScrollPane jScrollPane4;
-    private static javax.swing.JButton learnButton;
+    private javax.swing.JButton learnButton;
     private javax.swing.JButton loadCaseFileButton;
-    private static javax.swing.JButton loadModelNetButton;
+    private javax.swing.JButton loadModelNetButton;
     private javax.swing.ButtonGroup modelNetButtonGroup;
-    private static javax.swing.JFileChooser modelNetFileChooser;
+    private javax.swing.JFileChooser modelNetFileChooser;
     private javax.swing.JPanel modelNetPanel;
-    private static javax.swing.JTextPane modelNetTextPane;
-    private static javax.swing.JRadioButton modelNetVariablesRadioButton;
-    private static javax.swing.JRadioButton noModelNetRadioButton;
-    private static javax.swing.JCheckBox numIntervalsCheckBox;
-    private static javax.swing.JPanel numIntervalsPanel;
-    private static javax.swing.JSpinner numIntervalsSpinner;
+    private javax.swing.JTextPane modelNetTextPane;
+    private javax.swing.JRadioButton modelNetVariablesRadioButton;
+    private javax.swing.JRadioButton noModelNetRadioButton;
+    private javax.swing.JCheckBox numIntervalsCheckBox;
+    private javax.swing.JPanel numIntervalsPanel;
+    private javax.swing.JSpinner numIntervalsSpinner;
     private javax.swing.JButton optionsButton;
     private javax.swing.JTextArea optionsTextArea;
-    private static javax.swing.JButton resetButton;
-    private static javax.swing.JButton savePreprocessButton;
-    private static javax.swing.JFileChooser savePreprocessFileChooser;
-    private static javax.swing.JCheckBox selectDeselectCheckBox;
-    private static javax.swing.JRadioButton selectedVariablesRadioButton;
+    private javax.swing.JButton resetButton;
+    private javax.swing.JButton savePreprocessButton;
+    private javax.swing.JFileChooser savePreprocessFileChooser;
+    private javax.swing.JCheckBox selectDeselectCheckBox;
+    private javax.swing.JRadioButton selectedVariablesRadioButton;
     private javax.swing.JPanel showVariablesPanel;
-    private static javax.swing.JCheckBox useNodesModelNet;
-    private static javax.swing.JPanel varSelectionPanel;
+    private javax.swing.JCheckBox useNodesModelNet;
+    private javax.swing.JPanel varSelectionPanel;
     private javax.swing.ButtonGroup variablesButtonGroup;
     private javax.swing.JPanel variablesPanel;
     // End of variables declaration//GEN-END:variables
