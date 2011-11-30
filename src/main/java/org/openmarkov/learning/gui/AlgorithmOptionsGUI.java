@@ -13,6 +13,7 @@ import org.openmarkov.core.gui.localize.StringResourceLoader;
  * and parameters of each learning algorithm.
  * @author joliva
  */
+@SuppressWarnings("serial")
 public abstract class AlgorithmOptionsGUI extends javax.swing.JDialog{
     
 	/**
@@ -31,6 +32,6 @@ public abstract class AlgorithmOptionsGUI extends javax.swing.JDialog{
         super(parent, modal);
     }
     
-    public abstract String getOptionsString();
+    public abstract String getDescription();
     
 }

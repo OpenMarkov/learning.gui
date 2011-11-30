@@ -59,12 +59,8 @@ import org.openmarkov.learning.gui.io.FileFilterDbc;
 import org.openmarkov.learning.gui.io.FileFilterElv;
 import org.openmarkov.learning.gui.io.FileFilterXls;
 import org.openmarkov.learning.gui.io.FileFilterXml;
-import org.openmarkov.learning.io.ArffDataBaseIO;
-import org.openmarkov.learning.io.CSVDataBaseIO;
 import org.openmarkov.learning.io.DatabaseReaderFactory;
 import org.openmarkov.learning.io.DatabaseWriterFactory;
-import org.openmarkov.learning.io.ElviraDataBaseIO;
-import org.openmarkov.learning.io.ExcelDataBaseIO;
 
 /** GUI to the learning option
  * @author joliva
@@ -110,6 +106,7 @@ public class LearningGUI extends javax.swing.JDialog {
     private ArrayList<Integer> selectedDiscretizeOptions = 
             new ArrayList<Integer>();
     private ArrayList<Integer> selectedNumIntervals = new ArrayList<Integer>();
+    private AlgorithmConfigurationManager algorithmConfigurationManager;
     
     /**
 	 * singleton for LearningGUI
@@ -161,6 +158,8 @@ public class LearningGUI extends javax.swing.JDialog {
     	stringResource = 
     		StringResourceLoader.getUniqueInstance().getBundleMessages();
     	
+    	algorithmConfigurationManager = new AlgorithmConfigurationManager (parent);
+    	
     	try {
             UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
             initComponents();
@@ -206,12 +205,12 @@ public class LearningGUI extends javax.swing.JDialog {
             if ((filePath != null) && (!filePath.equals(""))){
                 modelNetTextPane.setText(fileName);
                 if(!isGoodNetFormat(fileName)){
-                	JOptionPane.showMessageDialog(
-        					null, "El formato del fichero de datos no " +
-                            "es " + "correcto.\nLos formatos admitidos son: " +
-                            ".elv y .xml",
-        					stringResource.getString("ErrorWindow.Title.Label"),
-        					JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.showMessageDialog (null,
+                                                   "El formato del fichero de datos no "
+                                                           + "es correcto.\nLos formatos admitidos son: "
+                                                           + ".elv y .xml",
+                                                   stringResource.getString ("ErrorWindow.Title.Label"),
+                                                   JOptionPane.ERROR_MESSAGE);
                     modelNetFileChooser.setSelectedFile(null);
                     modelNetTextPane.setText(null);
                     useNodesModelNet.setEnabled(false);
@@ -229,8 +228,7 @@ public class LearningGUI extends javax.swing.JDialog {
                 }
                 else{
                 	try{
-                        directoryPath = modelNetFileChooser.getSelectedFile().
-                                getParent();
+                        directoryPath = modelNetFileChooser.getSelectedFile ().getParent ();
                         useNodesModelNet.setEnabled(true);
                         addLinkModelNet.setEnabled(true);
                         deleteLinksModelNet.setEnabled(true);
@@ -343,7 +341,7 @@ public class LearningGUI extends javax.swing.JDialog {
         jLabel1 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         AlgorithmLabel = new javax.swing.JLabel();
-        algorithmComboBox = new javax.swing.JComboBox();
+        algorithmComboBox = new javax.swing.JComboBox<Object>();
         jPanel6 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         optionsTextArea = new javax.swing.JTextArea();
@@ -372,10 +370,10 @@ public class LearningGUI extends javax.swing.JDialog {
         discretizePanel = new javax.swing.JPanel();
         numIntervalsPanel = new javax.swing.JPanel();
         varSelectionPanel = new javax.swing.JPanel();
-        ausentValuesComboBox = new javax.swing.JComboBox();
+        ausentValuesComboBox = new javax.swing.JComboBox<Object>();
         jLabel6 = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
-        discretizeComboBox = new javax.swing.JComboBox();
+        discretizeComboBox = new javax.swing.JComboBox<Object>();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
@@ -460,7 +458,7 @@ public class LearningGUI extends javax.swing.JDialog {
 
     AlgorithmLabel.setText("Algoritmo:");
 
-    algorithmComboBox.setModel(new javax.swing.DefaultComboBoxModel(LearningManager.algorithms));
+    algorithmComboBox.setModel(new javax.swing.DefaultComboBoxModel<Object>(LearningManager.getAlgorithmNames().toArray ()));
     algorithmComboBox.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
             algorithmComboBoxActionPerformed(evt);
@@ -480,7 +478,8 @@ public class LearningGUI extends javax.swing.JDialog {
 
     optionsTextArea.setColumns(20);
     optionsTextArea.setRows(3);
-    optionsTextArea.setText(HillClimberOptionsGUI.getUniqueInstance(parent).getOptionsString());
+    //TODO: Set default
+    //optionsTextArea.setText(HillClimbingOptionsGUI.getUniqueInstance(parent).getDescription());
     jScrollPane1.setViewportView(optionsTextArea);
 
     optionsButton.setText("Opciones");
@@ -531,7 +530,7 @@ public class LearningGUI extends javax.swing.JDialog {
     InteractiveLearningRadioButton.setText("Aprendizaje interactivo");
 
     LearningTypeButtonGroup.add(automaticLearningRadioButton);
-    automaticLearningRadioButton.setText("Aprendizaje automÃ¡tico");
+    automaticLearningRadioButton.setText("Aprendizaje automático");
 
     org.jdesktop.layout.GroupLayout jPanel7Layout = new org.jdesktop.layout.GroupLayout(jPanel7);
     jPanel7.setLayout(jPanel7Layout);
@@ -661,7 +660,7 @@ public class LearningGUI extends javax.swing.JDialog {
 
     jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder("Uso de la red modelo"));
 
-    useNodesModelNet.setText("Usar sÃ³lo las posiciones de los nodos");
+    useNodesModelNet.setText("Usar sólo las posiciones de los nodos");
     useNodesModelNet.setEnabled(false);
     useNodesModelNet.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -669,7 +668,7 @@ public class LearningGUI extends javax.swing.JDialog {
         }
     });
 
-    addLinkModelNet.setText("Permitir aÃ±adir enlaces");
+    addLinkModelNet.setText("Permitir añadir enlaces");
     addLinkModelNet.setEnabled(false);
 
     deleteLinksModelNet.setText("Permitir borrar enlaces");
@@ -811,7 +810,7 @@ public class LearningGUI extends javax.swing.JDialog {
 
     jScrollPane4.setViewportView(showVariablesPanel);
 
-    ausentValuesComboBox.setModel(new javax.swing.DefaultComboBoxModel(AbsentValues.getOptions()));
+    ausentValuesComboBox.setModel(new javax.swing.DefaultComboBoxModel<Object>(AbsentValues.getOptions()));
     ausentValuesComboBox.insertItemAt(AbsentValues.defaultOption, 0);
     ausentValuesComboBox.setSelectedItem(AbsentValues.defaultOption);
     ausentValuesComboBox.setPreferredSize(new java.awt.Dimension(27, 20));
@@ -839,9 +838,9 @@ public class LearningGUI extends javax.swing.JDialog {
 
     jLabel4.setText("Valores Ausentes");
 
-    jLabel5.setText("DiscretizaciÃ³n");
+    jLabel5.setText("Discretización");
 
-    jLabel9.setText("NÃºmero de intervalos");
+    jLabel9.setText("Número de intervalos");
 
     numIntervalsSpinner.setEnabled(false);
     numIntervalsSpinner.addChangeListener(new javax.swing.event.ChangeListener() {
@@ -852,7 +851,7 @@ public class LearningGUI extends javax.swing.JDialog {
 
     jLabel10.setText("Intervalos:");
 
-    numIntervalsCheckBox.setText("Mismo nÃºmero intervalos");
+    numIntervalsCheckBox.setText("Mismo número intervalos");
     numIntervalsCheckBox.setContentAreaFilled(false);
     numIntervalsCheckBox.setMargin(new java.awt.Insets(2, 2, 2, 0));
     numIntervalsCheckBox.addActionListener(new java.awt.event.ActionListener() {
@@ -1325,7 +1324,7 @@ public class LearningGUI extends javax.swing.JDialog {
         }//GEN-LAST:event_cancelButtonActionPerformed
 
         private void learnButtonActionPerformed(java.awt.event.ActionEvent evt){//GEN-FIRST:event_learnButtonActionPerformed
-            ModelNetUse modelNetUse;
+            ModelNetUse modelNetUse = new ModelNetUse();
             
             try {
                 if ((sourcePath == null) || (sourcePath.equals(""))){
@@ -1384,9 +1383,6 @@ public class LearningGUI extends javax.swing.JDialog {
                 catch (ConstraintViolationException ex)
                 {
                 }
-                String algorithm = (String) algorithmComboBox.getSelectedItem();
-                //Initialize learningManager
-                LearningManager learningManager = new LearningManager(probNet, cases);
                 //TODO Make this dynamic
 //                if(algorithm.equals(LearningManager.algorithms[0])){
 //                	HillClimberOptionsGUI hillClimberOptions = 
@@ -1404,17 +1400,19 @@ public class LearningGUI extends javax.swing.JDialog {
 //                			pcOptions.getAlphaParameter());
 //                }
 
-                
+                //Initialize learningManager
+            LearningManager learningManager = new LearningManager (
+                                                                   probNet,
+                                                                   cases,
+                                                                   (String) algorithmComboBox.getSelectedItem (),
+                                                                   modelNet,
+                                                                   modelNetUse);                
                 if (automaticLearningRadioButton.isSelected()){
                     probNet = learningManager.learn();
                 }
                 else{
-                	String escalarName = "score";
                     // INTERACTIVE LEARNING
-                    if(algorithm.equals(LearningManager.algorithms[1])){
-                    	escalarName = "p-value";
-                    }
-                	InteractiveLearningGUI interactiveLearningGUI = new InteractiveLearningGUI(this.parent, false, learningManager, escalarName);
+                	InteractiveLearningGUI interactiveLearningGUI = new InteractiveLearningGUI(this.parent, false, learningManager);
                 	interactiveLearningGUI.setVisible(true);
                 }
                 probNet.copyNodePositionsFromModelNet(modelNet);
@@ -1428,7 +1426,7 @@ public class LearningGUI extends javax.swing.JDialog {
                 this.setVisible(false);
             } catch (Exception e) {
             	JOptionPane.showMessageDialog(
-						null, "Error en el aprendizaje",
+						null, "Error en el aprendizaje" + e.getLocalizedMessage (),
 						stringResource.
 							getString("ErrorWindow.Title.Label"),
 						JOptionPane.ERROR_MESSAGE);
@@ -1599,32 +1597,23 @@ public class LearningGUI extends javax.swing.JDialog {
         }//GEN-LAST:event_selectDeselectCheckBoxActionPerformed
 
 private void optionsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_optionsButtonActionPerformed
-        String selectedAlgorithm = (String) algorithmComboBox.getSelectedItem();
-        AlgorithmOptionsGUI optionsGUI;
-        if (selectedAlgorithm.equals(LearningManager.algorithms[0])){
-            optionsGUI = HillClimberOptionsGUI.getUniqueInstance(parent);
-            optionsGUI.setVisible(true);
-            optionsTextArea.setText(HillClimberOptionsGUI.
-            		getUniqueInstance(parent).getOptionsString());
-        }
-        else if (selectedAlgorithm.equals(LearningManager.algorithms[1])){
-            optionsGUI = PCOptionsGUI.getUniqueInstance(parent);
-            optionsGUI.setVisible(true);
-            optionsTextArea.setText(PCOptionsGUI.getUniqueInstance(parent).
-            		getOptionsString());
-        }
-}//GEN-LAST:event_optionsButtonActionPerformed
+        String selectedAlgorithm = (String) algorithmComboBox.getSelectedItem ();
+        AlgorithmOptionsGUI optionsGUI = algorithmConfigurationManager.getByName (selectedAlgorithm);
+        optionsGUI.setVisible (true);
+        optionsTextArea.setText (optionsGUI.getDescription ());
+    }//GEN-LAST:event_optionsButtonActionPerformed
 
 private void algorithmComboBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_algorithmComboBoxActionPerformed
     String selectedAlgorithm = (String) algorithmComboBox.getSelectedItem();
-    if (selectedAlgorithm.equals(LearningManager.algorithms[0])){
-        optionsTextArea.setText(HillClimberOptionsGUI.
-                    getUniqueInstance(parent).getOptionsString());
-    }
-    else if (selectedAlgorithm.equals(LearningManager.algorithms[1])){
-        optionsTextArea.setText(PCOptionsGUI.getUniqueInstance(parent).
-                    getOptionsString());
-    }
+//    TODO: Make Dynamic
+//    if (selectedAlgorithm.equals(LearningManager.algorithms[0])){
+//        optionsTextArea.setText(HillClimbingOptionsGUI.
+//                    getUniqueInstance(parent).getDescription());
+//    }
+//    else if (selectedAlgorithm.equals(LearningManager.algorithms[1])){
+//        optionsTextArea.setText(PCOptionsGUI.getUniqueInstance(parent).
+//                    getDescription());
+//    }
 }//GEN-LAST:event_algorithmComboBoxActionPerformed
     
     private void resetVariablePanel(){

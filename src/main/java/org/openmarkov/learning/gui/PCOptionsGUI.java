@@ -14,12 +14,16 @@ import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
 import org.openmarkov.core.learning.LearningManager;
+import org.openmarkov.learning.algorithm.hillclimbing.HillClimbingAlgorithm;
+import org.openmarkov.learning.algorithm.pc.PCAlgorithm;
 
 /**
  * This abstract class represents the dialog that shows the user the options
  * and parameters of the PC algorithm.
  * @author joliva
  */
+@SuppressWarnings("serial")
+@AlgorithmConfiguration(algorithm=PCAlgorithm.class)
 public class PCOptionsGUI extends AlgorithmOptionsGUI {
 
     private static PCOptionsGUI aPCOptionsGUI = null;
@@ -179,7 +183,7 @@ private void AceptButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
 	this.setVisible(false);
 }//GEN-LAST:event_AceptButtonActionPerformed
 
-    public String getOptionsString(){
+    public String getDescription(){
         return "Test de indep.: " + independenceTester + "\r\nNivel de " +
         		"confianza: " +  degreeOfAccuracy + "\r\nParámetro alfa: " + 
         		alphaParameter;

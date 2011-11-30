@@ -19,7 +19,6 @@ import javax.swing.JOptionPane;
 import javax.swing.event.UndoableEditEvent;
 
 import org.openmarkov.core.action.BaseLinkEdit;
-import org.openmarkov.core.action.PNEdit;
 import org.openmarkov.core.action.PNUndoableEditEvent;
 import org.openmarkov.core.action.PNUndoableEditListener;
 import org.openmarkov.core.exception.CanNotDoEditException;
@@ -44,7 +43,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
 	public static int SHOWING_EDIT_NUM = 8;
 
     /** Creates new form InteractiveLearningGUI */
-    public InteractiveLearningGUI(JFrame parent, boolean modal, LearningManager learningManager, String escalarName) {
+    public InteractiveLearningGUI(JFrame parent, boolean modal, LearningManager learningManager) {
         super(parent, modal);
         this.learningManager = learningManager;
         this.learningManager.getLearnedNet().getPNESupport().setWithUndo(true);
@@ -56,8 +55,10 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
         initComponents();
         jScrollPane1.setViewportView(editionsTable);
 		updateEditionsTable(onlyAllowed, onlyPositive, blockedEdits);	
-        this.setLocation(parent.getLocationOnScreen().x + parent.getSize().width - this.getSize().width, 
-        		140 + parent.getLocationOnScreen().y);
+        this.setLocation (parent.getLocationOnScreen ().x
+                                  + parent.getSize ().width
+                                  - this.getSize ().width,
+                          140 + parent.getLocationOnScreen ().y);
     	stringResource = 
     		StringResourceLoader.getUniqueInstance().getBundleMessages();
     }
@@ -275,13 +276,12 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
     	{
     		if(editionsTable.getSelectedEdit() != null)
     		{
-    			PNEdit selectedEdit = editionsTable.getSelectedEdit();
-	    		learningManager.step(selectedEdit);
+    			learningManager.getLearnedNet ().doEdit(editionsTable.getSelectedEdit());
     		}
     		
 		} catch (Exception e) {
         	JOptionPane.showMessageDialog(
-					null, "Error en el aprendizaje",
+					null, "Error en el aprendizaje:" + e.getLocalizedMessage (),
 					stringResource.
 						getString("ErrorWindow.Title.Label"),
 					JOptionPane.ERROR_MESSAGE);
@@ -307,7 +307,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
 	{
 		ArrayList<EditAndScorePair> showableEditions = new ArrayList<EditAndScorePair>();
 		ArrayList<EditAndScorePair> blockedEditions = new ArrayList<EditAndScorePair>();
-		ArrayList<EditAndScorePair> bestEditions = learningManager.getEditionsGenerator().getBestEditions(10, onlyAllowed, onlyPositive, true);
+		ArrayList<EditAndScorePair> bestEditions = learningManager.getBestEditions(10, onlyAllowed, onlyPositive, true);
 		boolean noMoreEdits = false;
 		while(showableEditions.size() < SHOWING_EDIT_NUM && !noMoreEdits)
 		{
@@ -325,7 +325,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
 					break;
 			}
 			if(!noMoreEdits)
-				learningManager.getEditionsGenerator().getBestEditions(10, onlyAllowed, onlyPositive, false);
+				learningManager.getBestEditions(10, onlyAllowed, onlyPositive, false);
 		}
 
 		editionsTable.fill(showableEditions);
@@ -354,9 +354,6 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
     private javax.swing.JLabel lblScore;
     // End of variables declaration//GEN-END:variables
 
-    /**
-     * Messages string resource.
-     */
     private static StringResource stringResource;
     private EditionsTable editionsTable;
     private ArrayList<BaseLinkEdit> blockedEdits;
