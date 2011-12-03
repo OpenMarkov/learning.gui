@@ -15,7 +15,7 @@ import javax.swing.JOptionPane;
 
 import org.openmarkov.core.learning.LearningManager;
 import org.openmarkov.learning.algorithm.hillclimbing.HillClimbingAlgorithm;
-import org.openmarkov.learning.algorithm.hillclimbing.metric.annotation.MetricManager;
+import org.openmarkov.learning.algorithm.scoreAndSearch.metric.annotation.MetricManager;
 
 /**
  * This abstract class represents the dialog that shows the user the options

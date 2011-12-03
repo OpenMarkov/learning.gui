@@ -1400,8 +1400,9 @@ public class LearningGUI extends javax.swing.JDialog {
 //                			pcOptions.getAlphaParameter());
 //                }
 
+                probNet.copyNodePositionsFromModelNet(modelNet);
                 //Initialize learningManager
-            LearningManager learningManager = new LearningManager (
+                LearningManager learningManager = new LearningManager (
                                                                    probNet,
                                                                    cases,
                                                                    (String) algorithmComboBox.getSelectedItem (),
@@ -1415,7 +1416,6 @@ public class LearningGUI extends javax.swing.JDialog {
                 	InteractiveLearningGUI interactiveLearningGUI = new InteractiveLearningGUI(this.parent, false, learningManager);
                 	interactiveLearningGUI.setVisible(true);
                 }
-                probNet.copyNodePositionsFromModelNet(modelNet);
                 setProperName();
 
                 //Changed by mpalacios
