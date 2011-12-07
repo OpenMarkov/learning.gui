@@ -10,11 +10,17 @@
  */
 package org.openmarkov.learning.gui;
 
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.util.ArrayList;
+import java.util.List;
+
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
 import org.openmarkov.core.learning.LearningManager;
 import org.openmarkov.learning.algorithm.hillclimbing.HillClimbingAlgorithm;
+import org.openmarkov.learning.algorithm.scoreAndSearch.metric.Metric;
 import org.openmarkov.learning.algorithm.scoreAndSearch.metric.annotation.MetricManager;
 
 /**
@@ -63,7 +69,8 @@ public class HillClimbingOptionsGUI extends AlgorithmOptionsGUI {
         MetricLabel.setText("Métrica:");
 
         metricComboBox.setModel(new javax.swing.DefaultComboBoxModel<Object>(metricManager.getAllMetricNames ().toArray ()));
-
+        metric = (String) metricComboBox.getSelectedItem();
+        
         alphaText.setText(alphaParameter);
 
         jLabel7.setText("Parámetro alfa:");
@@ -177,4 +184,52 @@ private void AceptButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
     private javax.swing.JPanel jPanel1;
     private javax.swing.JComboBox<Object> metricComboBox;
     // End of variables declaration//GEN-END:variables
+
+    @Override
+    public List<Object> getParameters () 
+    {
+        List<Object> params = new ArrayList<Object> ();
+        params.add (Double.parseDouble (alphaParameter));
+        
+        Metric metricInstance = null;
+        try
+        {
+            Constructor<?>[] constructors = metricManager.getMetricByName (metric).getConstructors ();
+            for(Constructor<?> constructor : constructors)
+            {
+                Class<?>[]  parameterTypes = constructor.getParameterTypes ();
+                if(parameterTypes.length == 1 && parameterTypes[0] == double.class) 
+                    metricInstance = (Metric) constructor.newInstance (Double.parseDouble (alphaParameter));
+                else if (parameterTypes.length == 0)
+                    metricInstance = (Metric) constructor.newInstance();
+            }
+        }
+        catch (InstantiationException e)
+        {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+        catch (IllegalAccessException e)
+        {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+        catch (NumberFormatException e)
+        {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+        catch (IllegalArgumentException e)
+        {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+        catch (InvocationTargetException e)
+        {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+        params.add (metricInstance);
+        return params;
+    }
 }

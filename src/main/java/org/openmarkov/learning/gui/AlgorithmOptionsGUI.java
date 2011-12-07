@@ -4,6 +4,8 @@
  */
 package org.openmarkov.learning.gui;
 
+import java.util.List;
+
 import org.openmarkov.core.gui.localize.StringResource;
 import org.openmarkov.core.gui.localize.StringResourceLoader;
 
@@ -33,5 +35,7 @@ public abstract class AlgorithmOptionsGUI extends javax.swing.JDialog{
     }
     
     public abstract String getDescription();
+    
+    public abstract List<Object> getParameters();    
     
 }

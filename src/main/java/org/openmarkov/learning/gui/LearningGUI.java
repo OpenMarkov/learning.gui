@@ -108,6 +108,8 @@ public class LearningGUI extends javax.swing.JDialog {
     private ArrayList<Integer> selectedNumIntervals = new ArrayList<Integer>();
     private AlgorithmConfigurationManager algorithmConfigurationManager;
     
+    private AlgorithmOptionsGUI optionsGUI;
+    
     /**
 	 * singleton for LearningGUI
 	 * 
@@ -464,6 +466,11 @@ public class LearningGUI extends javax.swing.JDialog {
             algorithmComboBoxActionPerformed(evt);
         }
     });
+    
+    String selectedAlgorithm = (String) algorithmComboBox.getSelectedItem ();
+    optionsGUI = algorithmConfigurationManager.getByName (selectedAlgorithm);
+    optionsTextArea.setText (optionsGUI.getDescription ());
+    
 
     org.jdesktop.layout.GroupLayout jPanel6Layout = new org.jdesktop.layout.GroupLayout(jPanel6);
     jPanel6.setLayout(jPanel6Layout);
@@ -1384,28 +1391,13 @@ public class LearningGUI extends javax.swing.JDialog {
                 {
                 }
                 //TODO Make this dynamic
-//                if(algorithm.equals(LearningManager.algorithms[0])){
-//                	HillClimberOptionsGUI hillClimberOptions = 
-//                			HillClimberOptionsGUI.getUniqueInstance(parent);
-//                	learningManager.initHillClimberAlgorithm(algorithm, 
-//                			hillClimberOptions.getMetric(), modelNet,
-//                			modelNetUse, hillClimberOptions.getAlphaParameter());
-//                }
-//                else if(algorithm.equals(LearningManager.algorithms[1])){
-//                	PCOptionsGUI pcOptions = 
-//                			PCOptionsGUI.getUniqueInstance(parent);
-//                	learningManager.initPCAlgorithm(algorithm, 
-//                			pcOptions.getIndependenceTester(), pcOptions.
-//                			getDegreeOfAccuracy(),modelNet, modelNetUse, 
-//                			pcOptions.getAlphaParameter());
-//                }
-
                 probNet.copyNodePositionsFromModelNet(modelNet);
                 //Initialize learningManager
                 LearningManager learningManager = new LearningManager (
                                                                    probNet,
                                                                    cases,
                                                                    (String) algorithmComboBox.getSelectedItem (),
+                                                                   optionsGUI.getParameters(),
                                                                    modelNet,
                                                                    modelNetUse);                
                 if (automaticLearningRadioButton.isSelected()){
@@ -1598,7 +1590,7 @@ public class LearningGUI extends javax.swing.JDialog {
 
 private void optionsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_optionsButtonActionPerformed
         String selectedAlgorithm = (String) algorithmComboBox.getSelectedItem ();
-        AlgorithmOptionsGUI optionsGUI = algorithmConfigurationManager.getByName (selectedAlgorithm);
+        optionsGUI = algorithmConfigurationManager.getByName (selectedAlgorithm);
         optionsGUI.setVisible (true);
         optionsTextArea.setText (optionsGUI.getDescription ());
     }//GEN-LAST:event_optionsButtonActionPerformed

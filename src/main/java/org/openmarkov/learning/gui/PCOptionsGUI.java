@@ -10,6 +10,9 @@
  */
 package org.openmarkov.learning.gui;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
@@ -164,7 +167,7 @@ private void AceptButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
     	double degreeAcc = Double.parseDouble(accuracyDegreeText.getText());
     	if ((alpha < 0) || (alpha > 1) || (degreeAcc < 0) || (degreeAcc >1)){
     		JOptionPane.showMessageDialog(
-        			null, "Ha de introducir un valor num√©rico entre 0 y 1 para " +
+        			null, "Ha de introducir un valor numÈrico entre 0 y 1 para " +
 					"el par√°metro alfa y el nivel de confianza.", 
 					stringResource.getString("ErrorWindow.Title.Label"),
 					JOptionPane.ERROR_MESSAGE);
@@ -172,7 +175,7 @@ private void AceptButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
     	}
     } catch (NumberFormatException e){
     	JOptionPane.showMessageDialog(
-    			null, "Ha de introducir un valor num√©rico entre 0 y 1 para el "+
+    			null, "Ha de introducir un valor numÈrico entre 0 y 1 para el "+
 				"par√°metro alfa y el nivel de confianza.", stringResource.
 				getString("ErrorWindow.Title.Label"),JOptionPane.ERROR_MESSAGE);
     	return;
@@ -185,7 +188,7 @@ private void AceptButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
 
     public String getDescription(){
         return "Test de indep.: " + independenceTester + "\r\nNivel de " +
-        		"confianza: " +  degreeOfAccuracy + "\r\nPar√°metro alfa: " + 
+        		"confianza: " +  degreeOfAccuracy + "\r\nPar·metro alfa: " + 
         		alphaParameter;
     }
     
@@ -211,4 +214,14 @@ private void AceptButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
     private javax.swing.JPanel jPanel1;
     private javax.swing.JComboBox testerComboBox;
     // End of variables declaration//GEN-END:variables
+
+    @Override
+    public List<Object> getParameters ()
+    {
+        List<Object> params = new ArrayList<Object> ();
+        params.add (independenceTester);
+        params.add (degreeOfAccuracy);
+        params.add (alphaParameter);
+        return params;
+    }
 }
