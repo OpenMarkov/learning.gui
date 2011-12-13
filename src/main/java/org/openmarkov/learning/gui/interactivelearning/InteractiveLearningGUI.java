@@ -49,7 +49,7 @@ import org.openmarkov.learning.gui.interactivelearning.EditionsTable.EditionEven
 @SuppressWarnings("serial")
 public class InteractiveLearningGUI extends javax.swing.JDialog implements EditSelectionListener, PNUndoableEditListener {
 	
-	public static int SHOWING_EDIT_NUM = 8;
+    public static int SHOWING_EDIT_NUM = 8;
 
     /** Creates new form InteractiveLearningGUI */
     public InteractiveLearningGUI(JFrame parent, boolean modal, LearningManager learningManager) {
@@ -316,7 +316,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
 	{
 		ArrayList<EditAndScorePair> showableEditions = new ArrayList<EditAndScorePair>();
 		ArrayList<EditAndScorePair> blockedEditions = new ArrayList<EditAndScorePair>();
-		ArrayList<EditAndScorePair> bestEditions = learningManager.getBestEditions(10, onlyAllowed, onlyPositive, true);
+		ArrayList<EditAndScorePair> bestEditions = learningManager.getBestEditions(10, onlyAllowed, onlyPositive);
 		boolean noMoreEdits = false;
 		while(showableEditions.size() < SHOWING_EDIT_NUM && !noMoreEdits)
 		{
@@ -334,7 +334,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
 					break;
 			}
 			if(!noMoreEdits)
-				learningManager.getBestEditions(10, onlyAllowed, onlyPositive, false);
+				learningManager.getBestEditions(10, onlyAllowed, onlyPositive);
 		}
 
 		editionsTable.fill(showableEditions);

@@ -6,17 +6,6 @@
 * Unless required by applicable law, this code is distributed
 * on an "AS IS" basis, WITHOUT WARRANTIES OF ANY KIND.
 */
-
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
-/*
- * HillClimberOptionsGUI.java
- *
- * Created on 15-sep-2011, 19:37:32
- */
 package org.openmarkov.learning.gui;
 
 import java.lang.reflect.Constructor;
@@ -27,7 +16,6 @@ import java.util.List;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
-import org.openmarkov.core.learning.LearningManager;
 import org.openmarkov.learning.algorithm.hillclimbing.HillClimbingAlgorithm;
 import org.openmarkov.learning.algorithm.scoreAndSearch.metric.Metric;
 import org.openmarkov.learning.algorithm.scoreAndSearch.metric.annotation.MetricManager;
@@ -43,7 +31,7 @@ public class HillClimbingOptionsGUI extends AlgorithmOptionsGUI {
 
     //Default values for Metric and alpha parameter
     private MetricManager metricManager = null;
-    private String metric = LearningManager.metrics[0];
+    private String metric = "";
     private String alphaParameter = "0.5";
             
     /** Creates new form HillClimberOptionsGUI */

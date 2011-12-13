@@ -1410,7 +1410,14 @@ public class LearningGUI extends javax.swing.JDialog {
                                                                    modelNet,
                                                                    modelNetUse);                
                 if (automaticLearningRadioButton.isSelected()){
-                    probNet = learningManager.learn();
+                    /* Get current time */
+                    long start = System.currentTimeMillis();
+                    learningManager.learn();
+                    /* Get elapsed time in milliseconds */
+                    long elapsedTimeMillis = System.currentTimeMillis() - start;
+                            
+                    System.out.print("\n * Aprendizaje terminado.\n\t Tiempo transcurrido: " 
+                           + calculateTime(elapsedTimeMillis) + "\n");
                 }
                 else{
                     // INTERACTIVE LEARNING
@@ -1764,6 +1771,28 @@ private void algorithmComboBoxActionPerformed(java.awt.event.ActionEvent evt) {/
             return true;
         return false;
     }
+    
+    /**This function returns a <code>String</code> that represents the given 
+     * elapsed time in the format: minutes' seconds'' milliseconds ms.
+     * 
+     * @param elapsedTimeMillis long with the elapsed time.
+     * @return <code>String</code> that represents the given time.
+     */
+    private static String calculateTime(long elapsedTimeMillis){
+        
+        StringBuffer timeString = new StringBuffer();
+        int minutes, seconds;
+        
+        minutes = (int) (elapsedTimeMillis / 60000);
+        elapsedTimeMillis -= minutes * 60000;
+        seconds = (int) (elapsedTimeMillis / 1000);
+        elapsedTimeMillis -= seconds * 1000;
+        
+        timeString.append(minutes + "' " + seconds + "\" " + elapsedTimeMillis 
+                + " ms.");
+        
+        return timeString.toString();
+    }    
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel AlgorithmLabel;
