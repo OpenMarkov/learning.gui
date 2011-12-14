@@ -201,8 +201,8 @@ public class LearningGUI extends javax.swing.JDialog {
         setDefaultCloseOperation(HIDE_ON_CLOSE);
         setLocationRelativeTo(null);
         modelNetButtonGroup = new ButtonGroup();
-        modelNetButtonGroup.add( fromArchiveRadioButton );
-        modelNetButtonGroup.add( fromCarmenRadioButton );
+        modelNetButtonGroup.add( fromFileRadioButton );
+        modelNetButtonGroup.add( fromOpenMarkovRadioButton );
         modelNetButtonGroup.add( noModelNetRadioButton );
         variablesButtonGroup = new ButtonGroup();
         variablesButtonGroup.add(allVariablesRadioButton);
@@ -212,7 +212,7 @@ public class LearningGUI extends javax.swing.JDialog {
     }
     
     private void loadModelNet(){
-    	if(fromArchiveRadioButton.isSelected()){
+    	if(fromFileRadioButton.isSelected()){
             if ((filePath != null) && (!filePath.equals(""))){ 
                 modelNetTextPane.setText(fileName);
                 if(!isGoodNetFormat(fileName)){
@@ -277,7 +277,7 @@ public class LearningGUI extends javax.swing.JDialog {
                 }  
             }
         }
-    	else if (fromCarmenRadioButton.isSelected()){
+    	else if (fromOpenMarkovRadioButton.isSelected()){
     		try{
                 NetworkPanel networkPanel = MainPanel.getUniqueInstance().
                         getMainPanelListenerAssistant().
@@ -359,8 +359,8 @@ public class LearningGUI extends javax.swing.JDialog {
         modelNetPanel = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
         noModelNetRadioButton = new javax.swing.JRadioButton();
-        fromArchiveRadioButton = new javax.swing.JRadioButton();
-        fromCarmenRadioButton = new javax.swing.JRadioButton();
+        fromFileRadioButton = new javax.swing.JRadioButton();
+        fromOpenMarkovRadioButton = new javax.swing.JRadioButton();
         jScrollPane3 = new javax.swing.JScrollPane();
         modelNetTextPane = new javax.swing.JTextPane();
         jLabel2 = new javax.swing.JLabel();
@@ -596,17 +596,17 @@ public class LearningGUI extends javax.swing.JDialog {
         }
     });
 
-    fromArchiveRadioButton.setText(learningStringResource.getString("Learning.LoadModelNetFromFile")); 
-    fromArchiveRadioButton.addActionListener(new java.awt.event.ActionListener() {
+    fromFileRadioButton.setText(learningStringResource.getString("Learning.LoadModelNetFromFile")); 
+    fromFileRadioButton.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
-            fromArchiveRadioButtonActionPerformed(evt);
+            fromFileRadioButtonActionPerformed(evt);
         }
     });
 
-    fromCarmenRadioButton.setText(learningStringResource.getString("Learning.TakeOpenModelNet")); 
-    fromCarmenRadioButton.addActionListener(new java.awt.event.ActionListener() {
+    fromOpenMarkovRadioButton.setText(learningStringResource.getString("Learning.TakeOpenModelNet")); 
+    fromOpenMarkovRadioButton.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
-            fromCarmenRadioButtonActionPerformed(evt);
+            fromOpenMarkovRadioButtonActionPerformed(evt);
         }
     });
 
@@ -634,13 +634,13 @@ public class LearningGUI extends javax.swing.JDialog {
                 .add(jPanel2Layout.createSequentialGroup()
                     .add(jPanel2Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
                         .add(jPanel2Layout.createSequentialGroup()
-                            .add(fromArchiveRadioButton)
+                            .add(fromFileRadioButton)
                             .add(50, 50, 50)
                             .add(loadModelNetButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 88, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
                         .add(noModelNetRadioButton))
                     .add(143, 143, 143))
                 .add(jPanel2Layout.createSequentialGroup()
-                    .add(fromCarmenRadioButton)
+                    .add(fromOpenMarkovRadioButton)
                     .addContainerGap(255, Short.MAX_VALUE))
                 .add(jPanel2Layout.createSequentialGroup()
                     .add(jLabel2)
@@ -655,9 +655,9 @@ public class LearningGUI extends javax.swing.JDialog {
                 .add(jPanel2Layout.createSequentialGroup()
                     .add(noModelNetRadioButton)
                     .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-                    .add(fromCarmenRadioButton)
+                    .add(fromOpenMarkovRadioButton)
                     .add(2, 2, 2)
-                    .add(fromArchiveRadioButton))
+                    .add(fromFileRadioButton))
                 .add(loadModelNetButton))
             .addPreferredGap(org.jdesktop.layout.LayoutStyle.UNRELATED)
             .add(jPanel2Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.TRAILING)
@@ -1170,7 +1170,7 @@ public class LearningGUI extends javax.swing.JDialog {
     private void loadModelNetButtonActionPerformed(
     		java.awt.event.ActionEvent evt){
     	//GEN-FIRST:event_loadModelNetButtonActionPerformed
-        if(fromArchiveRadioButton.isSelected()){
+        if(fromFileRadioButton.isSelected()){
         	
         	requestNetworkFileToOpen();
         	
@@ -1486,7 +1486,7 @@ public class LearningGUI extends javax.swing.JDialog {
             allVariablesRadioButton.setSelected(true);
         }//GEN-LAST:event_noModelNetRadioButtonActionPerformed
 
-        private void fromCarmenRadioButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fromCarmenRadioButtonActionPerformed
+        private void fromOpenMarkovRadioButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fromOpenMarkovRadioButtonActionPerformed
             try{
                 NetworkPanel networkPanel = MainPanel.getUniqueInstance().
                         getMainPanelListenerAssistant().
@@ -1519,11 +1519,11 @@ public class LearningGUI extends javax.swing.JDialog {
 				}
                 ((JCheckBox) comp).setEnabled(false);
             }
-        }//GEN-LAST:event_fromCarmenRadioButtonActionPerformed
+        }//GEN-LAST:event_fromOpenMarkovRadioButtonActionPerformed
 
-        private void fromArchiveRadioButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fromArchiveRadioButtonActionPerformed
+        private void fromFileRadioButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fromFileRadioButtonActionPerformed
             loadModelNetButton.setEnabled(true);
-        }//GEN-LAST:event_fromArchiveRadioButtonActionPerformed
+        }//GEN-LAST:event_fromFileRadioButtonActionPerformed
 
         private void allVariablesRadioButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_allVariablesRadioButtonActionPerformed
             selectDeselectCheckBox.setSelected(false);
@@ -1796,8 +1796,8 @@ private void algorithmComboBoxActionPerformed(java.awt.event.ActionEvent evt) {/
     private javax.swing.JCheckBox deleteLinksModelNet;
     private javax.swing.JComboBox discretizeComboBox;
     private javax.swing.JPanel discretizePanel;
-    private javax.swing.JRadioButton fromArchiveRadioButton;
-    private javax.swing.JRadioButton fromCarmenRadioButton;
+    private javax.swing.JRadioButton fromFileRadioButton;
+    private javax.swing.JRadioButton fromOpenMarkovRadioButton;
     private javax.swing.JPanel generalPanel;
     private javax.swing.JTabbedPane generalTabbedPane;
     private javax.swing.JCheckBox invertLinksModelNet;
