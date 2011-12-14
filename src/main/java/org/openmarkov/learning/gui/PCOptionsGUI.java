@@ -27,6 +27,7 @@ import javax.swing.JOptionPane;
 
 import org.openmarkov.core.learning.LearningManager;
 import org.openmarkov.learning.algorithm.pc.PCAlgorithm;
+import org.openmarkov.learning.algorithm.pc.independencetester.CrossEntropyIndependenceTester;
 
 /**
  * This abstract class represents the dialog that shows the user the options
@@ -224,9 +225,9 @@ private void AceptButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
     public List<Object> getParameters ()
     {
         List<Object> params = new ArrayList<Object> ();
-        params.add (independenceTester);
-        params.add (degreeOfAccuracy);
-        params.add (alphaParameter);
+        params.add (Double.parseDouble (alphaParameter));
+        params.add (new CrossEntropyIndependenceTester ());
+        params.add (Double.parseDouble (degreeOfAccuracy));
         return params;
     }
 }
