@@ -23,6 +23,7 @@ import org.openmarkov.core.gui.localize.StringResourceLoader;
  * This abstract class represents the dialog that shows the user the options
  * and parameters of each learning algorithm.
  * @author joliva
+ * @author ibermejo
  */
 @SuppressWarnings("serial")
 public abstract class AlgorithmOptionsGUI extends javax.swing.JDialog{
@@ -32,6 +33,8 @@ public abstract class AlgorithmOptionsGUI extends javax.swing.JDialog{
      */
     static StringResource stringResource = 
     		StringResourceLoader.getUniqueInstance().getBundleMessages();
+    static StringResource learningStringResource = 
+            StringResourceLoader.getUniqueInstance().getBundle("Learning");
     
     /**
      * Dialog that shows the user the options and parameters of each learning 

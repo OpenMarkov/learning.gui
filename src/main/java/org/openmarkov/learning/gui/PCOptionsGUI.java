@@ -26,7 +26,6 @@ import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
 import org.openmarkov.core.learning.LearningManager;
-import org.openmarkov.learning.algorithm.hillclimbing.HillClimbingAlgorithm;
 import org.openmarkov.learning.algorithm.pc.PCAlgorithm;
 
 /**
@@ -38,28 +37,18 @@ import org.openmarkov.learning.algorithm.pc.PCAlgorithm;
 @AlgorithmConfiguration(algorithm=PCAlgorithm.class)
 public class PCOptionsGUI extends AlgorithmOptionsGUI {
 
-    private static PCOptionsGUI aPCOptionsGUI = null;
-    
     //Default values for Metric and alpha parameter and degree of accuracy
     private static String independenceTester = LearningManager.independenceTesters[0];
     private static String degreeOfAccuracy = "0.95";
     private static String alphaParameter = "0.5";
             
     /** Creates new form PCOptionsGUI */
-    public PCOptionsGUI(java.awt.Frame parent, boolean modal) {
+    public PCOptionsGUI(JFrame parent, boolean modal) {
         super(parent, modal);
         setLocationRelativeTo(null);
         initComponents();
     }
     
-    public static PCOptionsGUI getUniqueInstance(JFrame parent) {	
-        if (aPCOptionsGUI == null) { // singleton
-        	aPCOptionsGUI = new PCOptionsGUI(parent, true);
-        }
-        aPCOptionsGUI.setVisible(false);
-        return aPCOptionsGUI;
-    }
-
     /** This method is called from within the constructor to
      * initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is
@@ -71,7 +60,7 @@ public class PCOptionsGUI extends AlgorithmOptionsGUI {
 
         jPanel1 = new javax.swing.JPanel();
         testerLabel = new javax.swing.JLabel();
-        testerComboBox = new javax.swing.JComboBox();
+        independenceTesterComboBox = new javax.swing.JComboBox<String>();
         alphaText = new javax.swing.JTextField();
         jLabel7 = new javax.swing.JLabel();
         AceptButton = new javax.swing.JButton();
@@ -79,28 +68,28 @@ public class PCOptionsGUI extends AlgorithmOptionsGUI {
         accuracyDegreeText = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setTitle("Algoritmo PC: Opciones");
+        setTitle(learningStringResource.getString ("Learning.PC.Title"));
 
-        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder("Algoritmo PC: Opciones"));
+        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(learningStringResource.getString ("Learning.PC.Title")));
 
-        testerLabel.setText("Test de independencia:");
+        testerLabel.setText(learningStringResource.getString ("Learning.PC.IndependenceTest"));
 
-        testerComboBox.setModel(new javax.swing.DefaultComboBoxModel(LearningManager.independenceTesters));
+        independenceTesterComboBox.setModel(new javax.swing.DefaultComboBoxModel(LearningManager.independenceTesters));
 
         alphaText.setText("0.5");
 
-        jLabel7.setText("Parámetro alfa:");
-        jLabel7.setToolTipText("Parámetro alfa usado en el aprendizaje estructural.\nEl parámetro ha de pertenecer al intervalo [0, 1].\nEl valor de 1 corresponde a la corrección de Laplace.\nEl valor de 0 implica no usar ningún tipo de corrección.\n");
+        jLabel7.setText(learningStringResource.getString ("Learning.Alpha")+":");
+        jLabel7.setToolTipText(learningStringResource.getString ("Learning.Alpha.Tooltip"));
 
-        AceptButton.setText("Aceptar");
+        AceptButton.setText(learningStringResource.getString ("Learning.Ok"));
         AceptButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 AceptButtonActionPerformed(evt);
             }
         });
 
-        jLabel8.setText("Nivel de confianza:");
-        jLabel8.setToolTipText("Parámetro alfa usado en el aprendizaje estructural.\nEl parámetro ha de pertenecer al intervalo [0, 1].\nEl valor de 1 corresponde a la corrección de Laplace.\nEl valor de 0 implica no usar ningún tipo de corrección.\n");
+        jLabel8.setText(learningStringResource.getString ("Learning.PC.AccuracyDegree")+":");
+        jLabel8.setToolTipText(learningStringResource.getString ("Learning.PC.AccuracyDegree.Tooltip"));
 
         accuracyDegreeText.setText(degreeOfAccuracy);
 
@@ -114,7 +103,7 @@ public class PCOptionsGUI extends AlgorithmOptionsGUI {
                         .addContainerGap()
                         .addComponent(testerLabel)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(testerComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(independenceTesterComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(92, 92, 92)
                         .addComponent(AceptButton))
@@ -134,7 +123,7 @@ public class PCOptionsGUI extends AlgorithmOptionsGUI {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(testerComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(independenceTesterComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(testerLabel))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 15, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -175,30 +164,37 @@ private void AceptButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
     	double alpha = Double.parseDouble(alphaText.getText());
     	double degreeAcc = Double.parseDouble(accuracyDegreeText.getText());
     	if ((alpha < 0) || (alpha > 1) || (degreeAcc < 0) || (degreeAcc >1)){
-    		JOptionPane.showMessageDialog(
-        			null, "Ha de introducir un valor num�rico entre 0 y 1 para " +
-					"el parámetro alfa y el nivel de confianza.", 
-					stringResource.getString("ErrorWindow.Title.Label"),
-					JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog (null,
+                                               learningStringResource.getString ("Learning.PC.IncorrectParameter"),
+                                               stringResource.getString ("ErrorWindow.Title.Label"),
+                                               JOptionPane.ERROR_MESSAGE);
     		return;
     	}
     } catch (NumberFormatException e){
-    	JOptionPane.showMessageDialog(
-    			null, "Ha de introducir un valor num�rico entre 0 y 1 para el "+
-				"parámetro alfa y el nivel de confianza.", stringResource.
-				getString("ErrorWindow.Title.Label"),JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog (null,
+                                           learningStringResource.getString ("Learning.PC.IncorrectParameter"),
+                                           stringResource.getString ("ErrorWindow.Title.Label"),
+                                           JOptionPane.ERROR_MESSAGE);
     	return;
     }
-    independenceTester = (String) testerComboBox.getSelectedItem();
+    independenceTester = (String) independenceTesterComboBox.getSelectedItem();
     degreeOfAccuracy = accuracyDegreeText.getText();
     alphaParameter = alphaText.getText();
 	this.setVisible(false);
 }//GEN-LAST:event_AceptButtonActionPerformed
 
     public String getDescription(){
-        return "Test de indep.: " + independenceTester + "\r\nNivel de " +
-        		"confianza: " +  degreeOfAccuracy + "\r\nPar�metro alfa: " + 
-        		alphaParameter;
+        return learningStringResource.getString ("Learning.PC.IndependenceTest.Short")
+               + ": "
+               + independenceTester
+               + "\r\n"
+               + learningStringResource.getString ("Learning.PC.AccuracyDegree")
+               + ": "
+               + degreeOfAccuracy
+               + "\r\n"
+               + learningStringResource.getString ("Learning.Alpha")
+               + ": "
+               + alphaParameter;
     }
     
     public String getIndependenceTester(){
@@ -221,7 +217,7 @@ private void AceptButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JComboBox testerComboBox;
+    private javax.swing.JComboBox<String> independenceTesterComboBox;
     // End of variables declaration//GEN-END:variables
 
     @Override

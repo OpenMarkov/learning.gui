@@ -94,17 +94,16 @@ public class LearningGUI extends javax.swing.JDialog {
     private String filePath = null;
     private String fileName = null;
     
-//    private static LearningGUI aLearningGUI = null;
-    
     /**
      * Directory where the dialog box searches the files.
      */
-    private static String directoryPath = System.getProperty("user.home");
+    private static String directoryPath = System.getProperty("user.home"); 
     
     /**
      * Messages string resource.
      */
     private StringResource stringResource;
+    private StringResource learningStringResource;
     
     private JFrame parent;
     
@@ -168,6 +167,7 @@ public class LearningGUI extends javax.swing.JDialog {
     	
     	stringResource = 
     		StringResourceLoader.getUniqueInstance().getBundleMessages();
+    	learningStringResource = StringResourceLoader.getUniqueInstance().getBundle("Learning");
     	
     	algorithmConfigurationManager = new AlgorithmConfigurationManager (parent);
     	
@@ -213,14 +213,12 @@ public class LearningGUI extends javax.swing.JDialog {
     
     private void loadModelNet(){
     	if(fromArchiveRadioButton.isSelected()){
-            if ((filePath != null) && (!filePath.equals(""))){
+            if ((filePath != null) && (!filePath.equals(""))){ 
                 modelNetTextPane.setText(fileName);
                 if(!isGoodNetFormat(fileName)){
                     JOptionPane.showMessageDialog (null,
-                                                   "El formato del fichero de datos no "
-                                                           + "es correcto.\nLos formatos admitidos son: "
-                                                           + ".elv y .xml",
-                                                   stringResource.getString ("ErrorWindow.Title.Label"),
+                                                   learningStringResource.getString("Learning.IncorrectFileFormat"), 
+                                                   stringResource.getString ("ErrorWindow.Title.Label"), 
                                                    JOptionPane.ERROR_MESSAGE);
                     modelNetFileChooser.setSelectedFile(null);
                     modelNetTextPane.setText(null);
@@ -257,11 +255,10 @@ public class LearningGUI extends javax.swing.JDialog {
                             ((JCheckBox) comp).setEnabled(false);
                         }
                 	} catch (Exception e){
-                		JOptionPane.showMessageDialog(
-    							null, "No fue posible cargar la red modelo.",
-    							stringResource.
-    								getString("ErrorWindow.Title.Label"),
-    							JOptionPane.ERROR_MESSAGE);
+                        JOptionPane.showMessageDialog (null,
+                                                       learningStringResource.getString ("Learning.UnableToLoadModelNet"),
+                                                       stringResource.getString ("ErrorWindow.Title.Label"),
+                                                       JOptionPane.ERROR_MESSAGE);
                 		e.printStackTrace();
                 		modelNetFileChooser.setSelectedFile(null);
                         modelNetTextPane.setText(null);
@@ -290,11 +287,10 @@ public class LearningGUI extends javax.swing.JDialog {
                     modelNet = networkPanel.getProbNet();
             } catch (Exception e){
                 noModelNetRadioButton.setSelected(true);
-                JOptionPane.showMessageDialog(
-						null, "No hay red abierta",
-						stringResource.
-							getString("ErrorWindow.Title.Label"),
-						JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog (null,
+                                               learningStringResource.getString ("Learning.NoOpenNet"),
+                                               stringResource.getString ("ErrorWindow.Title.Label"),
+                                               JOptionPane.ERROR_MESSAGE);
                 modelNetFileChooser.setSelectedFile(null);
                 modelNetTextPane.setText(null);
                 useNodesModelNet.setEnabled(false);
@@ -391,52 +387,48 @@ public class LearningGUI extends javax.swing.JDialog {
         jLabel9 = new javax.swing.JLabel();
         numIntervalsSpinner = new JSpinner(new SpinnerNumberModel(2,
             2,20,1));
-    jLabel10 = new javax.swing.JLabel();
-    numIntervalsCheckBox = new javax.swing.JCheckBox();
-    allVariablesRadioButton = new javax.swing.JRadioButton();
-    selectedVariablesRadioButton = new javax.swing.JRadioButton();
-    modelNetVariablesRadioButton = new javax.swing.JRadioButton();
-    selectDeselectCheckBox = new javax.swing.JCheckBox();
-    jPanel5 = new javax.swing.JPanel();
-    learnButton = new javax.swing.JButton();
-    cancelButton = new javax.swing.JButton();
-    savePreprocessButton = new javax.swing.JButton();
-    resetButton = new javax.swing.JButton();
+        jLabel10 = new javax.swing.JLabel ();
+        numIntervalsCheckBox = new javax.swing.JCheckBox ();
+        allVariablesRadioButton = new javax.swing.JRadioButton ();
+        selectedVariablesRadioButton = new javax.swing.JRadioButton ();
+        modelNetVariablesRadioButton = new javax.swing.JRadioButton ();
+        selectDeselectCheckBox = new javax.swing.JCheckBox ();
+        jPanel5 = new javax.swing.JPanel ();
+        learnButton = new javax.swing.JButton ();
+        cancelButton = new javax.swing.JButton ();
+        savePreprocessButton = new javax.swing.JButton ();
+        resetButton = new javax.swing.JButton ();
+        caseFileChooser.addChoosableFileFilter (new FileFilterArff ());
+        caseFileChooser.addChoosableFileFilter (new FileFilterDbc ());
+        caseFileChooser.addChoosableFileFilter (new FileFilterXls ());
+        caseFileChooser.setFileFilter (caseFileChooser.getAcceptAllFileFilter ());
+        caseFileChooser.setCurrentDirectory (new File (directoryPath));
+        modelNetFileChooser.addChoosableFileFilter (new FileFilterElv ());
+        modelNetFileChooser.addChoosableFileFilter (new FileFilterXml ());
+        modelNetFileChooser.setFileFilter (modelNetFileChooser.getAcceptAllFileFilter ());
+        modelNetFileChooser.setCurrentDirectory (new File (directoryPath));
+        savePreprocessFileChooser.addChoosableFileFilter (new FileFilterArff ());
+        savePreprocessFileChooser.addChoosableFileFilter (new FileFilterDbc ());
+        savePreprocessFileChooser.addChoosableFileFilter (new FileFilterXls ());
+        savePreprocessFileChooser.setFileFilter (savePreprocessFileChooser.getAcceptAllFileFilter ());
+        savePreprocessFileChooser.setCurrentDirectory (new File (directoryPath));
 
-    caseFileChooser.addChoosableFileFilter(new FileFilterArff());
-    caseFileChooser.addChoosableFileFilter(new FileFilterDbc());
-    caseFileChooser.addChoosableFileFilter(new FileFilterXls());
-    caseFileChooser.setFileFilter(caseFileChooser.getAcceptAllFileFilter());
-    caseFileChooser.setCurrentDirectory(new File(directoryPath));
+        setDefaultCloseOperation (javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle (learningStringResource.getString ("Learning.Title"));
+        jPanel1.setBorder (javax.swing.BorderFactory.createTitledBorder (learningStringResource.getString ("Learning.CaseFile")));
+        caseFileTextPane.setEditable (false);
+        caseFileTextPane.setEnabled (false);
+        jScrollPane2.setViewportView (caseFileTextPane);
+        loadCaseFileButton.setText (learningStringResource.getString ("Learning.Open"));
+        loadCaseFileButton.addActionListener (new java.awt.event.ActionListener ()
+            {
+                public void actionPerformed (java.awt.event.ActionEvent evt)
+                {
+                    loadCaseFileButtonActionPerformed (evt);
+                }
+            });
 
-    modelNetFileChooser.addChoosableFileFilter(new FileFilterElv());
-    modelNetFileChooser.addChoosableFileFilter(new FileFilterXml());
-    modelNetFileChooser.setFileFilter(modelNetFileChooser.getAcceptAllFileFilter());
-    modelNetFileChooser.setCurrentDirectory(new File(directoryPath));
-
-    savePreprocessFileChooser.addChoosableFileFilter(new FileFilterArff());
-    savePreprocessFileChooser.addChoosableFileFilter(new FileFilterDbc());
-    savePreprocessFileChooser.addChoosableFileFilter(new FileFilterXls());
-    savePreprocessFileChooser.setFileFilter(savePreprocessFileChooser.getAcceptAllFileFilter());
-    savePreprocessFileChooser.setCurrentDirectory(new File(directoryPath));
-
-    setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-    setTitle("OpenMarkov - Aprendizaje");
-
-    jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder("Archivo de casos"));
-
-    caseFileTextPane.setEditable(false);
-    caseFileTextPane.setEnabled(false);
-    jScrollPane2.setViewportView(caseFileTextPane);
-
-    loadCaseFileButton.setText("Abrir");
-    loadCaseFileButton.addActionListener(new java.awt.event.ActionListener() {
-        public void actionPerformed(java.awt.event.ActionEvent evt) {
-            loadCaseFileButtonActionPerformed(evt);
-        }
-    });
-
-    jLabel1.setText("Archivo de casos:");
+    jLabel1.setText("Archivo de casos:"); 
 
     org.jdesktop.layout.GroupLayout jPanel1Layout = new org.jdesktop.layout.GroupLayout(jPanel1);
     jPanel1.setLayout(jPanel1Layout);
@@ -464,10 +456,10 @@ public class LearningGUI extends javax.swing.JDialog {
             .addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
     );
 
-    jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder("Algoritmo"));
+    jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(learningStringResource.getString("Learning.Algorithm"))); 
     jPanel3.setPreferredSize(new java.awt.Dimension(460, 203));
 
-    AlgorithmLabel.setText("Algoritmo:");
+    AlgorithmLabel.setText("Algoritmo:"); 
 
     algorithmComboBox.setModel(new javax.swing.DefaultComboBoxModel<Object>(LearningManager.getAlgorithmNames().toArray ()));
     algorithmComboBox.addActionListener(new java.awt.event.ActionListener() {
@@ -498,7 +490,7 @@ public class LearningGUI extends javax.swing.JDialog {
     //optionsTextArea.setText(HillClimbingOptionsGUI.getUniqueInstance(parent).getDescription());
     jScrollPane1.setViewportView(optionsTextArea);
 
-    optionsButton.setText("Opciones");
+    optionsButton.setText(learningStringResource.getString("Learning.Options")); 
     optionsButton.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
             optionsButtonActionPerformed(evt);
@@ -539,14 +531,14 @@ public class LearningGUI extends javax.swing.JDialog {
             .addContainerGap())
     );
 
-    jPanel7.setBorder(javax.swing.BorderFactory.createTitledBorder("Tipo de aprendizaje"));
+    jPanel7.setBorder(javax.swing.BorderFactory.createTitledBorder(learningStringResource.getString("Learning.LearningType"))); 
 
     LearningTypeButtonGroup.add(InteractiveLearningRadioButton);
     InteractiveLearningRadioButton.setSelected(true);
-    InteractiveLearningRadioButton.setText("Aprendizaje interactivo");
+    InteractiveLearningRadioButton.setText(learningStringResource.getString("Learning.Interactive")); 
 
     LearningTypeButtonGroup.add(automaticLearningRadioButton);
-    automaticLearningRadioButton.setText("Aprendizaje automático");
+    automaticLearningRadioButton.setText(learningStringResource.getString("Learning.Automatic")); 
 
     org.jdesktop.layout.GroupLayout jPanel7Layout = new org.jdesktop.layout.GroupLayout(jPanel7);
     jPanel7.setLayout(jPanel7Layout);
@@ -592,26 +584,26 @@ public class LearningGUI extends javax.swing.JDialog {
             .add(50, 50, 50))
     );
 
-    generalTabbedPane.addTab("   General   ", generalPanel);
+    generalTabbedPane.addTab(learningStringResource.getString("Learning.General"), generalPanel); 
 
-    jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder("Seleccionar red modelo"));
+    jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(learningStringResource.getString("Learning.ChooseModelNet"))); 
 
     noModelNetRadioButton.setSelected(true);
-    noModelNetRadioButton.setText("No usar red modelo");
+    noModelNetRadioButton.setText(learningStringResource.getString("Learning.DontUseModelNet")); 
     noModelNetRadioButton.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
             noModelNetRadioButtonActionPerformed(evt);
         }
     });
 
-    fromArchiveRadioButton.setText("Abrir red modelo desde archivo");
+    fromArchiveRadioButton.setText(learningStringResource.getString("Learning.LoadModelNetFromFile")); 
     fromArchiveRadioButton.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
             fromArchiveRadioButtonActionPerformed(evt);
         }
     });
 
-    fromCarmenRadioButton.setText("Tomar la red abierta en OpenMarkov");
+    fromCarmenRadioButton.setText(learningStringResource.getString("Learning.TakeOpenModelNet")); 
     fromCarmenRadioButton.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
             fromCarmenRadioButtonActionPerformed(evt);
@@ -622,9 +614,9 @@ public class LearningGUI extends javax.swing.JDialog {
     modelNetTextPane.setEnabled(false);
     jScrollPane3.setViewportView(modelNetTextPane);
 
-    jLabel2.setText("Red modelo:");
+    jLabel2.setText(learningStringResource.getString("Learning.ModelNet")); 
 
-    loadModelNetButton.setText("Abrir");
+    loadModelNetButton.setText("Abrir"); 
     loadModelNetButton.setEnabled(false);
     loadModelNetButton.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -674,9 +666,9 @@ public class LearningGUI extends javax.swing.JDialog {
             .addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
     );
 
-    jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder("Uso de la red modelo"));
+    jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder(learningStringResource.getString("Learning.ModelNetUse"))); 
 
-    useNodesModelNet.setText("Usar sólo las posiciones de los nodos");
+    useNodesModelNet.setText(learningStringResource.getString("Learning.ModelNetUseOnlyPositions")); 
     useNodesModelNet.setEnabled(false);
     useNodesModelNet.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -684,13 +676,13 @@ public class LearningGUI extends javax.swing.JDialog {
         }
     });
 
-    addLinkModelNet.setText("Permitir añadir enlaces");
+    addLinkModelNet.setText(learningStringResource.getString("Learning.AllowLinkAddition")); 
     addLinkModelNet.setEnabled(false);
 
-    deleteLinksModelNet.setText("Permitir borrar enlaces");
+    deleteLinksModelNet.setText(learningStringResource.getString("Learning.AllowLinkRemoval")); 
     deleteLinksModelNet.setEnabled(false);
 
-    invertLinksModelNet.setText("Permitir invertir enlaces");
+    invertLinksModelNet.setText(learningStringResource.getString("Learning.AllowLinkInversion")); 
     invertLinksModelNet.setEnabled(false);
 
     org.jdesktop.layout.GroupLayout jPanel4Layout = new org.jdesktop.layout.GroupLayout(jPanel4);
@@ -720,7 +712,7 @@ public class LearningGUI extends javax.swing.JDialog {
             .addContainerGap(22, Short.MAX_VALUE))
     );
 
-    deleteLinksModelNet.getAccessibleContext().setAccessibleName("deleteCheckBox");
+    deleteLinksModelNet.getAccessibleContext().setAccessibleName("deleteCheckBox"); 
 
     org.jdesktop.layout.GroupLayout modelNetPanelLayout = new org.jdesktop.layout.GroupLayout(modelNetPanel);
     modelNetPanel.setLayout(modelNetPanelLayout);
@@ -743,7 +735,7 @@ public class LearningGUI extends javax.swing.JDialog {
             .add(16, 16, 16))
     );
 
-    generalTabbedPane.addTab("Red modelo", modelNetPanel);
+    generalTabbedPane.addTab("Red modelo", modelNetPanel); 
 
     jScrollPane4.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
 
@@ -836,9 +828,9 @@ public class LearningGUI extends javax.swing.JDialog {
         }
     });
 
-    jLabel6.setText("Tratar valores ausentes:");
+    jLabel6.setText(learningStringResource.getString("Learning.TreatAbsentValues")); 
 
-    jLabel8.setText("Discretizar:");
+    jLabel8.setText(learningStringResource.getString("Learning.Discretize")); 
 
     discretizeComboBox.setModel(new javax.swing.DefaultComboBoxModel(Discretization.getOptions()));
     discretizeComboBox.setPreferredSize(new java.awt.Dimension(27, 20));
@@ -850,13 +842,13 @@ public class LearningGUI extends javax.swing.JDialog {
         }
     });
 
-    jLabel3.setText("Variables");
+    jLabel3.setText(learningStringResource.getString("Learning.Variables")); 
 
-    jLabel4.setText("Valores Ausentes");
+    jLabel4.setText(learningStringResource.getString("Learning.AbsentValues")); 
 
-    jLabel5.setText("Discretización");
+    jLabel5.setText(learningStringResource.getString("Learning.Discretization")); 
 
-    jLabel9.setText("Número de intervalos");
+    jLabel9.setText(learningStringResource.getString("Learning.IntervalCount")); 
 
     numIntervalsSpinner.setEnabled(false);
     numIntervalsSpinner.addChangeListener(new javax.swing.event.ChangeListener() {
@@ -865,9 +857,9 @@ public class LearningGUI extends javax.swing.JDialog {
         }
     });
 
-    jLabel10.setText("Intervalos:");
+    jLabel10.setText(learningStringResource.getString("Learning.Intervals")); 
 
-    numIntervalsCheckBox.setText("Mismo número intervalos");
+    numIntervalsCheckBox.setText(learningStringResource.getString("Learning.SameIntervalCount")); 
     numIntervalsCheckBox.setContentAreaFilled(false);
     numIntervalsCheckBox.setMargin(new java.awt.Insets(2, 2, 2, 0));
     numIntervalsCheckBox.addActionListener(new java.awt.event.ActionListener() {
@@ -877,7 +869,7 @@ public class LearningGUI extends javax.swing.JDialog {
     });
 
     allVariablesRadioButton.setSelected(true);
-    allVariablesRadioButton.setText("Usar todas las variables");
+    allVariablesRadioButton.setText(learningStringResource.getString("Learning.UseAllVariables")); 
     allVariablesRadioButton.setEnabled(false);
     allVariablesRadioButton.setPreferredSize(new java.awt.Dimension(93, 20));
     allVariablesRadioButton.addActionListener(new java.awt.event.ActionListener() {
@@ -886,7 +878,7 @@ public class LearningGUI extends javax.swing.JDialog {
         }
     });
 
-    selectedVariablesRadioButton.setText("Usar las variables seleccionadas");
+    selectedVariablesRadioButton.setText(learningStringResource.getString("Learning.UseSelectedVariables")); 
     selectedVariablesRadioButton.setEnabled(false);
     selectedVariablesRadioButton.setPreferredSize(new java.awt.Dimension(93, 20));
     selectedVariablesRadioButton.addActionListener(new java.awt.event.ActionListener() {
@@ -895,7 +887,7 @@ public class LearningGUI extends javax.swing.JDialog {
         }
     });
 
-    modelNetVariablesRadioButton.setText("Usar las variables de la red modelo");
+    modelNetVariablesRadioButton.setText(learningStringResource.getString("Learning.UseModelNetVariables")); 
     modelNetVariablesRadioButton.setEnabled(false);
     modelNetVariablesRadioButton.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -903,7 +895,7 @@ public class LearningGUI extends javax.swing.JDialog {
         }
     });
 
-    selectDeselectCheckBox.setText("Seleccionar / Deseleccionar todas las variables");
+    selectDeselectCheckBox.setText(learningStringResource.getString("Learning.SelectAllVariables")); 
     selectDeselectCheckBox.setEnabled(false);
     selectDeselectCheckBox.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -995,9 +987,9 @@ public class LearningGUI extends javax.swing.JDialog {
             .add(52, 52, 52))
     );
 
-    generalTabbedPane.addTab("   Variables   ", variablesPanel);
+    generalTabbedPane.addTab("   "+learningStringResource.getString("Learning.Variables")+ "   ", variablesPanel); 
 
-    learnButton.setText("Aprender Red");
+    learnButton.setText(learningStringResource.getString("Learning.LearnNet")); 
     learnButton.setEnabled(false);
     learnButton.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -1005,7 +997,7 @@ public class LearningGUI extends javax.swing.JDialog {
         }
     });
 
-    cancelButton.setText("Cancelar");
+    cancelButton.setText(learningStringResource.getString("Learning.Cancel")); 
     cancelButton.setPreferredSize(new java.awt.Dimension(99, 23));
     cancelButton.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -1013,7 +1005,7 @@ public class LearningGUI extends javax.swing.JDialog {
         }
     });
 
-    savePreprocessButton.setText("Guardar base de datos");
+    savePreprocessButton.setText(learningStringResource.getString("Learning.SaveDatabase")); 
     savePreprocessButton.setEnabled(false);
     savePreprocessButton.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -1021,7 +1013,7 @@ public class LearningGUI extends javax.swing.JDialog {
         }
     });
 
-    resetButton.setText("Valores Iniciales");
+    resetButton.setText(learningStringResource.getString("Learning.InitialValues")); 
     resetButton.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
             resetButtonActionPerformed(evt);
@@ -1106,14 +1098,12 @@ public class LearningGUI extends javax.swing.JDialog {
     
     private void loadCaseFile(){
     	String path = caseFileChooser.getSelectedFile().getAbsolutePath();
-        if ((path != null) && (!path.equals(""))){
+        if ((path != null) && (!path.equals(""))){ 
             CaseDatabaseReader reader = DatabaseReaderFactory.getReader (FilenameUtils.getExtension (path)); 
             if(reader == null){
             	JOptionPane.showMessageDialog(
-    					null, "El formato del fichero de datos no " +
-                        "es " + "correcto.\nLos formatos admitidos son: " +
-                        ".dbc, .arff " + "y .xls",
-    					stringResource.getString("ErrorWindow.Title.Label"),
+    					null, learningStringResource.getString("Learning.IncorrectCaseDatabaseFileFormat"),  
+    					stringResource.getString("ErrorWindow.Title.Label"), 
     					JOptionPane.ERROR_MESSAGE);
                 caseFileChooser.setSelectedFile(null);
                 caseFileTextPane.setText(null);
@@ -1187,10 +1177,8 @@ public class LearningGUI extends javax.swing.JDialog {
             if(fileName != null){
                 if(!isGoodNetFormat(fileName)){
                 	JOptionPane.showMessageDialog(
-        					null, "El formato del fichero de datos no " +
-                            "es " + "correcto.\nLos formatos admitidos son: " +
-                            ".elv, .xml y .pgmx",
-        					stringResource.getString("ErrorWindow.Title.Label"),
+        					null, learningStringResource.getString("Learning.IncorrectFileFormat"), 
+        					stringResource.getString("ErrorWindow.Title.Label"), 
         					JOptionPane.ERROR_MESSAGE);
                     modelNetFileChooser.setSelectedFile(null);
                     modelNetTextPane.setText(null);
@@ -1221,9 +1209,9 @@ public class LearningGUI extends javax.swing.JDialog {
                         }
                 	} catch (Exception e){
                 		JOptionPane.showMessageDialog(
-    							null, "No fue posible cargar la red modelo.",
+    							null, learningStringResource.getString("Learning.UnableToLoadModelNet"), 
     							stringResource.
-    								getString("ErrorWindow.Title.Label"),
+    								getString("ErrorWindow.Title.Label"), 
     							JOptionPane.ERROR_MESSAGE);
                 		e.printStackTrace();
                 	}
@@ -1242,11 +1230,11 @@ public class LearningGUI extends javax.swing.JDialog {
 		FileChooser fileChooser = new FileChooser();
 
 		fileChooser.setDialogTitle( stringResource
-			.getString( "OpenNetwork.Title.Label" ) );
+			.getString( "OpenNetwork.Title.Label" ) ); 
 		File currentDirectory =
 			new File( OpenMarkovPreferences.get(
 				OpenMarkovPreferences.LAST_OPEN_DIRECTORY,
-				OpenMarkovPreferences.OPENMARKOV_DIRECTORIES, "." ) );
+				OpenMarkovPreferences.OPENMARKOV_DIRECTORIES, "." ) ); 
 		fileChooser.setCurrentDirectory( currentDirectory );
 		fileChooser.setFileFilter(new FileFilterPGMX());
 		filePath =
@@ -1287,14 +1275,12 @@ public class LearningGUI extends javax.swing.JDialog {
         
             String path = savePreprocessFileChooser.getSelectedFile().
                     getAbsolutePath();
-            if ((path != null) && (!path.equals(""))){
+            if ((path != null) && (!path.equals(""))){ 
                 CaseDatabaseWriter writer = DatabaseWriterFactory.getWriter (FilenameUtils.getExtension (path));
                 if(writer == null){
                 	JOptionPane.showMessageDialog(
-        					null, "El formato del fichero de datos no " +
-                            "es " + "correcto.\nLos formatos admitidos son: " +
-                            ".dbc, .arff " + "y .xls",
-        					stringResource.getString("ErrorWindow.Title.Label"),
+        					null, learningStringResource.getString("Learning.IncorrectCaseDatabaseFileFormat"),  
+        					stringResource.getString("ErrorWindow.Title.Label"), 
         					JOptionPane.ERROR_MESSAGE);
                 }
                 else{
@@ -1308,10 +1294,9 @@ public class LearningGUI extends javax.swing.JDialog {
                                 cases);
                         if (probNet == null) {
                         	JOptionPane.showMessageDialog(
-                					null, "Ha de seleccionar las " +
-                                    "variables a utilizar en el aprendizaje.",
+                					null, learningStringResource.getString("Learning.MustChooseVariables"), 
                 					stringResource.getString(
-                							"ErrorWindow.Title.Label"),
+                							"ErrorWindow.Title.Label"), 
                 					JOptionPane.ERROR_MESSAGE);
                             return;
                         }
@@ -1343,12 +1328,12 @@ public class LearningGUI extends javax.swing.JDialog {
             ModelNetUse modelNetUse = new ModelNetUse();
             
             try {
-                if ((sourcePath == null) || (sourcePath.equals(""))){
-                	JOptionPane.showMessageDialog(
-        					null, "Ha de cargar un fichero de casos.",
-        					stringResource.getString(
-        							"ErrorWindow.Title.Label"),
-        					JOptionPane.ERROR_MESSAGE);
+                if ((sourcePath == null) || (sourcePath.equals ("")))
+                {
+                    JOptionPane.showMessageDialog (null,
+                                                   learningStringResource.getString ("Learning.MustLoadACaseDatabase"),
+                                                   stringResource.getString ("ErrorWindow.Title.Label"),
+                                                   JOptionPane.ERROR_MESSAGE);
                     return;
                 }
                 
@@ -1358,15 +1343,14 @@ public class LearningGUI extends javax.swing.JDialog {
                 try{
 	                probNet = AbsentValues.preprocess(getSelectedVariables(),
 	                        selectedPreprocessOptions, probNet, cases);
-	                if (probNet == null){
-	                	JOptionPane.showMessageDialog(
-	        					null, "Ha de seleccionar las variables" +
-	                                    "a utilizar en el aprendizaje.\n",
-	        					stringResource.getString(
-	        							"ErrorWindow.Title.Label"),
-	        					JOptionPane.ERROR_MESSAGE);
-	                    return;
-	                }
+                    if (probNet == null)
+                    {
+                        JOptionPane.showMessageDialog (null,
+                                                       learningStringResource.getString ("Learning.MustChooseVariables"),
+                                                       stringResource.getString ("ErrorWindow.Title.Label"),
+                                                       JOptionPane.ERROR_MESSAGE);
+                        return;
+                    }
 	                cases = AbsentValues.getNewCases();
 	                
 	                probNet = Discretization.discretize(getSelectedVariables(),
@@ -1376,9 +1360,9 @@ public class LearningGUI extends javax.swing.JDialog {
 	                cases = Discretization.getCases();
                 } catch (Exception e){
                 	JOptionPane.showMessageDialog(
-							null, "Error en el preprocesamiento",
+							null, learningStringResource.getString("Learning.ErrorPreprocessing"), 
 							stringResource.
-								getString("ErrorWindow.Title.Label"),
+								getString("ErrorWindow.Title.Label"), 
 							JOptionPane.ERROR_MESSAGE);
             		e.printStackTrace();
             	}
@@ -1416,8 +1400,8 @@ public class LearningGUI extends javax.swing.JDialog {
                     /* Get elapsed time in milliseconds */
                     long elapsedTimeMillis = System.currentTimeMillis() - start;
                             
-                    System.out.print("\n * Aprendizaje terminado.\n\t Tiempo transcurrido: " 
-                           + calculateTime(elapsedTimeMillis) + "\n");
+                    System.out.print(learningStringResource.getString("Learning.LearningFinished")  
+                           + calculateTime(elapsedTimeMillis) + "\n"); 
                 }
                 else{
                     // INTERACTIVE LEARNING
@@ -1434,9 +1418,9 @@ public class LearningGUI extends javax.swing.JDialog {
                 this.setVisible(false);
             } catch (Exception e) {
             	JOptionPane.showMessageDialog(
-						null, "Error en el aprendizaje" + e.getLocalizedMessage (),
+						null, learningStringResource.getString("Learning.Error") + e.getLocalizedMessage (), 
 						stringResource.
-							getString("ErrorWindow.Title.Label"),
+							getString("ErrorWindow.Title.Label"), 
 						JOptionPane.ERROR_MESSAGE);
 				e.printStackTrace();
 			} 
@@ -1447,7 +1431,7 @@ public class LearningGUI extends javax.swing.JDialog {
          */
         private void setProperName(){
         	String name = sourcePath.substring(sourcePath.lastIndexOf('\\') + 1,
-                    sourcePath.lastIndexOf('.')) + "_learned";
+                    sourcePath.lastIndexOf('.')) + learningStringResource.getString("Learning.NetSuffix"); 
         	probNet.setName(name);
         }
         
@@ -1513,8 +1497,8 @@ public class LearningGUI extends javax.swing.JDialog {
             } catch (Exception e){
                 noModelNetRadioButton.setSelected(true);
                 JOptionPane.showMessageDialog(
-    					null, "No hay red abierta.",
-    					stringResource.getString("ErrorWindow.Title.Label"),
+    					null, learningStringResource.getString("Learning.NoOpenNet"), 
+    					stringResource.getString("ErrorWindow.Title.Label"), 
     					JOptionPane.ERROR_MESSAGE);
                 return;
             }
@@ -1561,9 +1545,9 @@ public class LearningGUI extends javax.swing.JDialog {
         private void modelNetVariablesRadioButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_modelNetVariablesRadioButtonActionPerformed
             if (modelNet == null){
             	JOptionPane.showMessageDialog(
-						null, "No hay red modelo.",
+						null, learningStringResource.getString("Learning.NoModelNet"), 
 						stringResource.
-							getString("ErrorWindow.Title.Label"),
+							getString("ErrorWindow.Title.Label"), 
 						JOptionPane.ERROR_MESSAGE);
                 allVariablesRadioButton.setSelected(true);
                 return;
@@ -1613,6 +1597,8 @@ private void optionsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN
 
 private void algorithmComboBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_algorithmComboBoxActionPerformed
     String selectedAlgorithm = (String) algorithmComboBox.getSelectedItem();
+    optionsGUI = algorithmConfigurationManager.getByName (selectedAlgorithm);
+    optionsTextArea.setText (optionsGUI.getDescription ());
 //    TODO: Make Dynamic
 //    if (selectedAlgorithm.equals(LearningManager.algorithms[0])){
 //        optionsTextArea.setText(HillClimbingOptionsGUI.
@@ -1734,40 +1720,40 @@ private void algorithmComboBoxActionPerformed(java.awt.event.ActionEvent evt) {/
     }
     
     private static boolean isELV(String path){
-        String extension = "";
+        String extension = ""; 
         int i = path.lastIndexOf('.');
 
         if ((i > 0) && (i < (path.length() - 1))) {
             extension = path.substring(i + 1).toLowerCase();
         }
         
-        if (extension.equals("elv"))
+        if (extension.equals("elv")) 
             return true;
         return false;
     }
      
     private static boolean isXML(String path){
-        String extension = "";
+        String extension = ""; 
         int i = path.lastIndexOf('.');
 
         if ((i > 0) && (i < (path.length() - 1))) {
             extension = path.substring(i + 1).toLowerCase();
         }
         
-        if (extension.equals("xml"))
+        if (extension.equals("xml")) 
             return true;
         return false;
     }
     
     private static boolean isPGMX(String path){
-        String extension = "";
+        String extension = ""; 
         int i = path.lastIndexOf('.');
 
         if ((i > 0) && (i < (path.length() - 1))) {
             extension = path.substring(i + 1).toLowerCase();
         }
         
-        if (extension.equals("pgmx"))
+        if (extension.equals("pgmx")) 
             return true;
         return false;
     }
@@ -1788,8 +1774,8 @@ private void algorithmComboBoxActionPerformed(java.awt.event.ActionEvent evt) {/
         seconds = (int) (elapsedTimeMillis / 1000);
         elapsedTimeMillis -= seconds * 1000;
         
-        timeString.append(minutes + "' " + seconds + "\" " + elapsedTimeMillis 
-                + " ms.");
+        timeString.append(minutes + "' " + seconds + "\" " + elapsedTimeMillis   
+                + " ms."); 
         
         return timeString.toString();
     }    

@@ -25,7 +25,6 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.math.BigDecimal;
-import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Collections;
 
@@ -37,12 +36,15 @@ import javax.swing.table.JTableHeader;
 import javax.swing.table.TableColumnModel;
 
 import org.openmarkov.core.action.BaseLinkEdit;
+import org.openmarkov.core.gui.localize.StringResource;
+import org.openmarkov.core.gui.localize.StringResourceLoader;
 import org.openmarkov.core.learning.editionsgenerator.EditAndScorePair;
 
 /**
  * 
  * @author Inigo
  */
+@SuppressWarnings("serial")
 public class EditionsTable extends javax.swing.JTable {
 
 	public static final boolean ASCENDING = false;
@@ -53,13 +55,21 @@ public class EditionsTable extends javax.swing.JTable {
 	private ArrayList<EditionsTableRow> rows;
 	private ArrayList<EditSelectionListener> listeners;	
 	private EditionsTableModel tableModel;
+    private StringResource learningStringResource;
+	
 
 	/** Creates new EditionsTable */
 	public EditionsTable(String escalarName) {
 		super();
 		listeners = new ArrayList<EditSelectionListener>();
+        learningStringResource = 
+                StringResourceLoader.getUniqueInstance().getBundle("Learning");
+		
 
-		tableModel = new EditionsTableModel(new String[] { "Operation", "Node1", "Node2", escalarName });
+		tableModel = new EditionsTableModel(new String[] { learningStringResource.getString ("Learning.Interactive.EditType"), 
+		                                                   learningStringResource.getString ("Learning.Interactive.SourceNode"),
+		                                                   learningStringResource.getString ("Learning.Interactive.DestinationNode"),
+		                                                   escalarName });
 
 		this.getSelectionModel().setSelectionMode(
 				ListSelectionModel.SINGLE_SELECTION);
@@ -73,8 +83,6 @@ public class EditionsTable extends javax.swing.JTable {
 
 	public void fill(ArrayList<EditAndScorePair> edits)
 	{
-		DecimalFormat score = new DecimalFormat("#0.00");
-		
 		rows = new ArrayList<EditionsTable.EditionsTableRow>();
 		
 		for (EditAndScorePair edit : edits) {
@@ -118,7 +126,8 @@ public class EditionsTable extends javax.swing.JTable {
 		getSelectionModel().setSelectionInterval(0, 0);
 	}
 	
-	private void sortTable(boolean sortMode) {
+	@SuppressWarnings("unchecked")
+    private void sortTable(boolean sortMode) {
 		
 		Collections.sort(rows);
 		populateTable(rows);
@@ -146,7 +155,8 @@ public class EditionsTable extends javax.swing.JTable {
 		}
 	}
 	
-	private class EditionsTableRow implements Comparable{
+	@SuppressWarnings("rawtypes")
+    private class EditionsTableRow implements Comparable{
 		
 		private BaseLinkEdit edit;
 		private String node1, node2, operation;
@@ -167,7 +177,8 @@ public class EditionsTable extends javax.swing.JTable {
 					this.score};
 		}
 
-		public BaseLinkEdit getEdit() {
+		@SuppressWarnings("unused")
+        public BaseLinkEdit getEdit() {
 			return this.edit;
 		}
 

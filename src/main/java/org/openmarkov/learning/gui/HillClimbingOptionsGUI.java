@@ -58,22 +58,22 @@ public class HillClimbingOptionsGUI extends AlgorithmOptionsGUI {
         AceptButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setTitle("Algoritmo del gradiente: Opciones");
+        setTitle(learningStringResource.getString ("Learning.HillClimbing.Title"));
         setResizable(false);
 
-        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder("Algoritmo del gradiente: Opciones"));
+        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(learningStringResource.getString ("Learning.HillClimbing.Title")));
 
-        MetricLabel.setText("Métrica:");
+        MetricLabel.setText(learningStringResource.getString ("Learning.HillClimbing.Metric"));
 
         metricComboBox.setModel(new javax.swing.DefaultComboBoxModel<Object>(metricManager.getAllMetricNames ().toArray ()));
         metric = (String) metricComboBox.getSelectedItem();
         
         alphaText.setText(alphaParameter);
 
-        jLabel7.setText("Parámetro alfa:");
-        jLabel7.setToolTipText("Parámetro alfa usado en el aprendizaje estructural.\nEl parámetro ha de pertenecer al intervalo [0, 1].\nEl valor de 1 corresponde a la correcciÃ³n de Laplace.\nEl valor de 0 implica no usar ningún tipo de corrección.\n");
+        jLabel7.setText(learningStringResource.getString ("Learning.Alpha"));
+        jLabel7.setToolTipText(learningStringResource.getString ("Learning.Alpha.Tooltip"));
 
-        AceptButton.setText("Aceptar");
+        AceptButton.setText(learningStringResource.getString ("Learning.Ok"));
         AceptButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 AceptButtonActionPerformed(evt);
@@ -142,18 +142,17 @@ private void AceptButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
     try{
     	double alpha = Double.parseDouble(alphaText.getText());
     	if ((alpha < 0) || (alpha > 1)){
-    		JOptionPane.showMessageDialog(
-        			null, "Ha de introducir un valor numérico entre 0 y 1 para " +
-					"el parámetro alfa.", stringResource.
-					getString("ErrorWindow.Title.Label"),
-					JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog (null,
+                                               learningStringResource.getString ("Learning.Alpha.Error"),
+                                               stringResource.getString ("ErrorWindow.Title.Label"),
+                                               JOptionPane.ERROR_MESSAGE);
     		return;
     	}
     } catch (NumberFormatException e){
-    	JOptionPane.showMessageDialog(
-    			null, "Ha de introducir un valor numérico entre 0 y 1 para el "+
-				"parámetro alfa.", stringResource.
-				getString("ErrorWindow.Title.Label"),JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog (null,
+                                           learningStringResource.getString ("Learning.Alpha.Error"),
+                                           stringResource.getString ("ErrorWindow.Title.Label"),
+                                           JOptionPane.ERROR_MESSAGE);
     	return;
     }
     metric = (String) metricComboBox.getSelectedItem();
@@ -162,7 +161,13 @@ private void AceptButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
 }//GEN-LAST:event_AceptButtonActionPerformed
 
     public String getDescription(){
-        return "Metric: " + metric + "\r\nAlpha: " + alphaParameter;
+        return learningStringResource.getString ("Learning.HillClimbing.Metric")
+               + ": "
+               + metric
+               + "\r\n"
+               + learningStringResource.getString ("Learning.Alpha")
+               + ": "
+               + alphaParameter;
     }
     
     public String getMetric(){
