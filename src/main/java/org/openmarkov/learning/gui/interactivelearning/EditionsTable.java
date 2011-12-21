@@ -36,6 +36,7 @@ import javax.swing.table.JTableHeader;
 import javax.swing.table.TableColumnModel;
 
 import org.openmarkov.core.action.BaseLinkEdit;
+import org.openmarkov.core.action.PNEdit;
 import org.openmarkov.core.gui.localize.StringResource;
 import org.openmarkov.core.gui.localize.StringResourceLoader;
 import org.openmarkov.core.learning.editionsgenerator.EditAndScorePair;
@@ -105,7 +106,7 @@ public class EditionsTable extends javax.swing.JTable {
 			listener.editionPerformed(action);
 	}
 	
-	public BaseLinkEdit getSelectedEdit()
+	public PNEdit getSelectedEdit()
 	{
 		
 		return (getSelectedRow()>= 0)? rows.get(getSelectedRow()).edit : null;
@@ -158,16 +159,23 @@ public class EditionsTable extends javax.swing.JTable {
 	@SuppressWarnings("rawtypes")
     private class EditionsTableRow implements Comparable{
 		
-		private BaseLinkEdit edit;
+		private PNEdit edit;
 		private String node1, node2, operation;
 		private boolean isAllowed;
 		private double score;
 		public EditionsTableRow(EditAndScorePair editAndScore)
 		{
 			this.edit = editAndScore.getEdition();
-			this.node1 = editAndScore.getEdition().getVariable1().getName();
-			this.node2 = editAndScore.getEdition().getVariable2().getName(); 
-			this.operation = editAndScore.getEdition().getOperationName();
+			if(BaseLinkEdit.class.isAssignableFrom (this.edit.getClass ()))
+			{
+			    BaseLinkEdit baseLinkEdit = (BaseLinkEdit)this.edit;
+    			this.node1 = baseLinkEdit.getVariable1().getName();
+    			this.node2 = baseLinkEdit.getVariable2().getName(); 
+    			this.operation = baseLinkEdit.getOperationName();
+			}else
+			{
+			    this.operation = this.edit.toString ();
+			}
 			this.isAllowed = editAndScore.isAllowed();
 			this.score = new BigDecimal(editAndScore.getScore()).setScale(2, BigDecimal.ROUND_FLOOR).doubleValue();
 		}
@@ -178,7 +186,7 @@ public class EditionsTable extends javax.swing.JTable {
 		}
 
 		@SuppressWarnings("unused")
-        public BaseLinkEdit getEdit() {
+        public PNEdit getEdit() {
 			return this.edit;
 		}
 
@@ -261,9 +269,9 @@ public class EditionsTable extends javax.swing.JTable {
 	public class EditionEvent
 	{
 		private Object source;
-		private BaseLinkEdit edition;
+		private PNEdit edition;
 		
-		public EditionEvent(Object source, BaseLinkEdit edition)
+		public EditionEvent(Object source, PNEdit edition)
 		{
 			this.source = source;
 			this.edition = edition;
@@ -272,7 +280,7 @@ public class EditionsTable extends javax.swing.JTable {
 		public Object getSource()
 		{ return this.source; }
 
-		public BaseLinkEdit getEdition()
+		public PNEdit getEdition()
 		{ return this.edition; }
 	}
 	

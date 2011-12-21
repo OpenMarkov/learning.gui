@@ -75,7 +75,8 @@ import org.openmarkov.learning.io.DatabaseWriterFactory;
  * @author joliva
  * @author manuel      
  * @author fjdiez          
- * @version 1.0
+ * @author ibermejo
+ * @version 1.1
  * @since OpenMarkov 1.0 */
 @SuppressWarnings("serial")
 @ToolPlugin( name="Learning", command="Tools.Learning")
@@ -119,47 +120,10 @@ public class LearningGUI extends javax.swing.JDialog {
     private AlgorithmOptionsGUI optionsGUI;
     
     /**
-	 * singleton for LearningGUI
-	 * 
-	 * @param parent the parent for the LearningGUI frame
-	 * @return anAboutBox dialog
-	 */
-//	public static LearningGUI getUniqueInstance(JFrame parent) {
-//		
-//		if (aLearningGUI == null) { // singleton
-//			aLearningGUI = new LearningGUI(parent);
-//		}
-//		/* The dialog is already created but not visible. We have to
-//		 * reload the data and model network because they could have 
-//		 * been changed.
-//		 */
-//		else { 
-//			if (caseFileChooser.getSelectedFile() != null){
-//				if (caseFileChooser.getSelectedFile().isFile()){
-//					loadCaseFile();
-//				}
-//				else {
-//					caseFileChooser.setSelectedFile(null);
-//					caseFileTextPane.setText("");
-//					JOptionPane.showMessageDialog(
-//							null, "No se ha podido encontrar " +
-//									"el archivo abierto anteriormente: " +
-//									caseFileChooser.getSelectedFile().getName(),
-//							stringResource.getString("ErrorWindow.Title.Label"),
-//							JOptionPane.ERROR_MESSAGE);
-//				}
-//			}
-//			if (((fromArchiveRadioButton.isSelected()) && 
-//					(modelNetFileChooser.getSelectedFile() != null)) ||
-//					(fromCarmenRadioButton.isSelected()))
-//					loadModelNet();
-//			aLearningGUI.setVisible(true);
-//		}
-//		return aLearningGUI;
-//	}
-    
-    
-    /** Creates new form NewLearningGUI */
+     * 
+     * Constructor for LearningGUI.
+     * @param parent
+     */
     public LearningGUI(JFrame parent) {
     	
     	super(parent,true);
@@ -215,7 +179,7 @@ public class LearningGUI extends javax.swing.JDialog {
     	if(fromFileRadioButton.isSelected()){
             if ((filePath != null) && (!filePath.equals(""))){ 
                 modelNetTextPane.setText(fileName);
-                if(!isGoodNetFormat(fileName)){
+                if(!isSupportedNetFormat(fileName)){
                     JOptionPane.showMessageDialog (null,
                                                    learningStringResource.getString("Learning.IncorrectFileFormat"), 
                                                    stringResource.getString ("ErrorWindow.Title.Label"), 
@@ -1175,11 +1139,11 @@ public class LearningGUI extends javax.swing.JDialog {
         	requestNetworkFileToOpen();
         	
             if(fileName != null){
-                if(!isGoodNetFormat(fileName)){
-                	JOptionPane.showMessageDialog(
-        					null, learningStringResource.getString("Learning.IncorrectFileFormat"), 
-        					stringResource.getString("ErrorWindow.Title.Label"), 
-        					JOptionPane.ERROR_MESSAGE);
+                if(!isSupportedNetFormat(fileName)){
+                    JOptionPane.showMessageDialog (null,
+                                                   learningStringResource.getString ("Learning.IncorrectFileFormat"),
+                                                   stringResource.getString ("ErrorWindow.Title.Label"),
+                                                   JOptionPane.ERROR_MESSAGE);
                     modelNetFileChooser.setSelectedFile(null);
                     modelNetTextPane.setText(null);
                     useNodesModelNet.setEnabled(false);
@@ -1198,20 +1162,16 @@ public class LearningGUI extends javax.swing.JDialog {
                         invertLinksModelNet.setEnabled(true);
                         modelNetVariablesRadioButton.setEnabled(true);
                         modelNetVariablesRadioButton.setSelected(true);
-                        for (Component comp : varSelectionPanel.
-                                getComponents()){
-                            if (modelNet.getProbNode(((JCheckBox) comp).
-                                    getText()) != null)
-                                ((JCheckBox) comp).setSelected(true);
-                            else
-                                ((JCheckBox) comp).setSelected(false);
-                            ((JCheckBox) comp).setEnabled(false);
+                        for (Component comp : varSelectionPanel.getComponents ())
+                        {
+                            JCheckBox checkbox = ((JCheckBox) comp);
+                            checkbox.setSelected (checkbox.getText () != null);
+                            checkbox.setEnabled (checkbox.getText () != null);
                         }
                 	} catch (Exception e){
-                		JOptionPane.showMessageDialog(
-    							null, learningStringResource.getString("Learning.UnableToLoadModelNet"), 
-    							stringResource.
-    								getString("ErrorWindow.Title.Label"), 
+                        JOptionPane.showMessageDialog (null,
+                                                       learningStringResource.getString ("Learning.UnableToLoadModelNet"),
+                                                       stringResource.getString ("ErrorWindow.Title.Label"),
     							JOptionPane.ERROR_MESSAGE);
                 		e.printStackTrace();
                 	}
@@ -1341,8 +1301,8 @@ public class LearningGUI extends javax.swing.JDialog {
                 
                 probNet.additionalProperties = oldProbNet.additionalProperties;
                 try{
-	                probNet = AbsentValues.preprocess(getSelectedVariables(),
-	                        selectedPreprocessOptions, probNet, cases);
+                    probNet = AbsentValues.preprocess (getSelectedVariables (),
+                                                       selectedPreprocessOptions, probNet, cases);
                     if (probNet == null)
                     {
                         JOptionPane.showMessageDialog (null,
@@ -1359,20 +1319,18 @@ public class LearningGUI extends javax.swing.JDialog {
 	                
 	                cases = Discretization.getCases();
                 } catch (Exception e){
-                	JOptionPane.showMessageDialog(
-							null, learningStringResource.getString("Learning.ErrorPreprocessing"), 
-							stringResource.
-								getString("ErrorWindow.Title.Label"), 
-							JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog (null,
+                                               learningStringResource.getString ("Learning.ErrorPreprocessing"),
+                                               stringResource.getString ("ErrorWindow.Title.Label"),
+                                               JOptionPane.ERROR_MESSAGE);
             		e.printStackTrace();
             	}
                 
-                if(useNodesModelNet.isEnabled() == true){
-                    modelNetUse = new ModelNetUse( true,
-                                                   useNodesModelNet.isSelected(),
-                                                   addLinkModelNet.isSelected(),
-                                                   deleteLinksModelNet.isSelected(),
-                                                   invertLinksModelNet.isSelected());
+                if(useNodesModelNet.isEnabled()){
+                    modelNetUse = new ModelNetUse (true, useNodesModelNet.isSelected (),
+                                                   addLinkModelNet.isSelected (),
+                                                   deleteLinksModelNet.isSelected (),
+                                                   invertLinksModelNet.isSelected ());
                 }
                 
                 /* force BNConstraint */
@@ -1383,7 +1341,6 @@ public class LearningGUI extends javax.swing.JDialog {
                 catch (ConstraintViolationException ex)
                 {
                 }
-                //TODO Make this dynamic
                 probNet.copyNodePositionsFromModelNet(modelNet);
                 //Initialize learningManager
                 LearningManager learningManager = new LearningManager (
@@ -1589,25 +1546,13 @@ public class LearningGUI extends javax.swing.JDialog {
         }//GEN-LAST:event_selectDeselectCheckBoxActionPerformed
 
 private void optionsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_optionsButtonActionPerformed
-        String selectedAlgorithm = (String) algorithmComboBox.getSelectedItem ();
-        optionsGUI = algorithmConfigurationManager.getByName (selectedAlgorithm);
         optionsGUI.setVisible (true);
-        optionsTextArea.setText (optionsGUI.getDescription ());
     }//GEN-LAST:event_optionsButtonActionPerformed
 
 private void algorithmComboBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_algorithmComboBoxActionPerformed
     String selectedAlgorithm = (String) algorithmComboBox.getSelectedItem();
     optionsGUI = algorithmConfigurationManager.getByName (selectedAlgorithm);
     optionsTextArea.setText (optionsGUI.getDescription ());
-//    TODO: Make Dynamic
-//    if (selectedAlgorithm.equals(LearningManager.algorithms[0])){
-//        optionsTextArea.setText(HillClimbingOptionsGUI.
-//                    getUniqueInstance(parent).getDescription());
-//    }
-//    else if (selectedAlgorithm.equals(LearningManager.algorithms[1])){
-//        optionsTextArea.setText(PCOptionsGUI.getUniqueInstance(parent).
-//                    getDescription());
-//    }
 }//GEN-LAST:event_algorithmComboBoxActionPerformed
     
     private void resetVariablePanel(){
@@ -1712,50 +1657,16 @@ private void algorithmComboBoxActionPerformed(java.awt.event.ActionEvent evt) {/
         }
         return variables;
     }
-    
-    private static boolean isGoodNetFormat(String path){
-        if (isELV(path) || isXML(path) || isPGMX(path))
-            return true;
-        return false;
-    }
-    
-    private static boolean isELV(String path){
-        String extension = ""; 
-        int i = path.lastIndexOf('.');
 
-        if ((i > 0) && (i < (path.length() - 1))) {
-            extension = path.substring(i + 1).toLowerCase();
-        }
-        
-        if (extension.equals("elv")) 
-            return true;
-        return false;
-    }
-     
-    private static boolean isXML(String path){
-        String extension = ""; 
-        int i = path.lastIndexOf('.');
-
-        if ((i > 0) && (i < (path.length() - 1))) {
-            extension = path.substring(i + 1).toLowerCase();
-        }
-        
-        if (extension.equals("xml")) 
-            return true;
-        return false;
-    }
-    
-    private static boolean isPGMX(String path){
-        String extension = ""; 
-        int i = path.lastIndexOf('.');
-
-        if ((i > 0) && (i < (path.length() - 1))) {
-            extension = path.substring(i + 1).toLowerCase();
-        }
-        
-        if (extension.equals("pgmx")) 
-            return true;
-        return false;
+    /**
+     * 
+     * @param path
+     * @return whether a file format is supported or not
+     */
+    private static boolean isSupportedNetFormat(String path){
+        return (FilenameUtils.getExtension (path).toLowerCase ().equals ("elv")
+                || FilenameUtils.getExtension (path).toLowerCase ().equals ("xml")
+                || FilenameUtils.getExtension (path).toLowerCase ().equals ("pgmx"));
     }
     
     /**This function returns a <code>String</code> that represents the given 

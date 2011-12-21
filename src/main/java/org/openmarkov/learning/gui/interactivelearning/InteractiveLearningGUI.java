@@ -28,6 +28,7 @@ import javax.swing.JOptionPane;
 import javax.swing.event.UndoableEditEvent;
 
 import org.openmarkov.core.action.BaseLinkEdit;
+import org.openmarkov.core.action.PNEdit;
 import org.openmarkov.core.action.PNUndoableEditEvent;
 import org.openmarkov.core.action.PNUndoableEditListener;
 import org.openmarkov.core.exception.CanNotDoEditException;
@@ -59,7 +60,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
         this.learningManager.getLearnedNet().getPNESupport().addUndoableEditListener(this);
         editionsTable = new EditionsTable(escalarName);
         editionsTable.addEditSelectionListener(this);
-        blockedEdits = new ArrayList<BaseLinkEdit>();
+        blockedEdits = new ArrayList<PNEdit>();
         stringResource = StringResourceLoader.getUniqueInstance ().getBundleMessages ();
         learningStringResource = StringResourceLoader.getUniqueInstance ().getBundle ("Learning");
         initComponents();
@@ -271,7 +272,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
 		applySelected();
 	}
 	
-	public void editionUnblocked(BaseLinkEdit edit)
+	public void editionUnblocked(PNEdit edit)
 	{
 		blockedEdits.remove(edit);
 		updateEditionsTable(onlyAllowed, onlyPositive, blockedEdits);
@@ -311,7 +312,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
 			WrongCriterionException {
 	}
 	
-	private void updateEditionsTable(boolean onlyAllowed, boolean onlyPositive, ArrayList<BaseLinkEdit> blockedEdits) 
+	private void updateEditionsTable(boolean onlyAllowed, boolean onlyPositive, ArrayList<PNEdit> blockedEdits) 
 	{
 		ArrayList<EditAndScorePair> showableEditions = new ArrayList<EditAndScorePair>();
 		ArrayList<EditAndScorePair> blockedEditions = new ArrayList<EditAndScorePair>();
@@ -323,7 +324,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
 			for(EditAndScorePair edit : bestEditions)
 			{
 				boolean isBlocked = false;
-				for(BaseLinkEdit blockedEdit : blockedEdits)
+				for(PNEdit blockedEdit : blockedEdits)
 				{
 					isBlocked = isBlocked || edit.getEdition().equals(blockedEdit);
 				}
@@ -339,7 +340,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
 		editionsTable.fill(showableEditions);
         if(blockedEditsGUI != null)
         {
-			for(BaseLinkEdit blockedEdit : blockedEdits)
+			for(PNEdit blockedEdit : blockedEdits)
 				blockedEditions.add(new EditAndScorePair(blockedEdit, learningManager.getScore(blockedEdit)));
 
 			blockedEditsGUI.fill(blockedEditions);
@@ -365,7 +366,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
     private StringResource stringResource;
     private StringResource learningStringResource;
     private EditionsTable editionsTable;
-    private ArrayList<BaseLinkEdit> blockedEdits;
+    private ArrayList<PNEdit> blockedEdits;
 	private LearningManager learningManager;
 	private boolean onlyAllowed = true, onlyPositive = true;
     private BlockedEditsGUI blockedEditsGUI;
