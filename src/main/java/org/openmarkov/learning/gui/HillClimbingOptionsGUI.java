@@ -52,7 +52,7 @@ public class HillClimbingOptionsGUI extends AlgorithmOptionsGUI {
 
         jPanel1 = new javax.swing.JPanel();
         MetricLabel = new javax.swing.JLabel();
-        metricComboBox = new javax.swing.JComboBox<Object>();
+        metricComboBox = new javax.swing.JComboBox();
         alphaText = new javax.swing.JTextField();
         jLabel7 = new javax.swing.JLabel();
         AceptButton = new javax.swing.JButton();
@@ -65,7 +65,7 @@ public class HillClimbingOptionsGUI extends AlgorithmOptionsGUI {
 
         MetricLabel.setText(learningStringResource.getString ("Learning.HillClimbing.Metric"));
 
-        metricComboBox.setModel(new javax.swing.DefaultComboBoxModel<Object>(metricManager.getAllMetricNames ().toArray ()));
+        metricComboBox.setModel(new javax.swing.DefaultComboBoxModel(metricManager.getAllMetricNames ().toArray ()));
         metric = (String) metricComboBox.getSelectedItem();
         
         alphaText.setText(alphaParameter);
@@ -184,7 +184,7 @@ private void AceptButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
     private javax.swing.JTextField alphaText;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JComboBox<Object> metricComboBox;
+    private javax.swing.JComboBox metricComboBox;
     // End of variables declaration//GEN-END:variables
 
     @Override

@@ -61,7 +61,7 @@ public class PCOptionsGUI extends AlgorithmOptionsGUI {
 
         jPanel1 = new javax.swing.JPanel();
         testerLabel = new javax.swing.JLabel();
-        independenceTesterComboBox = new javax.swing.JComboBox<String>();
+        independenceTesterComboBox = new javax.swing.JComboBox();
         alphaText = new javax.swing.JTextField();
         jLabel7 = new javax.swing.JLabel();
         AceptButton = new javax.swing.JButton();
@@ -218,7 +218,7 @@ private void AceptButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JComboBox<String> independenceTesterComboBox;
+    private javax.swing.JComboBox independenceTesterComboBox;
     // End of variables declaration//GEN-END:variables
 
     @Override

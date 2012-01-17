@@ -312,7 +312,7 @@ public class LearningGUI extends javax.swing.JDialog {
         jLabel1 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         AlgorithmLabel = new javax.swing.JLabel();
-        algorithmComboBox = new javax.swing.JComboBox<Object>();
+        algorithmComboBox = new javax.swing.JComboBox();
         jPanel6 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         optionsTextArea = new javax.swing.JTextArea();
@@ -341,10 +341,10 @@ public class LearningGUI extends javax.swing.JDialog {
         discretizePanel = new javax.swing.JPanel();
         numIntervalsPanel = new javax.swing.JPanel();
         varSelectionPanel = new javax.swing.JPanel();
-        ausentValuesComboBox = new javax.swing.JComboBox<Object>();
+        ausentValuesComboBox = new javax.swing.JComboBox();
         jLabel6 = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
-        discretizeComboBox = new javax.swing.JComboBox<Object>();
+        discretizeComboBox = new javax.swing.JComboBox();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
@@ -425,7 +425,7 @@ public class LearningGUI extends javax.swing.JDialog {
 
     AlgorithmLabel.setText("Algoritmo:"); 
 
-    algorithmComboBox.setModel(new javax.swing.DefaultComboBoxModel<Object>(LearningManager.getAlgorithmNames().toArray ()));
+    algorithmComboBox.setModel(new javax.swing.DefaultComboBoxModel(LearningManager.getAlgorithmNames().toArray ()));
     algorithmComboBox.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
             algorithmComboBoxActionPerformed(evt);
@@ -782,7 +782,7 @@ public class LearningGUI extends javax.swing.JDialog {
 
     jScrollPane4.setViewportView(showVariablesPanel);
 
-    ausentValuesComboBox.setModel(new javax.swing.DefaultComboBoxModel<Object>(AbsentValues.getOptions()));
+    ausentValuesComboBox.setModel(new javax.swing.DefaultComboBoxModel(AbsentValues.getOptions()));
     ausentValuesComboBox.insertItemAt(AbsentValues.defaultOption, 0);
     ausentValuesComboBox.setSelectedItem(AbsentValues.defaultOption);
     ausentValuesComboBox.setPreferredSize(new java.awt.Dimension(27, 20));
