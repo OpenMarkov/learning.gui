@@ -1362,9 +1362,9 @@ public class LearningGUI extends javax.swing.JDialog {
                 }
                 else{
                     // INTERACTIVE LEARNING
+                	learningManager.init();
                 	InteractiveLearningGUI interactiveLearningGUI = new InteractiveLearningGUI(this.parent, false, learningManager);
                 	interactiveLearningGUI.setVisible(true);
-                	learningManager.init ();
                 }
                 setProperName();
 

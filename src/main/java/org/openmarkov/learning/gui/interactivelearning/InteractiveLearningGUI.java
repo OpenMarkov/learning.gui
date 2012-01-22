@@ -28,9 +28,11 @@ import javax.swing.JOptionPane;
 import javax.swing.event.UndoableEditEvent;
 
 import org.openmarkov.core.action.BaseLinkEdit;
+import org.openmarkov.core.action.CompoundDirectLinkEdit;
 import org.openmarkov.core.action.PNEdit;
 import org.openmarkov.core.action.PNUndoableEditEvent;
 import org.openmarkov.core.action.PNUndoableEditListener;
+import org.openmarkov.core.action.RemoveLinkEdit;
 import org.openmarkov.core.exception.CanNotDoEditException;
 import org.openmarkov.core.exception.ConstraintViolationException;
 import org.openmarkov.core.exception.NonProjectablePotentialException;
@@ -299,6 +301,10 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
 	}
 	
 	public void undoableEditHappened(UndoableEditEvent event) {
+		Class<?> pNEditClass = ((PNEdit)event.getEdit()).getClass();
+
+        if((pNEditClass == RemoveLinkEdit.class) || 
+        		(pNEditClass == CompoundDirectLinkEdit.class))
 			updateEditionsTable(onlyAllowed, onlyPositive, blockedEdits);	
 	}
 
