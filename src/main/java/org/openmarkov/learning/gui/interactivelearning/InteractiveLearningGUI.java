@@ -27,17 +27,15 @@ import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.event.UndoableEditEvent;
 
-import org.openmarkov.core.action.BaseLinkEdit;
-import org.openmarkov.core.action.CompoundDirectLinkEdit;
 import org.openmarkov.core.action.PNEdit;
 import org.openmarkov.core.action.PNUndoableEditEvent;
 import org.openmarkov.core.action.PNUndoableEditListener;
-import org.openmarkov.core.action.RemoveLinkEdit;
 import org.openmarkov.core.exception.CanNotDoEditException;
 import org.openmarkov.core.exception.ConstraintViolationException;
 import org.openmarkov.core.exception.NonProjectablePotentialException;
 import org.openmarkov.core.exception.NotEnoughMemoryException;
 import org.openmarkov.core.exception.WrongCriterionException;
+import org.openmarkov.core.gui.action.MoveNodeEdit;
 import org.openmarkov.core.gui.localize.StringResource;
 import org.openmarkov.core.gui.localize.StringResourceLoader;
 import org.openmarkov.core.learning.LearningManager;
@@ -301,10 +299,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
 	}
 	
 	public void undoableEditHappened(UndoableEditEvent event) {
-		Class<?> pNEditClass = ((PNEdit)event.getEdit()).getClass();
-
-        if((pNEditClass == RemoveLinkEdit.class) || 
-        		(pNEditClass == CompoundDirectLinkEdit.class))
+        if(!(event.getEdit() instanceof MoveNodeEdit)) 
 			updateEditionsTable(onlyAllowed, onlyPositive, blockedEdits);	
 	}
 
@@ -340,7 +335,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
 					break;
 			}
 			if(!noMoreEdits)
-				learningManager.getBestEditions(10, onlyAllowed, onlyPositive);
+			    bestEditions = learningManager.getBestEditions(10, onlyAllowed, onlyPositive);
 		}
 
 		editionsTable.fill(showableEditions);
