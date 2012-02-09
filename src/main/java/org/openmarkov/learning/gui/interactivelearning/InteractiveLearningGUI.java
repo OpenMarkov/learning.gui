@@ -303,11 +303,11 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
 			updateEditionsTable(onlyAllowed, onlyPositive, blockedEdits);	
 	}
 
-	public void undoEditHappened(PNUndoableEditEvent event) {
+	public void undoEditHappened(UndoableEditEvent event) {
 			updateEditionsTable(onlyAllowed, onlyPositive, blockedEdits);	
 	}
 	
-	public void undoableEditWillHappen(PNUndoableEditEvent event)
+	public void undoableEditWillHappen(UndoableEditEvent event)
 			throws ConstraintViolationException, CanNotDoEditException,
 			NotEnoughMemoryException, NonProjectablePotentialException,
 			WrongCriterionException {
