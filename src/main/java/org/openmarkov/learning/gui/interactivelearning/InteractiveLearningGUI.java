@@ -285,7 +285,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
     	{
     		if(editionsTable.getSelectedEdit() != null)
     		{
-    			learningManager.getLearnedNet ().doEdit(editionsTable.getSelectedEdit());
+    			learningManager.applyEdit (editionsTable.getSelectedEdit());
     		}
     		
 		} catch (Exception e) {
