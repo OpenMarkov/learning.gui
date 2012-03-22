@@ -61,7 +61,7 @@ public class FileFilterCSV extends FileFilterBasic {
      */
     @Override
     public String getDescription() {
-        return stringResource.getString("CarmenFileExtension.Description")
+        return stringResource.getString("FileExtension.CSV.Description")
             + " (*." + filterExtension + ")";
     }
 

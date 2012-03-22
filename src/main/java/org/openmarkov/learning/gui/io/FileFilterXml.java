@@ -74,7 +74,7 @@ public class FileFilterXml extends FileFilterBasic{
      */
     @Override
     public String getDescription() {
-        return stringResource.getString("CarmenFileExtension.Description")
+        return stringResource.getString("FileExtension.OpenMarkov.Description")
             + " (*." + filterExtension + ")";
     }
 

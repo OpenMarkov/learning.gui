@@ -69,7 +69,7 @@ public class FileFilterDbc extends FileFilterBasic {
      */
     @Override
     public String getDescription() {
-        return stringResource.getString("CarmenFileExtension.Description")
+        return stringResource.getString("FileExtension.ElviraDB.Description")
             + " (*." + filterExtension + ")";
     }
 

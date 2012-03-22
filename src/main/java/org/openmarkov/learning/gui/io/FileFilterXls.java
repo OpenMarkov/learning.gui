@@ -68,7 +68,7 @@ public class FileFilterXls extends FileFilterBasic {
      */
     @Override
     public String getDescription() {
-        return stringResource.getString("CarmenFileExtension.Description")
+        return stringResource.getString("FileExtension.Excel.Description")
             + " (*." + filterExtension + ")";
     }
 

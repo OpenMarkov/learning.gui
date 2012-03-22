@@ -41,8 +41,6 @@ import org.openmarkov.core.exception.ConstraintViolationException;
 import org.openmarkov.core.exception.InvalidStateException;
 import org.openmarkov.core.exception.ProbNodeNotFoundException;
 import org.openmarkov.core.gui.configuration.OpenMarkovPreferences;
-import org.openmarkov.core.gui.dialog.io.FileChooser;
-import org.openmarkov.core.gui.dialog.io.FileFilterPGMX;
 import org.openmarkov.core.gui.dialog.io.NetsIO;
 import org.openmarkov.core.gui.loader.element.OpenMarkovLogoIcon;
 import org.openmarkov.core.gui.localize.StringResource;
@@ -98,7 +96,7 @@ public class LearningGUI extends javax.swing.JDialog {
     /**
      * Directory where the dialog box searches the files.
      */
-    private static String directoryPath = System.getProperty("user.home"); 
+    private String directoryPath = System.getProperty("user.home"); 
     
     /**
      * Messages string resource.
@@ -1136,7 +1134,7 @@ public class LearningGUI extends javax.swing.JDialog {
     	//GEN-FIRST:event_loadModelNetButtonActionPerformed
         if(fromFileRadioButton.isSelected()){
         	
-        	requestNetworkFileToOpen();
+        	filePath = requestNetworkFileToOpen();
         	
             if(fileName != null){
                 if(!isSupportedNetFormat(fileName)){
@@ -1187,22 +1185,20 @@ public class LearningGUI extends javax.swing.JDialog {
 	 */
 	private String requestNetworkFileToOpen() {
 
-		FileChooser fileChooser = new FileChooser();
-
-		fileChooser.setDialogTitle( stringResource
+	    String filePath = null;
+		modelNetFileChooser.setDialogTitle( stringResource
 			.getString( "OpenNetwork.Title.Label" ) ); 
 		File currentDirectory =
 			new File( OpenMarkovPreferences.get(
 				OpenMarkovPreferences.LAST_OPEN_DIRECTORY,
 				OpenMarkovPreferences.OPENMARKOV_DIRECTORIES, "." ) ); 
-		fileChooser.setCurrentDirectory( currentDirectory );
-		fileChooser.setFileFilter(new FileFilterPGMX());
-		filePath =
-			(fileChooser.showOpenDialog(this.parent) == JFileChooser.APPROVE_OPTION)
-				? fileChooser.getSelectedFile().getAbsolutePath() : null;
-				
-		directoryPath = fileChooser.getSelectedFile().getParent();
-		fileName = fileChooser.getSelectedFile().getName();
+		modelNetFileChooser.setCurrentDirectory( currentDirectory );
+		if(modelNetFileChooser.showOpenDialog(this.parent) == JFileChooser.APPROVE_OPTION)
+		{
+		    filePath = modelNetFileChooser.getSelectedFile().getAbsolutePath();
+		    directoryPath = modelNetFileChooser.getSelectedFile().getParent();
+		    fileName = modelNetFileChooser.getSelectedFile().getName();
+		}
 
 		return filePath;
 

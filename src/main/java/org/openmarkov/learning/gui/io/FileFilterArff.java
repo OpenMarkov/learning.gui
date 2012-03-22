@@ -67,7 +67,7 @@ public class FileFilterArff extends FileFilterBasic {
      */
     @Override
     public String getDescription() {
-        return stringResource.getString("CarmenFileExtension.Description")
+        return stringResource.getString("FileExtension.Weka.Description")
             + " (*." + filterExtension + ")";
     }
 

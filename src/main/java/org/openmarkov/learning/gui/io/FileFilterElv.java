@@ -70,7 +70,7 @@ public class FileFilterElv extends FileFilterBasic{
      */
     @Override
     public String getDescription() {
-        return stringResource.getString("CarmenFileExtension.Description")
+        return stringResource.getString("FileExtension.Elvira.Description")
             + " (*." + filterExtension + ")";
     }
 
