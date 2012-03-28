@@ -206,7 +206,7 @@ public class LearningGUI extends javax.swing.JDialog {
                         invertLinksModelNet.setEnabled(true);
                         modelNetVariablesRadioButton.setEnabled(true);
                         modelNetVariablesRadioButton.setSelected(true);
-                        modelNet = NetsIO.openNetworkFile(fileName);
+                        modelNet = NetsIO.openNetworkFile(fileName).getProbNet ();
                         for (Component comp : varSelectionPanel.
                                 getComponents()){
                             if (modelNet.getProbNode(((JCheckBox) comp).
@@ -1153,7 +1153,7 @@ public class LearningGUI extends javax.swing.JDialog {
                 else{
                 	try{
                 		modelNetTextPane.setText(fileName);
-                		modelNet = NetsIO.openNetworkFile(filePath);
+                		modelNet = NetsIO.openNetworkFile(filePath).getProbNet ();
                         useNodesModelNet.setEnabled(true);
                         addLinkModelNet.setEnabled(true);
                         deleteLinksModelNet.setEnabled(true);
