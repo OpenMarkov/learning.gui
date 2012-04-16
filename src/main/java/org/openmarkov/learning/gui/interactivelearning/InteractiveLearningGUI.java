@@ -28,7 +28,6 @@ import javax.swing.JOptionPane;
 import javax.swing.event.UndoableEditEvent;
 
 import org.openmarkov.core.action.PNEdit;
-import org.openmarkov.core.action.PNUndoableEditEvent;
 import org.openmarkov.core.action.PNUndoableEditListener;
 import org.openmarkov.core.exception.CanNotDoEditException;
 import org.openmarkov.core.exception.ConstraintViolationException;
@@ -317,25 +316,19 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
 	{
 		ArrayList<EditAndScorePair> showableEditions = new ArrayList<EditAndScorePair>();
 		ArrayList<EditAndScorePair> blockedEditions = new ArrayList<EditAndScorePair>();
-		ArrayList<EditAndScorePair> bestEditions = learningManager.getBestEditions(10, onlyAllowed, onlyPositive);
-		boolean noMoreEdits = false;
-		while(showableEditions.size() < SHOWING_EDIT_NUM && !noMoreEdits)
+		EditAndScorePair bestEdition = learningManager.getBestEdition(onlyAllowed, onlyPositive);
+		while(showableEditions.size() < SHOWING_EDIT_NUM && bestEdition!=null)
 		{
-			noMoreEdits = bestEditions.size() < 10;
-			for(EditAndScorePair edit : bestEditions)
-			{
-				boolean isBlocked = false;
-				for(PNEdit blockedEdit : blockedEdits)
-				{
-					isBlocked = isBlocked || edit.getEdition().equals(blockedEdit);
-				}
-				if(!isBlocked)
-					showableEditions.add(edit);
-				if(showableEditions.size() >= SHOWING_EDIT_NUM)
-					break;
+			boolean isBlocked = false;
+			for (PNEdit blockedEdit : blockedEdits) {
+				isBlocked = isBlocked
+						|| bestEdition.getEdition().equals(blockedEdit);
 			}
-			if(!noMoreEdits)
-			    bestEditions = learningManager.getBestEditions(10, onlyAllowed, onlyPositive);
+			if (!isBlocked)
+			{
+				showableEditions.add(bestEdition);
+			}
+			bestEdition = learningManager.getNextEdition(onlyAllowed, onlyPositive);
 		}
 
 		editionsTable.fill(showableEditions);
