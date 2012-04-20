@@ -59,12 +59,11 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
         this.learningManager.getLearnedNet().getPNESupport().addUndoableEditListener(this);
         editionsTable = new EditionsTable(escalarName);
         editionsTable.addEditSelectionListener(this);
-        blockedEdits = new ArrayList<PNEdit>();
         stringResource = StringResourceLoader.getUniqueInstance ().getBundleMessages ();
         learningStringResource = StringResourceLoader.getUniqueInstance ().getBundle ("Learning");
         initComponents();
         jScrollPane1.setViewportView(editionsTable);
-		updateEditionsTable(onlyAllowed, onlyPositive, blockedEdits);	
+		updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());	
         this.setLocation (parent.getLocationOnScreen ().x
                                   + parent.getSize ().width
                                   - this.getSize ().width,
@@ -230,7 +229,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
     	if(onlyAllowed != chkOnlyAllowedEdits.isSelected())
     	{
     		onlyAllowed = chkOnlyAllowedEdits.isSelected();
-	        updateEditionsTable(onlyAllowed, onlyPositive, blockedEdits);
+	        updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
     	}
     }//GEN-LAST:event_chkOnlyAllowedEditsStateChanged
 
@@ -238,7 +237,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
     	if(onlyPositive != chkOnlyPositiveEdits.isSelected())
     	{
     		onlyPositive = chkOnlyPositiveEdits.isSelected();
-	        updateEditionsTable(onlyAllowed, onlyPositive, blockedEdits);
+	        updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
     	}
     }//GEN-LAST:event_chkOnlyPositiveEditsStateChanged
 
@@ -252,8 +251,8 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
     private void btnBlockEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBlockEditActionPerformed
 		if(editionsTable.getSelectedEdit() != null)
 		{
-        	blockedEdits.add(editionsTable.getSelectedEdit());
-        	updateEditionsTable(onlyAllowed, onlyPositive, blockedEdits);
+        	learningManager.blockEdit(editionsTable.getSelectedEdit());
+        	updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
         }
     }//GEN-LAST:event_btnBlockEditActionPerformed
 
@@ -264,7 +263,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
         	blockedEditsGUI.setLocation(this.getX()+this.getWidth()-blockedEditsGUI.getWidth(), this.getY()+this.getHeight());
         }
         blockedEditsGUI.setVisible(true);
-		updateEditionsTable(onlyAllowed, onlyPositive, blockedEdits);
+		updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
     }//GEN-LAST:event_btnShowBlockedActionPerformed
     
 	public void editionPerformed(EditionEvent editionEvent) {
@@ -273,8 +272,8 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
 	
 	public void editionUnblocked(PNEdit edit)
 	{
-		blockedEdits.remove(edit);
-		updateEditionsTable(onlyAllowed, onlyPositive, blockedEdits);
+		learningManager.unblockEdit(edit);
+		updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
 		
 	}
 
@@ -299,11 +298,11 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
 	
 	public void undoableEditHappened(UndoableEditEvent event) {
         if(!(event.getEdit() instanceof MoveNodeEdit)) 
-			updateEditionsTable(onlyAllowed, onlyPositive, blockedEdits);	
+			updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());	
 	}
 
 	public void undoEditHappened(UndoableEditEvent event) {
-			updateEditionsTable(onlyAllowed, onlyPositive, blockedEdits);	
+			updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());	
 	}
 	
 	public void undoableEditWillHappen(UndoableEditEvent event)
@@ -319,19 +318,11 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
 		EditAndScorePair bestEdition = learningManager.getBestEdition(onlyAllowed, onlyPositive);
 		while(showableEditions.size() < SHOWING_EDIT_NUM && bestEdition!=null)
 		{
-			boolean isBlocked = false;
-			for (PNEdit blockedEdit : blockedEdits) {
-				isBlocked = isBlocked
-						|| bestEdition.getEdition().equals(blockedEdit);
-			}
-			if (!isBlocked)
-			{
-				showableEditions.add(bestEdition);
-			}
+			showableEditions.add(bestEdition);
 			bestEdition = learningManager.getNextEdition(onlyAllowed, onlyPositive);
 		}
-
 		editionsTable.fill(showableEditions);
+		
         if(blockedEditsGUI != null)
         {
 			for(PNEdit blockedEdit : blockedEdits)
@@ -360,7 +351,6 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
     private StringResource stringResource;
     private StringResource learningStringResource;
     private EditionsTable editionsTable;
-    private ArrayList<PNEdit> blockedEdits;
 	private LearningManager learningManager;
 	private boolean onlyAllowed = true, onlyPositive = true;
     private BlockedEditsGUI blockedEditsGUI;
