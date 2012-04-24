@@ -42,8 +42,6 @@ public class BlockedEditsGUI extends javax.swing.JDialog {
                 StringResourceLoader.getUniqueInstance().getBundle("Learning");
         initComponents();
         jScrollPane1.setViewportView(editionsTable);
-        this.setLocation(parent.getLocationOnScreen().x + parent.getSize().width - this.getSize().width, 
-        		140 + parent.getLocationOnScreen().y);
     }
 
     /** This method is called from within the constructor to

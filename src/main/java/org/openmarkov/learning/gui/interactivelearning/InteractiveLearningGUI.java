@@ -68,6 +68,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
                                   + parent.getSize ().width
                                   - this.getSize ().width,
                           140 + parent.getLocationOnScreen ().y);
+        this.blockedEditsGUI = new BlockedEditsGUI(this, false, escalarName);
     	
     }
 
@@ -257,13 +258,8 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
     }//GEN-LAST:event_btnBlockEditActionPerformed
 
 	private void btnShowBlockedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnShowBlockedActionPerformed
-        if(blockedEditsGUI == null)
-        {
-        	blockedEditsGUI = new BlockedEditsGUI(this, false, escalarName);
-        	blockedEditsGUI.setLocation(this.getX()+this.getWidth()-blockedEditsGUI.getWidth(), this.getY()+this.getHeight());
-        }
+       	blockedEditsGUI.setLocation(this.getX()+this.getWidth()-blockedEditsGUI.getWidth(), this.getY()+this.getHeight());
         blockedEditsGUI.setVisible(true);
-		updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
     }//GEN-LAST:event_btnShowBlockedActionPerformed
     
 	public void editionPerformed(EditionEvent editionEvent) {
