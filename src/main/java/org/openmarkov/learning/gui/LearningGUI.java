@@ -41,6 +41,7 @@ import org.openmarkov.core.exception.ConstraintViolationException;
 import org.openmarkov.core.exception.InvalidStateException;
 import org.openmarkov.core.exception.ProbNodeNotFoundException;
 import org.openmarkov.core.gui.configuration.OpenMarkovPreferences;
+import org.openmarkov.core.gui.dialog.io.FileFilterPGMX;
 import org.openmarkov.core.gui.dialog.io.NetsIO;
 import org.openmarkov.core.gui.loader.element.OpenMarkovLogoIcon;
 import org.openmarkov.core.gui.localize.StringResource;
@@ -366,7 +367,7 @@ public class LearningGUI extends javax.swing.JDialog {
         caseFileChooser.setFileFilter (caseFileChooser.getAcceptAllFileFilter ());
         caseFileChooser.setCurrentDirectory (new File (directoryPath));
         modelNetFileChooser.addChoosableFileFilter (new FileFilterElv ());
-        modelNetFileChooser.addChoosableFileFilter (new FileFilterXml ());
+        modelNetFileChooser.addChoosableFileFilter (new FileFilterPGMX ());
         modelNetFileChooser.setFileFilter (modelNetFileChooser.getAcceptAllFileFilter ());
         modelNetFileChooser.setCurrentDirectory (new File (directoryPath));
         savePreprocessFileChooser.addChoosableFileFilter (new FileFilterArff ());
