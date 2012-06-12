@@ -30,6 +30,7 @@ import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JFileChooser;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
@@ -391,7 +392,7 @@ public class LearningGUI extends javax.swing.JDialog {
                 }
             });
 
-    jLabel1.setText("Archivo de casos:"); 
+    jLabel1.setText(learningStringResource.getString ("Learning.CaseFile")); 
 
     org.jdesktop.layout.GroupLayout jPanel1Layout = new org.jdesktop.layout.GroupLayout(jPanel1);
     jPanel1.setLayout(jPanel1Layout);
@@ -422,7 +423,7 @@ public class LearningGUI extends javax.swing.JDialog {
     jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(learningStringResource.getString("Learning.Algorithm"))); 
     jPanel3.setPreferredSize(new java.awt.Dimension(460, 203));
 
-    AlgorithmLabel.setText("Algoritmo:"); 
+    AlgorithmLabel.setText(learningStringResource.getString("Learning.Algorithm")); 
 
     algorithmComboBox.setModel(new javax.swing.DefaultComboBoxModel(LearningManager.getAlgorithmNames().toArray ()));
     algorithmComboBox.addActionListener(new java.awt.event.ActionListener() {
@@ -577,9 +578,9 @@ public class LearningGUI extends javax.swing.JDialog {
     modelNetTextPane.setEnabled(false);
     jScrollPane3.setViewportView(modelNetTextPane);
 
-    jLabel2.setText(learningStringResource.getString("Learning.ModelNet")); 
+    jLabel2.setText(learningStringResource.getString("Learning.ModelNet")+":"); 
 
-    loadModelNetButton.setText("Abrir"); 
+    loadModelNetButton.setText(learningStringResource.getString("Learning.Open")); 
     loadModelNetButton.setEnabled(false);
     loadModelNetButton.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -698,7 +699,7 @@ public class LearningGUI extends javax.swing.JDialog {
             .add(16, 16, 16))
     );
 
-    generalTabbedPane.addTab("Red modelo", modelNetPanel); 
+    generalTabbedPane.addTab(learningStringResource.getString("Learning.ModelNet"), modelNetPanel); 
 
     jScrollPane4.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
 
@@ -776,7 +777,7 @@ public class LearningGUI extends javax.swing.JDialog {
     gridBagConstraints.gridx = 0;
     gridBagConstraints.gridy = 0;
     gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
-    gridBagConstraints.insets = new java.awt.Insets(4, 0, 4, 8);
+    gridBagConstraints.insets = new java.awt.Insets(4, 0, 4, 4);
     showVariablesPanel.add(varSelectionPanel, gridBagConstraints);
 
     jScrollPane4.setViewportView(showVariablesPanel);
@@ -890,7 +891,7 @@ public class LearningGUI extends javax.swing.JDialog {
                                         .add(jLabel4)
                                         .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                         .add(jLabel5)
-                                        .add(13, 13, 13)))
+                                        .add(4, 4, 4)))
                                 .add(ausentValuesComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 203, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
                             .add(variablesPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
                                 .add(variablesPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
@@ -903,7 +904,7 @@ public class LearningGUI extends javax.swing.JDialog {
                                         .addPreferredGap(org.jdesktop.layout.LayoutStyle.UNRELATED)
                                         .add(numIntervalsCheckBox)))
                                 .add(variablesPanelLayout.createSequentialGroup()
-                                    .add(18, 18, 18)
+                                    .add(23, 23, 23)
                                     .add(jLabel9))))
                         .add(allVariablesRadioButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 140, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
                         .add(variablesPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.TRAILING, false)
@@ -1596,7 +1597,7 @@ private void algorithmComboBoxActionPerformed(java.awt.event.ActionEvent evt) {/
                     DefaultComboBoxModel(Discretization.getOptions()));
             JSpinner numIntervals = new JSpinner(new SpinnerNumberModel(2,
                     2,20,1)); 
-            numIntervals.setPreferredSize(new Dimension(100,16));
+            numIntervals.setPreferredSize(new Dimension(95,16));
             if(isNumeric[i] == false){
                 discretizeOptions.setEnabled(false);
                 numIntervals.setEnabled(false);
