@@ -16,6 +16,7 @@
 package org.openmarkov.learning.gui;
 
 
+import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.GridLayout;
@@ -25,6 +26,7 @@ import java.util.ArrayList;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import javax.swing.BorderFactory;
 import javax.swing.ButtonGroup;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
@@ -808,11 +810,13 @@ public class LearningGUI extends javax.swing.JDialog {
 
     jLabel3.setText(learningStringResource.getString("Learning.Variables")); 
 
-    jLabel4.setText(learningStringResource.getString("Learning.AbsentValues")); 
+    jLabel4.setText(learningStringResource.getString("Learning.AbsentValues"));   
+    jLabel4.setHorizontalAlignment(JLabel.CENTER);
 
     jLabel5.setText(learningStringResource.getString("Learning.Discretization")); 
 
-    jLabel9.setText(learningStringResource.getString("Learning.IntervalCount")); 
+    jLabel9.setText(learningStringResource.getString("Learning.IntervalCount"));
+    jLabel9.setHorizontalAlignment(JLabel.CENTER);
 
     numIntervalsSpinner.setEnabled(false);
     numIntervalsSpinner.addChangeListener(new javax.swing.event.ChangeListener() {
@@ -879,7 +883,7 @@ public class LearningGUI extends javax.swing.JDialog {
                         .add(variablesPanelLayout.createSequentialGroup()
                             .add(variablesPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
                                 .add(jLabel8)
-                                .add(jLabel6)
+                                .add(jLabel6,org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 119, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
                                 .add(variablesPanelLayout.createSequentialGroup()
                                     .add(31, 31, 31)
                                     .add(jLabel3)))
@@ -888,7 +892,7 @@ public class LearningGUI extends javax.swing.JDialog {
                                 .add(org.jdesktop.layout.GroupLayout.TRAILING, variablesPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.TRAILING, false)
                                     .add(discretizeComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 203, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
                                     .add(org.jdesktop.layout.GroupLayout.LEADING, variablesPanelLayout.createSequentialGroup()
-                                        .add(jLabel4)
+                                        .add(jLabel4,org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 90, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
                                         .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                         .add(jLabel5)
                                         .add(4, 4, 4)))
@@ -904,8 +908,8 @@ public class LearningGUI extends javax.swing.JDialog {
                                         .addPreferredGap(org.jdesktop.layout.LayoutStyle.UNRELATED)
                                         .add(numIntervalsCheckBox)))
                                 .add(variablesPanelLayout.createSequentialGroup()
-                                    .add(23, 23, 23)
-                                    .add(jLabel9))))
+                                    .add(22, 22, 22)
+                                    .add(jLabel9,org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 105, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))))
                         .add(allVariablesRadioButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 140, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
                         .add(variablesPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.TRAILING, false)
                             .add(org.jdesktop.layout.GroupLayout.LEADING, variablesPanelLayout.createSequentialGroup()
