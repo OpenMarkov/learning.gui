@@ -13,11 +13,9 @@ import java.lang.annotation.AnnotationFormatError;
 import java.util.HashMap;
 import java.util.List;
 
-import javax.swing.JDialog;
 import javax.swing.JFrame;
 
-import org.openmarkov.core.learning.algorithm.LearningAlgorithm;
-import org.openmarkov.core.learning.algorithm.annotation.LearningAlgorithmType;
+import org.openmarkov.learning.core.algorithm.annotation.LearningAlgorithmType;
 import org.openmarkov.plugin.PluginLoader;
 import org.openmarkov.plugin.service.FilterIF;
 import org.openmarkov.plugin.service.PluginLoaderIF;

@@ -14,7 +14,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-import org.openmarkov.core.learning.algorithm.LearningAlgorithm;
+import org.openmarkov.learning.core.algorithm.LearningAlgorithm;
 
 @Retention(RetentionPolicy.RUNTIME)
 @Target (ElementType.TYPE)

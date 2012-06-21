@@ -25,9 +25,9 @@ import java.util.List;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
-import org.openmarkov.core.learning.LearningManager;
 import org.openmarkov.learning.algorithm.pc.PCAlgorithm;
 import org.openmarkov.learning.algorithm.pc.independencetester.CrossEntropyIndependenceTester;
+import org.openmarkov.learning.core.LearningManager;
 
 /**
  * This abstract class represents the dialog that shows the user the options

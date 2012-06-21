@@ -37,8 +37,8 @@ import org.openmarkov.core.exception.WrongCriterionException;
 import org.openmarkov.core.gui.action.MoveNodeEdit;
 import org.openmarkov.core.gui.localize.StringResource;
 import org.openmarkov.core.gui.localize.StringResourceLoader;
-import org.openmarkov.core.learning.LearningManager;
-import org.openmarkov.core.learning.editionsgenerator.EditAndScorePair;
+import org.openmarkov.learning.core.LearningManager;
+import org.openmarkov.learning.core.editionsgenerator.EditAndScorePair;
 import org.openmarkov.learning.gui.interactivelearning.EditionsTable.EditSelectionListener;
 import org.openmarkov.learning.gui.interactivelearning.EditionsTable.EditionEvent;
 

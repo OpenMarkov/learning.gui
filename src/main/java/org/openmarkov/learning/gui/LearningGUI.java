@@ -16,7 +16,6 @@
 package org.openmarkov.learning.gui;
 
 
-import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.GridLayout;
@@ -26,7 +25,6 @@ import java.util.ArrayList;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import javax.swing.BorderFactory;
 import javax.swing.ButtonGroup;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
@@ -52,24 +50,23 @@ import org.openmarkov.core.gui.localize.StringResourceLoader;
 import org.openmarkov.core.gui.plugin.ToolPlugin;
 import org.openmarkov.core.gui.window.MainPanel;
 import org.openmarkov.core.gui.window.edition.NetworkPanel;
-import org.openmarkov.core.learning.LearningManager;
-import org.openmarkov.core.learning.io.CaseDatabase;
-import org.openmarkov.core.learning.io.CaseDatabaseReader;
-import org.openmarkov.core.learning.io.CaseDatabaseWriter;
-import org.openmarkov.core.learning.preprocess.AbsentValues;
-import org.openmarkov.core.learning.preprocess.Discretization;
-import org.openmarkov.core.learning.util.ModelNetUse;
 import org.openmarkov.core.model.network.NodeType;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.VariableType;
 import org.openmarkov.core.model.network.type.BayesianNetworkType;
+import org.openmarkov.learning.core.LearningManager;
+import org.openmarkov.learning.core.io.CaseDatabase;
+import org.openmarkov.learning.core.io.CaseDatabaseReader;
+import org.openmarkov.learning.core.io.CaseDatabaseWriter;
+import org.openmarkov.learning.core.preprocess.AbsentValues;
+import org.openmarkov.learning.core.preprocess.Discretization;
+import org.openmarkov.learning.core.util.ModelNetUse;
 import org.openmarkov.learning.gui.interactivelearning.InteractiveLearningGUI;
 import org.openmarkov.learning.gui.io.FileFilterArff;
 import org.openmarkov.learning.gui.io.FileFilterDbc;
 import org.openmarkov.learning.gui.io.FileFilterElv;
 import org.openmarkov.learning.gui.io.FileFilterXls;
-import org.openmarkov.learning.gui.io.FileFilterXml;
 import org.openmarkov.learning.io.DatabaseReaderFactory;
 import org.openmarkov.learning.io.DatabaseWriterFactory;
 
