@@ -781,9 +781,12 @@ public class LearningGUI extends javax.swing.JDialog {
 
     jScrollPane4.setViewportView(showVariablesPanel);
 
-    ausentValuesComboBox.setModel(new javax.swing.DefaultComboBoxModel(AbsentValues.getOptions()));
-    ausentValuesComboBox.insertItemAt(AbsentValues.defaultOption, 0);
-    ausentValuesComboBox.setSelectedItem(AbsentValues.defaultOption);
+    //ausentValuesComboBox.setModel(new javax.swing.DefaultComboBoxModel(AbsentValues.getOptions()));
+    ausentValuesComboBox.addItem(learningStringResource.getString("Learning.DefaultOption"));
+    ausentValuesComboBox.addItem(learningStringResource.getString("Learning.MissingValues.KeepMissing"));
+    ausentValuesComboBox.addItem(learningStringResource.getString("Learning.MissingValues.Eliminate"));
+    //ausentValuesComboBox.insertItemAt(AbsentValues.defaultOption, 0);
+    ausentValuesComboBox.setSelectedItem(0);
     ausentValuesComboBox.setPreferredSize(new java.awt.Dimension(27, 20));
     ausentValuesComboBox.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -795,10 +798,14 @@ public class LearningGUI extends javax.swing.JDialog {
 
     jLabel8.setText(learningStringResource.getString("Learning.Discretize")); 
 
-    discretizeComboBox.setModel(new javax.swing.DefaultComboBoxModel(Discretization.getOptions()));
+    //discretizeComboBox.setModel(new javax.swing.DefaultComboBoxModel(Discretization.getOptions()));
+    discretizeComboBox.addItem(learningStringResource.getString("Learning.DefaultOption"));
+    discretizeComboBox.addItem(learningStringResource.getString("Learning.Discretize.NoDiscretize"));
+    discretizeComboBox.addItem(learningStringResource.getString("Learning.Discretize.ModelNet"));
+    discretizeComboBox.addItem(learningStringResource.getString("Learning.Discretize.SameFreq"));
+    discretizeComboBox.addItem(learningStringResource.getString("Learning.Discretize.SameWidth"));
     discretizeComboBox.setPreferredSize(new java.awt.Dimension(27, 20));
-    discretizeComboBox.insertItemAt(Discretization.defaultOption, 0);
-    discretizeComboBox.setSelectedItem(Discretization.defaultOption);
+    discretizeComboBox.setSelectedItem(0);
     discretizeComboBox.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
             discretizeComboBoxActionPerformed(evt);
@@ -991,13 +998,13 @@ public class LearningGUI extends javax.swing.JDialog {
         jPanel5Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
         .add(jPanel5Layout.createSequentialGroup()
             .addContainerGap()
-            .add(learnButton)
+            .add(learnButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 105, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
             .add(14, 14, 14)
-            .add(savePreprocessButton)
+            .add(savePreprocessButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 145, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
             .addPreferredGap(org.jdesktop.layout.LayoutStyle.UNRELATED)
-            .add(resetButton)
+            .add(resetButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 110, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
             .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED, 12, Short.MAX_VALUE)
-            .add(cancelButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 90, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
+            .add(cancelButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 80, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
             .addContainerGap())
     );
     jPanel5Layout.setVerticalGroup(
@@ -1041,7 +1048,7 @@ public class LearningGUI extends javax.swing.JDialog {
         String selected = (String) ausentValuesComboBox.getSelectedItem();
         
         for( Component component : ausentValuesPanel.getComponents() ){
-            if (selected.equals(AbsentValues.defaultOption))
+            if (ausentValuesComboBox.getSelectedIndex()==0)
                 ((JComboBox) component).setEnabled(true);
             else{
                 ((JComboBox) component).setSelectedItem(selected);
@@ -1215,7 +1222,7 @@ public class LearningGUI extends javax.swing.JDialog {
         
         for( Component component : discretizePanel.getComponents() ){
             if (Discretization.isNumeric[i]){
-                if (selected.equals(Discretization.defaultOption))
+                if (discretizeComboBox.getSelectedIndex()==0)
                     ((JComboBox) component).setEnabled(true);
                 else{
                     ((JComboBox) component).setSelectedItem(selected);
@@ -1590,15 +1597,28 @@ private void algorithmComboBoxActionPerformed(java.awt.event.ActionEvent evt) {/
         
         isNumeric = Discretization.numericAttributes(probNet);
         for(Variable var : probNet.getVariables(NodeType.CHANCE)){
-            JComboBox opcionesPreprocesado = new JComboBox(new javax.swing.
-                    DefaultComboBoxModel(AbsentValues.getOptions()));
+            /*JComboBox preprocessOptions = new JComboBox(new javax.swing.
+                    DefaultComboBoxModel(AbsentValues.getOptions()));*/
+        	JComboBox preprocessOptions = new JComboBox();
+        	preprocessOptions.addItem(learningStringResource.getString("Learning.MissingValues.KeepMissing"));
+        	preprocessOptions.addItem(learningStringResource.getString("Learning.MissingValues.Eliminate"));
+        	preprocessOptions.setSelectedItem(0);
+        	preprocessOptions.setPreferredSize(new Dimension(125,18));
             JCheckBox varSelect = new JCheckBox(var.getName());
-            varSelect.setPreferredSize(new Dimension(100,16));
+            varSelect.setPreferredSize(new Dimension(100,18));
+            /*JComboBox discretizeOptions = new JComboBox(new javax.swing.
+                    DefaultComboBoxModel(Discretization.getOptions()));*/
             JComboBox discretizeOptions = new JComboBox(new javax.swing.
-                    DefaultComboBoxModel(Discretization.getOptions()));
+                    DefaultComboBoxModel());
+            discretizeOptions.addItem(learningStringResource.getString("Learning.Discretize.NoDiscretize"));
+            discretizeOptions.addItem(learningStringResource.getString("Learning.Discretize.ModelNet"));
+            discretizeOptions.addItem(learningStringResource.getString("Learning.Discretize.SameFreq"));
+            discretizeOptions.addItem(learningStringResource.getString("Learning.Discretize.SameWidth"));
+            discretizeOptions.setSelectedItem(0);
+            discretizeOptions.setPreferredSize(new Dimension(105,18));
             JSpinner numIntervals = new JSpinner(new SpinnerNumberModel(2,
                     2,20,1)); 
-            numIntervals.setPreferredSize(new Dimension(95,16));
+            numIntervals.setPreferredSize(new Dimension(95,18));
             if(isNumeric[i] == false){
                 discretizeOptions.setEnabled(false);
                 numIntervals.setEnabled(false);
@@ -1618,7 +1638,7 @@ private void algorithmComboBoxActionPerformed(java.awt.event.ActionEvent evt) {/
             }
             
             varSelectionPanel.add(varSelect);
-            ausentValuesPanel.add(opcionesPreprocesado);
+            ausentValuesPanel.add(preprocessOptions);
             discretizePanel.add(discretizeOptions); 
             numIntervalsPanel.add(numIntervals);
             i++;

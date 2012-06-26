@@ -25,6 +25,7 @@ import java.util.List;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
+import org.openmarkov.core.gui.localize.StringResourceLoader;
 import org.openmarkov.learning.algorithm.pc.PCAlgorithm;
 import org.openmarkov.learning.algorithm.pc.independencetester.CrossEntropyIndependenceTester;
 import org.openmarkov.learning.core.LearningManager;
@@ -47,6 +48,8 @@ public class PCOptionsGUI extends AlgorithmOptionsGUI {
     public PCOptionsGUI(JFrame parent, boolean modal) {
         super(parent, modal);
         setLocationRelativeTo(null);
+        stringResource = StringResourceLoader.getUniqueInstance().getBundleMessages();
+        learningStringResource = StringResourceLoader.getUniqueInstance().getBundle("Learning");
         initComponents();
     }
     
@@ -74,7 +77,8 @@ public class PCOptionsGUI extends AlgorithmOptionsGUI {
 
         testerLabel.setText(learningStringResource.getString ("Learning.PC.IndependenceTest"));
 
-        independenceTesterComboBox.setModel(new javax.swing.DefaultComboBoxModel(LearningManager.independenceTesters));
+        //independenceTesterComboBox.setModel(new javax.swing.DefaultComboBoxModel(LearningManager.independenceTesters));
+        independenceTesterComboBox.addItem(learningStringResource.getString("Learning.PC.CrossEntropy"));
 
         alphaText.setText("0.5");
 
@@ -186,7 +190,7 @@ private void AceptButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
     public String getDescription(){
         return learningStringResource.getString ("Learning.PC.IndependenceTest.Short")
                + ": "
-               + independenceTester
+               + independenceTesterComboBox.getSelectedItem()
                + "\r\n"
                + learningStringResource.getString ("Learning.PC.AccuracyDegree")
                + ": "
