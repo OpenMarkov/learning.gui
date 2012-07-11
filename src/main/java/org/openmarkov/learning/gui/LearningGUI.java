@@ -1351,7 +1351,7 @@ public class LearningGUI extends javax.swing.JDialog {
                 //Initialize learningManager
                 LearningManager learningManager = new LearningManager (
                                                                    probNet,
-                                                                   cases,
+                                                                   new CaseDatabase(probNet, cases),
                                                                    (String) algorithmComboBox.getSelectedItem (),
                                                                    optionsGUI.getParameters(),
                                                                    modelNet,
