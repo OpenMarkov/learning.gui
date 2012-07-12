@@ -50,15 +50,16 @@ import org.openmarkov.core.gui.localize.StringResourceLoader;
 import org.openmarkov.core.gui.plugin.ToolPlugin;
 import org.openmarkov.core.gui.window.MainPanel;
 import org.openmarkov.core.gui.window.edition.NetworkPanel;
+import org.openmarkov.core.io.database.CaseDatabase;
+import org.openmarkov.core.io.database.CaseDatabaseReader;
+import org.openmarkov.core.io.database.CaseDatabaseWriter;
+import org.openmarkov.core.io.database.plugin.CaseDatabaseManager;
 import org.openmarkov.core.model.network.NodeType;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.VariableType;
 import org.openmarkov.core.model.network.type.BayesianNetworkType;
 import org.openmarkov.learning.core.LearningManager;
-import org.openmarkov.learning.core.io.CaseDatabase;
-import org.openmarkov.learning.core.io.CaseDatabaseReader;
-import org.openmarkov.learning.core.io.CaseDatabaseWriter;
 import org.openmarkov.learning.core.preprocess.AbsentValues;
 import org.openmarkov.learning.core.preprocess.Discretization;
 import org.openmarkov.learning.core.util.ModelNetUse;
@@ -67,8 +68,6 @@ import org.openmarkov.learning.gui.io.FileFilterArff;
 import org.openmarkov.learning.gui.io.FileFilterDbc;
 import org.openmarkov.learning.gui.io.FileFilterElv;
 import org.openmarkov.learning.gui.io.FileFilterXls;
-import org.openmarkov.learning.io.DatabaseReaderFactory;
-import org.openmarkov.learning.io.DatabaseWriterFactory;
 
 /** GUI to the learning option
  * @author joliva
@@ -115,6 +114,7 @@ public class LearningGUI extends javax.swing.JDialog {
             new ArrayList<Integer>();
     private ArrayList<Integer> selectedNumIntervals = new ArrayList<Integer>();
     private AlgorithmConfigurationManager algorithmConfigurationManager;
+    private CaseDatabaseManager caseDbManager;
     
     private AlgorithmOptionsGUI optionsGUI;
     
@@ -133,6 +133,7 @@ public class LearningGUI extends javax.swing.JDialog {
     	learningStringResource = StringResourceLoader.getUniqueInstance().getBundle("Learning");
     	
     	algorithmConfigurationManager = new AlgorithmConfigurationManager (parent);
+    	caseDbManager = new CaseDatabaseManager ();
     	
     	try {
             UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
@@ -1071,7 +1072,7 @@ public class LearningGUI extends javax.swing.JDialog {
     private void loadCaseFile(){
     	String path = caseFileChooser.getSelectedFile().getAbsolutePath();
         if ((path != null) && (!path.equals(""))){ 
-            CaseDatabaseReader reader = DatabaseReaderFactory.getReader (FilenameUtils.getExtension (path)); 
+            CaseDatabaseReader reader = caseDbManager.getReader (FilenameUtils.getExtension (path)); 
             if(reader == null){
             	JOptionPane.showMessageDialog(
     					null, learningStringResource.getString("Learning.IncorrectCaseDatabaseFileFormat"),  
@@ -1242,7 +1243,7 @@ public class LearningGUI extends javax.swing.JDialog {
             String path = savePreprocessFileChooser.getSelectedFile().
                     getAbsolutePath();
             if ((path != null) && (!path.equals(""))){ 
-                CaseDatabaseWriter writer = DatabaseWriterFactory.getWriter (FilenameUtils.getExtension (path));
+                CaseDatabaseWriter writer = caseDbManager.getWriter (FilenameUtils.getExtension (path));
                 if(writer == null){
                 	JOptionPane.showMessageDialog(
         					null, learningStringResource.getString("Learning.IncorrectCaseDatabaseFileFormat"),  
