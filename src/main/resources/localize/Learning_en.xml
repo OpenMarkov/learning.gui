@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<properties>
+  <Learning>
+    <Ok value="OK" />
+    <Discretize>
+      <SameWidth value="Same width" />
+      <SameFreq value="Same frequency" />
+      <NoDiscretize value="No discretize" />
+      <ModelNet value="Use model network" />
+    </Discretize>
+    <CaseFile value="Case file" />
+    <MissingValues>
+      <KeepMissing value="Keep missing" />
+      <Eliminate value="Erase entries" />
+    </MissingValues>
+    <Open value="Open" />
+    <Algorithm value="Algorithm" />
+    <ModelNetUseOnlyPositions value="Use only node positions" />
+    <AllowLinkRemoval value="Allow link removal" />
+    <Alpha>
+      <Error value="A numeric value between 0 and 1 must be introduced for the alpha parameter." />
+      <Tooltip value="Alpha parameter used during the structural learning.&#xA;Its value must be inside the interval [0, 1].&#xA;A value of 1 corresponds to the Laplace correction.&#xA;A value of 0 implies using no correction.&#xA;" />
+    </Alpha>
+    <UseModelNetVariables value="Use Model Net variables" />
+    <PC>
+      <AccuracyDegree value="Accuracy degree">
+        <Tooltip value="Alpha parameter used during the structural learning.&#xA;Its value must be inside the interval [0, 1].&#xA;A value of 1 corresponds to the Laplace correction.&#xA;A value of 0 implies using no correction.&#xA;" />
+      </AccuracyDegree>
+      <Title value="PC algorithm: Options" />
+      <IndependenceTest>
+        <Short value="Indep. test" />
+      </IndependenceTest>
+      <IncorrectParameter value="A numerical value between 0 and 1 must be entered for the alpha parameter and the accuracy degree." />
+      <CrossEntropy value="Cross entropy" />
+      <IndependenceTest value="Independence test" />
+    </PC>
+    <Interactive>
+      <SourceNode value="Source Node " />
+      <BlockedEdits value="Blocked Edits" />
+      <Score value="Score" />
+      <DestinationNode value="Dest. Node" />
+      <Undo value="Undo" />
+      <EditType value="Edit Type" />
+      <BlockEdit value="Block Edit" />
+      <ApplyEdit value="Apply edit" />
+      <UnblockEdit value="Unblock Edit" />
+      <OnlyPositiveEdits value="Only Positive Edits" />
+      <OnlyAllowedEdits value="Only Allowed Edits" />
+      <Redo value="Redo" />
+      <PValue value="p-value" />
+      <ShowBlocked value="Show Blocked" />
+      <Title value="Interactive learning" />
+    </Interactive>
+    <LearningType value="Learning Type" />
+    <Intervals value="Intervals:" />
+    <IncorrectFileFormat value="Unsupported data file format.&#xA;Supported formats are: .elv y .xml" />
+    <LoadModelNetFromFile value="Load model network from file" />
+    <LearningFinished value="&#xA; * Learning finished.&#xA;&#x9; Ellapsed time: " />
+    <Title value="OpenMarkov - Learning" />
+    <LearnNet value="Learn" />
+    <UseAllVariables value="Use all variables" />
+    <ChooseModelNet value="Choose Model Net" />
+    <ErrorPreprocessing value="Error during the preprocessing" />
+    <NoOpenNet value="There is no open net" />
+    <SelectAllVariables value="Select / unselect all variables" />
+    <Interactive value="Interactive Learning" />
+    <IncorrectCaseDatabaseFileFormat value="Unsupported data file format.&#xA;Supported formats are: .dbc, .arff  y.xls" />
+    <MustChooseVariables value="The variables to use during learning must be chosen." />
+    <SameIntervalCount value="Same interval count" />
+    <TreatAbsentValues value="Treat missing values:" />
+    <DefaultOption value="Specify for each variable " />
+    <InitialValues value="Reset values" />
+    <Discretization value="Discretization" />
+    <TakeOpenModelNet value="Use net already opened in OpenMarkov" />
+    <Automatic value="Automatic learning" />
+    <IntervalCount value="Number of intervals" />
+    <Variables value="Variables" />
+    <MustLoadACaseDatabase value="A case file must be loaded." />
+    <UnableToLoadModelNet value="Unable to load model net." />
+    <Cancel value="Cancel" />
+    <General value="General   " />
+    <AbsentValues value="Missing Values" />
+    <HillClimbing>
+      <Metric value="Metric" />
+      <Title value="Hillclimbing algorithm: Options" />
+    </HillClimbing>
+    <SaveDatabase value="Save database" />
+    <Alpha value="Alpha parameter" />
+    <AllowLinkInversion value="Allow link inversion" />
+    <DontUseModelNet value="Do not use any model" />
+    <AllowLinkAddition value="Allow link addition" />
+    <ModelNetUse value="Model Net use" />
+    <UseSelectedVariables value="Use selected variables" />
+    <ModelNet value="Model Net" />
+    <Error value="Error during learning" />
+    <NetSuffix value="_learned" />
+    <Discretize value="Discretize:" />
+    <NoModelNet value="There is no Model Net." />
+    <Options value="Options" />
+  </Learning>
+</properties>
+

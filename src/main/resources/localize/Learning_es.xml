@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<properties>
+  <Learning>
+    <Ok value="Aceptar" />
+    <Discretize>
+      <SameWidth value="Igual anchura" />
+      <SameFreq value="Igual frecuencia" />
+      <NoDiscretize value="No discretizar" />
+      <ModelNet value="Según red modelo" />
+    </Discretize>
+    <CaseFile value="Archivo de casos" />
+    <MissingValues>
+      <KeepMissing value="Mantener ausentes" />
+      <Eliminate value="Eliminar registros" />
+    </MissingValues>
+    <Open value="Abrir" />
+    <Algorithm value="Algoritmo" />
+    <ModelNetUseOnlyPositions value="Usar sólo las posiciones de los nodos" />
+    <AllowLinkRemoval value="Permitir borrar enlaces" />
+    <Alpha>
+      <Error value="Ha de introducir un valor numérico entre 0 y 1 para el parámetro alfa.&quot;" />
+      <Tooltip value="Parámetro alfa usado en el aprendizaje estructural.&#xA;El parámetro ha de pertenecer al intervalo [0, 1].&#xA;El valor de 1 corresponde a la corrección de Laplace.&#xA;El valor de 0 implica no usar ningún tipo de corrección.&#xA;" />
+    </Alpha>
+    <UseModelNetVariables value="Usar las variables de la red modelo" />
+    <PC>
+      <AccuracyDegree value="Nivel de confianza">
+        <Tooltip value="Parámetro alfa usado en el aprendizaje estructural.&#xA;El parámetro ha de pertenecer al intervalo [0, 1].&#xA;El valor de 1 corresponde a la corrección de Laplace.&#xA;El valor de 0 implica no usar ningún tipo de corrección.&#xA;" />
+      </AccuracyDegree>
+      <Title value="Algoritmo PC: Opciones" />
+      <IndependenceTest>
+        <Short value="Test de indep." />
+      </IndependenceTest>
+      <IncorrectParameter value="Ha de introducir un valor numérico entre 0 y 1 para el parámetro alfa y el nivel de confianza." />
+      <CrossEntropy value="Entropía cruzada" />
+      <IndependenceTest value="Test de independencia" />
+    </PC>
+    <Interactive>
+      <SourceNode value="Nodo origen " />
+      <BlockedEdits value="Ediciones bloqueadas" />
+      <Score value="Puntuación" />
+      <DestinationNode value="Nodo destino" />
+      <Undo value="Deshacer" />
+      <EditType value="Tipo edición" />
+      <BlockEdit value="Bloquear edición" />
+      <ApplyEdit value="Aplicar edición" />
+      <UnblockEdit value="Desbloquear edición" />
+      <OnlyPositiveEdits value="Sólo positivas" />
+      <OnlyAllowedEdits value="Sólo permitidas" />
+      <Redo value="Rehacer" />
+      <PValue value="valor-p" />
+      <ShowBlocked value="Mostrar bloqueadas" />
+      <Title value="Aprendizaje interactivo" />
+    </Interactive>
+    <LearningType value="Tipo de aprendizaje" />
+    <Intervals value="Intervalos:" />
+    <IncorrectFileFormat value="El formato del fichero de datos no es correcto.&#xA;Los formatos admitidos son: .elv y .xml" />
+    <LoadModelNetFromFile value="Abrir red modelo desde archivo" />
+    <LearningFinished value="&#xA; * Aprendizaje terminado.&#xA;&#x9; Tiempo transcurrido: " />
+    <Title value="OpenMarkov - Aprendizaje" />
+    <LearnNet value="Aprender Red" />
+    <UseAllVariables value="Usar todas las variables" />
+    <ChooseModelNet value="Seleccionar red modelo" />
+    <ErrorPreprocessing value="Error en el preprocesamiento" />
+    <NoOpenNet value="No hay red abierta" />
+    <SelectAllVariables value="Seleccionar / Deseleccionar todas las variables" />
+    <Interactive value="Aprendizaje interactivo" />
+    <IncorrectCaseDatabaseFileFormat value="El formato del fichero de datos no es correcto.&#xA;Los formatos admitidos son: .dbc, .arff  y.xls" />
+    <MustChooseVariables value="Ha de seleccionar las variables a utilizar en el aprendizaje." />
+    <SameIntervalCount value="Mismo número intervalos" />
+    <TreatAbsentValues value="Tratar valores ausentes:" />
+    <DefaultOption value="Especificar para cada variable" />
+    <InitialValues value="Valores Iniciales" />
+    <Discretization value="Discretización" />
+    <TakeOpenModelNet value="Tomar la red abierta en OpenMarkov" />
+    <Automatic value="Aprendizaje automático" />
+    <IntervalCount value="Número de intervalos" />
+    <Variables value="Variables" />
+    <MustLoadACaseDatabase value="Ha de cargar un fichero de casos." />
+    <UnableToLoadModelNet value="No fue posible cargar la red modelo." />
+    <Cancel value="Cancelar" />
+    <General value="General   " />
+    <AbsentValues value="Valores Ausentes" />
+    <HillClimbing>
+      <Metric value="Métrica" />
+      <Title value="Algoritmo del gradiente: Opciones" />
+    </HillClimbing>
+    <SaveDatabase value="Guardar base de datos" />
+    <Alpha value="Parámetro alpha" />
+    <AllowLinkInversion value="Permitir invertir enlaces" />
+    <DontUseModelNet value="No usar red modelo" />
+    <AllowLinkAddition value="Permitir añadir enlaces" />
+    <ModelNetUse value="Uso de la red modelo" />
+    <UseSelectedVariables value="Usar las variables seleccionadas" />
+    <ModelNet value="Red modelo" />
+    <Error value="Error en el aprendizaje" />
+    <NetSuffix value="_learned" />
+    <Discretize value="Discretizar:" />
+    <NoModelNet value="No hay red modelo." />
+    <Options value="Opciones" />
+  </Learning>
+</properties>
+
