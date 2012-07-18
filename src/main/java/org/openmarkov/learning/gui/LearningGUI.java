@@ -1127,9 +1127,6 @@ public class LearningGUI extends javax.swing.JDialog {
                         noModelNetRadioButton.setSelected(true);
                         modelNet = null;
                     }
-                } catch (InvalidStateException ex) {
-                    Logger.getLogger(LearningGUI.class.getName()).log
-                            (Level.SEVERE, null, ex);
                 } catch (IOException ex) {
                     Logger.getLogger(LearningGUI.class.getName()).log
                             (Level.SEVERE, null, ex);
