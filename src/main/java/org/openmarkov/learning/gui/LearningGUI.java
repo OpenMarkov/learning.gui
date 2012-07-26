@@ -1345,7 +1345,6 @@ public class LearningGUI extends javax.swing.JDialog {
                 catch (ConstraintViolationException ex)
                 {
                 }
-                probNet.copyNodePositionsFromModelNet(modelNet);
                 //Initialize learningManager
                 LearningManager learningManager = new LearningManager (
                                                                    probNet,
