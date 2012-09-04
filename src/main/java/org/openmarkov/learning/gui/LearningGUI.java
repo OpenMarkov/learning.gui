@@ -1374,7 +1374,7 @@ public class LearningGUI extends javax.swing.JDialog {
                 //Changed by mpalacios
         		//ProbNet gNetwork = new Network(probNet);
                 NetworkPanel networkPanel =  MainPanel.getUniqueInstance()
-                    .getMainPanelListenerAssistant().createNewFrame2(probNet);
+                    .getMainPanelListenerAssistant().createNewFrame(probNet);
                 probNet.getPNESupport().addUndoableEditListener(networkPanel);
                 this.setVisible(false);
             } catch (Exception e) {
