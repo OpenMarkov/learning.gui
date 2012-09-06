@@ -18,7 +18,7 @@
  * Created on 08-may-2011, 12:30:57
  */
 
-package org.openmarkov.learning.gui.interactivelearning;
+package org.openmarkov.learning.gui.interactive;
 
 import java.text.DecimalFormat;
 import java.util.ArrayList;
@@ -39,8 +39,8 @@ import org.openmarkov.core.gui.localize.StringResource;
 import org.openmarkov.core.gui.localize.StringResourceLoader;
 import org.openmarkov.learning.core.LearningManager;
 import org.openmarkov.learning.core.editionsgenerator.EditAndScorePair;
-import org.openmarkov.learning.gui.interactivelearning.EditionsTable.EditSelectionListener;
-import org.openmarkov.learning.gui.interactivelearning.EditionsTable.EditionEvent;
+import org.openmarkov.learning.gui.interactive.EditionsTable.EditSelectionListener;
+import org.openmarkov.learning.gui.interactive.EditionsTable.EditionEvent;
 
 /**
  *

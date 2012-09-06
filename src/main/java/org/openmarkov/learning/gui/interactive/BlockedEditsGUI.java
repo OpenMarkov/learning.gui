@@ -18,7 +18,7 @@
  * Created on 08-may-2011, 12:30:57
  */
 
-package org.openmarkov.learning.gui.interactivelearning;
+package org.openmarkov.learning.gui.interactive;
 
 import java.util.ArrayList;
 

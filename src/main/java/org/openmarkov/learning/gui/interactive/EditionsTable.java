@@ -17,7 +17,7 @@
  *
  * Created on 17-abr-2011, 12:09:05
  */
-package org.openmarkov.learning.gui.interactivelearning;
+package org.openmarkov.learning.gui.interactive;
 
 import java.awt.Color;
 import java.awt.Component;

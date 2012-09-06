@@ -63,7 +63,7 @@ import org.openmarkov.learning.core.LearningManager;
 import org.openmarkov.learning.core.preprocess.AbsentValues;
 import org.openmarkov.learning.core.preprocess.Discretization;
 import org.openmarkov.learning.core.util.ModelNetUse;
-import org.openmarkov.learning.gui.interactivelearning.InteractiveLearningGUI;
+import org.openmarkov.learning.gui.interactive.InteractiveLearningGUI;
 import org.openmarkov.learning.gui.io.FileFilterArff;
 import org.openmarkov.learning.gui.io.FileFilterDbc;
 import org.openmarkov.learning.gui.io.FileFilterElv;
