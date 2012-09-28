@@ -39,7 +39,6 @@ import javax.swing.UnsupportedLookAndFeelException;
 
 import org.apache.commons.io.FilenameUtils;
 import org.openmarkov.core.exception.ConstraintViolationException;
-import org.openmarkov.core.exception.InvalidStateException;
 import org.openmarkov.core.exception.ProbNodeNotFoundException;
 import org.openmarkov.core.gui.configuration.OpenMarkovPreferences;
 import org.openmarkov.core.gui.dialog.io.FileFilterPGMX;
@@ -1096,7 +1095,12 @@ public class LearningGUI extends javax.swing.JDialog {
                     if (sourcePath != null) {
                         CaseDatabase database = reader.load(sourcePath);
                         cases = database.getCases ();
-                        probNet = database.getProbNet ();
+                        probNet = new ProbNet ();
+                        for(Variable variable : database.getVariables ())
+                        {
+                            probNet.addVariable (variable, NodeType.CHANCE);
+                        }
+                            
                         oldProbNet = probNet.copy();
                         oldProbNet.additionalProperties = probNet.additionalProperties;
                         setVariables();
@@ -1274,7 +1278,7 @@ public class LearningGUI extends javax.swing.JDialog {
 
                         cases = Discretization.getCases();
                         
-                        writer.save(path, new CaseDatabase(probNet, cases));
+                        writer.save(path, new CaseDatabase(probNet.getVariables (), cases));
                     } catch (Exception ex) {
                         Logger.getLogger(LearningGUI.class.getName()).log(
                                 Level.SEVERE, null, ex);
@@ -1348,7 +1352,7 @@ public class LearningGUI extends javax.swing.JDialog {
                 //Initialize learningManager
                 LearningManager learningManager = new LearningManager (
                                                                    probNet,
-                                                                   new CaseDatabase(probNet, cases),
+                                                                   new CaseDatabase(probNet.getVariables (), cases),
                                                                    (String) algorithmComboBox.getSelectedItem (),
                                                                    optionsGUI.getParameters(),
                                                                    modelNet,
