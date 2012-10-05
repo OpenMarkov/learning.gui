@@ -36,6 +36,7 @@ import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.UIManager;
 import javax.swing.UnsupportedLookAndFeelException;
+import javax.swing.UIManager.LookAndFeelInfo;
 
 import org.apache.commons.io.FilenameUtils;
 import org.openmarkov.core.exception.ConstraintViolationException;
@@ -134,28 +135,33 @@ public class LearningGUI extends javax.swing.JDialog {
     	algorithmConfigurationManager = new AlgorithmConfigurationManager (parent);
     	caseDbManager = new CaseDatabaseManager ();
     	
-    	try {
-            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-            initComponents();
-            setIconImage(OpenMarkovLogoIcon.getUniqueInstance().
-            		getOpenMarkovLogoIconImage16());
-            varSelectionPanel.setLayout(new GridLayout(0,1,0,20));
-            ausentValuesPanel.setLayout(new GridLayout(0,1,0,20));
-            discretizePanel.setLayout(new GridLayout(0,1,0,20));     
-            numIntervalsPanel.setLayout(new GridLayout(0,1,0,20));     
-        } catch (ClassNotFoundException ex) {
-            Logger.getLogger(LearningGUI.class.getName())
-            	.log(Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            Logger.getLogger(LearningGUI.class.getName())
-            	.log(Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            Logger.getLogger(LearningGUI.class.getName())
-            	.log(Level.SEVERE, null, ex);
-        } catch (UnsupportedLookAndFeelException ex) {
-            Logger.getLogger(LearningGUI.class.getName())
-            	.log(Level.SEVERE, null, ex);
+        initComponents();
+        setIconImage(OpenMarkovLogoIcon.getUniqueInstance().
+        		getOpenMarkovLogoIconImage16());
+        varSelectionPanel.setLayout(new GridLayout(0,1,0,20));
+        ausentValuesPanel.setLayout(new GridLayout(0,1,0,20));
+        discretizePanel.setLayout(new GridLayout(0,1,0,20));     
+        numIntervalsPanel.setLayout(new GridLayout(0,1,0,20));
+        
+        try
+        {
+            UIManager.setLookAndFeel ("javax.swing.plaf.nimbus.NimbusLookAndFeel");
         }
+        catch (ClassNotFoundException | InstantiationException | IllegalAccessException
+                | UnsupportedLookAndFeelException e)
+        {
+            // If Nimbus is not available, you can set the GUI to default look and feel.
+            try
+            {
+                UIManager
+                .setLookAndFeel( UIManager.getSystemLookAndFeelClassName());
+            }
+            catch (ClassNotFoundException | InstantiationException | IllegalAccessException
+                    | UnsupportedLookAndFeelException e1)
+            {
+                e1.printStackTrace();
+            }
+        }         
 
         for(int i =0; i < AbsentValues.getOptions().length; i++)
             prepOptions.add(AbsentValues.getOptions()[i]);
