@@ -22,6 +22,9 @@ import java.awt.GridLayout;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -36,10 +39,8 @@ import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.UIManager;
 import javax.swing.UnsupportedLookAndFeelException;
-import javax.swing.UIManager.LookAndFeelInfo;
 
 import org.apache.commons.io.FilenameUtils;
-import org.openmarkov.core.exception.ConstraintViolationException;
 import org.openmarkov.core.exception.ProbNodeNotFoundException;
 import org.openmarkov.core.gui.configuration.OpenMarkovPreferences;
 import org.openmarkov.core.gui.dialog.io.FileFilterPGMX;
@@ -58,10 +59,9 @@ import org.openmarkov.core.model.network.NodeType;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.VariableType;
-import org.openmarkov.core.model.network.type.BayesianNetworkType;
 import org.openmarkov.learning.core.LearningManager;
-import org.openmarkov.learning.core.preprocess.AbsentValues;
 import org.openmarkov.learning.core.preprocess.Discretization;
+import org.openmarkov.learning.core.preprocess.MissingValues;
 import org.openmarkov.learning.core.util.ModelNetUse;
 import org.openmarkov.learning.gui.interactive.InteractiveLearningGUI;
 import org.openmarkov.learning.gui.io.FileFilterArff;
@@ -80,12 +80,9 @@ import org.openmarkov.learning.gui.io.FileFilterXls;
 @ToolPlugin( name="Learning", command="Tools.Learning")
 public class LearningGUI extends javax.swing.JDialog {
     
-    private ProbNet probNet;
-    private ProbNet oldProbNet;
+    private CaseDatabase database;
     
     private ProbNet modelNet;
-    
-    private int[][] cases = null;
     
     private boolean[] isNumeric;
     
@@ -106,13 +103,6 @@ public class LearningGUI extends javax.swing.JDialog {
     
     private JFrame parent;
     
-    private final ArrayList<String> prepOptions = new ArrayList<String>();
-    private final ArrayList<String> discretOptions = new ArrayList<String>();
-    private ArrayList<Integer> selectedPreprocessOptions = 
-            new ArrayList<Integer>();
-    private ArrayList<Integer> selectedDiscretizeOptions = 
-            new ArrayList<Integer>();
-    private ArrayList<Integer> selectedNumIntervals = new ArrayList<Integer>();
     private AlgorithmConfigurationManager algorithmConfigurationManager;
     private CaseDatabaseManager caseDbManager;
     
@@ -139,34 +129,20 @@ public class LearningGUI extends javax.swing.JDialog {
         setIconImage(OpenMarkovLogoIcon.getUniqueInstance().
         		getOpenMarkovLogoIconImage16());
         varSelectionPanel.setLayout(new GridLayout(0,1,0,20));
-        ausentValuesPanel.setLayout(new GridLayout(0,1,0,20));
+        missingValuesPanel.setLayout(new GridLayout(0,1,0,20));
         discretizePanel.setLayout(new GridLayout(0,1,0,20));     
         numIntervalsPanel.setLayout(new GridLayout(0,1,0,20));
         
         try
         {
-            UIManager.setLookAndFeel ("javax.swing.plaf.nimbus.NimbusLookAndFeel");
+            UIManager.setLookAndFeel( UIManager.getSystemLookAndFeelClassName());
         }
         catch (ClassNotFoundException | InstantiationException | IllegalAccessException
                 | UnsupportedLookAndFeelException e)
         {
-            // If Nimbus is not available, you can set the GUI to default look and feel.
-            try
-            {
-                UIManager
-                .setLookAndFeel( UIManager.getSystemLookAndFeelClassName());
-            }
-            catch (ClassNotFoundException | InstantiationException | IllegalAccessException
-                    | UnsupportedLookAndFeelException e1)
-            {
-                e1.printStackTrace();
-            }
+            e.printStackTrace();
         }         
 
-        for(int i =0; i < AbsentValues.getOptions().length; i++)
-            prepOptions.add(AbsentValues.getOptions()[i]);
-        for(int i =0; i < Discretization.getOptions().length; i++)
-            discretOptions.add(Discretization.getOptions()[i]);
         setDefaultCloseOperation(HIDE_ON_CLOSE);
         setLocationRelativeTo(null);
         modelNetButtonGroup = new ButtonGroup();
@@ -180,118 +156,6 @@ public class LearningGUI extends javax.swing.JDialog {
         setVisible(true);
     }
     
-    private void loadModelNet(){
-    	if(fromFileRadioButton.isSelected()){
-            if ((filePath != null) && (!filePath.equals(""))){ 
-                modelNetTextPane.setText(fileName);
-                if(!isSupportedNetFormat(fileName)){
-                    JOptionPane.showMessageDialog (null,
-                                                   learningStringResource.getString("Learning.IncorrectFileFormat"), 
-                                                   stringResource.getString ("ErrorWindow.Title.Label"), 
-                                                   JOptionPane.ERROR_MESSAGE);
-                    modelNetFileChooser.setSelectedFile(null);
-                    modelNetTextPane.setText(null);
-                    useNodesModelNet.setEnabled(false);
-                    addLinkModelNet.setEnabled(false);
-                    deleteLinksModelNet.setEnabled(false);
-                    invertLinksModelNet.setEnabled(false);
-                    useNodesModelNet.setSelected(false);
-                    addLinkModelNet.setSelected(false);
-                    deleteLinksModelNet.setSelected(false);
-                    invertLinksModelNet.setSelected(false);
-                    modelNetVariablesRadioButton.setEnabled(false);
-                    allVariablesRadioButton.setSelected(true);
-                    noModelNetRadioButton.setSelected(true);
-                    modelNet = null;
-                }
-                else{
-                	try{
-                        directoryPath = modelNetFileChooser.getSelectedFile ().getParent ();
-                        useNodesModelNet.setEnabled(true);
-                        addLinkModelNet.setEnabled(true);
-                        deleteLinksModelNet.setEnabled(true);
-                        invertLinksModelNet.setEnabled(true);
-                        modelNetVariablesRadioButton.setEnabled(true);
-                        modelNetVariablesRadioButton.setSelected(true);
-                        modelNet = NetsIO.openNetworkFile(fileName).getProbNet ();
-                        for (Component comp : varSelectionPanel.
-                                getComponents()){
-                            if (modelNet.getProbNode(((JCheckBox) comp).
-                                    getText()) != null)
-                                ((JCheckBox) comp).setSelected(true);
-                            else
-                                ((JCheckBox) comp).setSelected(false);
-                            ((JCheckBox) comp).setEnabled(false);
-                        }
-                	} catch (Exception e){
-                        JOptionPane.showMessageDialog (null,
-                                                       learningStringResource.getString ("Learning.UnableToLoadModelNet"),
-                                                       stringResource.getString ("ErrorWindow.Title.Label"),
-                                                       JOptionPane.ERROR_MESSAGE);
-                		e.printStackTrace();
-                		modelNetFileChooser.setSelectedFile(null);
-                        modelNetTextPane.setText(null);
-                        useNodesModelNet.setEnabled(false);
-                        addLinkModelNet.setEnabled(false);
-                        deleteLinksModelNet.setEnabled(false);
-                        invertLinksModelNet.setEnabled(false);
-                        useNodesModelNet.setSelected(false);
-                        addLinkModelNet.setSelected(false);
-                        deleteLinksModelNet.setSelected(false);
-                        invertLinksModelNet.setSelected(false);
-                        modelNetVariablesRadioButton.setEnabled(false);
-                        allVariablesRadioButton.setSelected(true);
-                        modelNet = null;
-                	}
-                }  
-            }
-        }
-    	else if (fromOpenMarkovRadioButton.isSelected()){
-    		try{
-                NetworkPanel networkPanel = MainPanel.getUniqueInstance().
-                        getMainPanelListenerAssistant().
-                        getCurrentNetworkPanel();
-                    //changed by mpalacios                     
-                    //modelNet = networkPanel.getNetwork().getProbNet().copy();
-                    modelNet = networkPanel.getProbNet();
-            } catch (Exception e){
-                noModelNetRadioButton.setSelected(true);
-                JOptionPane.showMessageDialog (null,
-                                               learningStringResource.getString ("Learning.NoOpenNet"),
-                                               stringResource.getString ("ErrorWindow.Title.Label"),
-                                               JOptionPane.ERROR_MESSAGE);
-                modelNetFileChooser.setSelectedFile(null);
-                modelNetTextPane.setText(null);
-                useNodesModelNet.setEnabled(false);
-                addLinkModelNet.setEnabled(false);
-                deleteLinksModelNet.setEnabled(false);
-                invertLinksModelNet.setEnabled(false);
-                modelNetVariablesRadioButton.setEnabled(false);
-                allVariablesRadioButton.setSelected(true);
-                modelNet = null;
-                return;
-            }
-            modelNetVariablesRadioButton.setSelected(true);
-            modelNetVariablesRadioButton.setEnabled(true);
-            modelNetTextPane.setText(null);
-            loadModelNetButton.setEnabled(false);
-            useNodesModelNet.setEnabled(true);
-            addLinkModelNet.setEnabled(true);
-            deleteLinksModelNet.setEnabled(true);
-            invertLinksModelNet.setEnabled(true);
-            
-            for (Component comp : varSelectionPanel.getComponents()){
-                try {
-					modelNet.getProbNode(((JCheckBox) comp).getText());
-					((JCheckBox) comp).setSelected(true);
-				} catch (ProbNodeNotFoundException e) {
-				    ((JCheckBox) comp).setSelected(false);
-				}
-                ((JCheckBox) comp).setEnabled(false);
-            }
-    	}
-    }
-    
     /** This method is called from within the constructor to
      * initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is
@@ -299,6 +163,7 @@ public class LearningGUI extends javax.swing.JDialog {
      */
     // <editor-fold defaultstate="collapsed" desc="Generated Code">
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    @SuppressWarnings("unchecked")
     private void initComponents() {
         java.awt.GridBagConstraints gridBagConstraints;
 
@@ -317,7 +182,7 @@ public class LearningGUI extends javax.swing.JDialog {
         jLabel1 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         AlgorithmLabel = new javax.swing.JLabel();
-        algorithmComboBox = new javax.swing.JComboBox();
+        algorithmComboBox = new javax.swing.JComboBox<String>();
         jPanel6 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         optionsTextArea = new javax.swing.JTextArea();
@@ -342,14 +207,14 @@ public class LearningGUI extends javax.swing.JDialog {
         variablesPanel = new javax.swing.JPanel();
         jScrollPane4 = new javax.swing.JScrollPane();
         showVariablesPanel = new javax.swing.JPanel();
-        ausentValuesPanel = new javax.swing.JPanel();
+        missingValuesPanel = new javax.swing.JPanel();
         discretizePanel = new javax.swing.JPanel();
         numIntervalsPanel = new javax.swing.JPanel();
         varSelectionPanel = new javax.swing.JPanel();
-        ausentValuesComboBox = new javax.swing.JComboBox();
+        missingValuesComboBox = new javax.swing.JComboBox<String>();
         jLabel6 = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
-        discretizeComboBox = new javax.swing.JComboBox();
+        discretizeComboBox = new javax.swing.JComboBox<String>();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
@@ -710,8 +575,8 @@ public class LearningGUI extends javax.swing.JDialog {
 
     showVariablesPanel.setLayout(new java.awt.GridBagLayout());
 
-    org.jdesktop.layout.GroupLayout ausentValuesPanelLayout = new org.jdesktop.layout.GroupLayout(ausentValuesPanel);
-    ausentValuesPanel.setLayout(ausentValuesPanelLayout);
+    org.jdesktop.layout.GroupLayout ausentValuesPanelLayout = new org.jdesktop.layout.GroupLayout(missingValuesPanel);
+    missingValuesPanel.setLayout(ausentValuesPanelLayout);
     ausentValuesPanelLayout.setHorizontalGroup(
         ausentValuesPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
         .add(0, 100, Short.MAX_VALUE)
@@ -727,7 +592,7 @@ public class LearningGUI extends javax.swing.JDialog {
     gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
     gridBagConstraints.weighty = 1.0;
     gridBagConstraints.insets = new java.awt.Insets(4, 0, 4, 8);
-    showVariablesPanel.add(ausentValuesPanel, gridBagConstraints);
+    showVariablesPanel.add(missingValuesPanel, gridBagConstraints);
 
     org.jdesktop.layout.GroupLayout discretizePanelLayout = new org.jdesktop.layout.GroupLayout(discretizePanel);
     discretizePanel.setLayout(discretizePanelLayout);
@@ -788,15 +653,15 @@ public class LearningGUI extends javax.swing.JDialog {
     jScrollPane4.setViewportView(showVariablesPanel);
 
     //ausentValuesComboBox.setModel(new javax.swing.DefaultComboBoxModel(AbsentValues.getOptions()));
-    ausentValuesComboBox.addItem(learningStringResource.getString("Learning.DefaultOption"));
-    ausentValuesComboBox.addItem(learningStringResource.getString("Learning.MissingValues.KeepMissing"));
-    ausentValuesComboBox.addItem(learningStringResource.getString("Learning.MissingValues.Eliminate"));
+    missingValuesComboBox.addItem(learningStringResource.getString("Learning.DefaultOption"));
+    missingValuesComboBox.addItem(learningStringResource.getString("Learning.MissingValues.KeepMissing"));
+    missingValuesComboBox.addItem(learningStringResource.getString("Learning.MissingValues.Eliminate"));
     //ausentValuesComboBox.insertItemAt(AbsentValues.defaultOption, 0);
-    ausentValuesComboBox.setSelectedItem(0);
-    ausentValuesComboBox.setPreferredSize(new java.awt.Dimension(27, 20));
-    ausentValuesComboBox.addActionListener(new java.awt.event.ActionListener() {
+    missingValuesComboBox.setSelectedItem(0);
+    missingValuesComboBox.setPreferredSize(new java.awt.Dimension(27, 20));
+    missingValuesComboBox.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
-            ausentValuesComboBoxActionPerformed(evt);
+            missingValuesComboBoxActionPerformed(evt);
         }
     });
 
@@ -906,7 +771,7 @@ public class LearningGUI extends javax.swing.JDialog {
                                         .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                         .add(jLabel5)
                                         .add(4, 4, 4)))
-                                .add(ausentValuesComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 203, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
+                                .add(missingValuesComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 203, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
                             .add(variablesPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
                                 .add(variablesPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
                                     .add(variablesPanelLayout.createSequentialGroup()
@@ -943,7 +808,7 @@ public class LearningGUI extends javax.swing.JDialog {
             .add(4, 4, 4)
             .add(variablesPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE)
                 .add(jLabel6)
-                .add(ausentValuesComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
+                .add(missingValuesComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
                 .add(numIntervalsSpinner, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
                 .add(jLabel10))
             .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
@@ -1048,17 +913,18 @@ public class LearningGUI extends javax.swing.JDialog {
     pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void ausentValuesComboBoxActionPerformed(
+    @SuppressWarnings("unchecked")
+    private void missingValuesComboBoxActionPerformed(
     		java.awt.event.ActionEvent evt) {
     	//GEN-FIRST:event_ausentValuesComboBoxActionPerformed
-        String selected = (String) ausentValuesComboBox.getSelectedItem();
+        String selected = (String) missingValuesComboBox.getSelectedItem();
         
-        for( Component component : ausentValuesPanel.getComponents() ){
-            if (ausentValuesComboBox.getSelectedIndex()==0)
-                ((JComboBox) component).setEnabled(true);
+        for( Component component : missingValuesPanel.getComponents() ){
+            if (missingValuesComboBox.getSelectedIndex()==0)
+                ((JComboBox<String>) component).setEnabled(true);
             else{
-                ((JComboBox) component).setSelectedItem(selected);
-                ((JComboBox) component).setEnabled(false);
+                ((JComboBox<String>) component).setSelectedItem(selected);
+                ((JComboBox<String>) component).setEnabled(false);
             }
         }
     }//GEN-LAST:event_ausentValuesComboBoxActionPerformed
@@ -1070,12 +936,11 @@ public class LearningGUI extends javax.swing.JDialog {
         if(caseFileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION){
             caseFileTextPane.setText(caseFileChooser.getSelectedFile()
                     .getName());
-            loadCaseFile();
+            loadCaseFile(caseFileChooser.getSelectedFile().getAbsolutePath());
         }
     }//GEN-LAST:event_loadCaseFileButtonActionPerformed
     
-    private void loadCaseFile(){
-    	String path = caseFileChooser.getSelectedFile().getAbsolutePath();
+    private void loadCaseFile(String path){
         if ((path != null) && (!path.equals(""))){ 
             CaseDatabaseReader reader = caseDbManager.getReader (FilenameUtils.getExtension (path)); 
             if(reader == null){
@@ -1099,43 +964,19 @@ public class LearningGUI extends javax.swing.JDialog {
                 try {
                     //Load the database
                     if (sourcePath != null) {
-                        CaseDatabase database = reader.load(sourcePath);
-                        cases = database.getCases ();
-                        probNet = new ProbNet ();
-                        for(Variable variable : database.getVariables ())
-                        {
-                            probNet.addVariable (variable, NodeType.CHANCE);
-                        }
-                            
-                        oldProbNet = probNet.copy();
-                        oldProbNet.additionalProperties = probNet.additionalProperties;
-                        setVariables();
+                        database = reader.load(sourcePath);
+                        updateVariableSelectionPanel();
                         learnButton.setEnabled(true);
                         savePreprocessButton.setEnabled(true);
-                        if (modelNet == null)
-                        	allVariablesRadioButton.setSelected(true);
-                        for (Component comp : varSelectionPanel.getComponents()){
-                            ((JCheckBox) comp).setSelected(true);
-                            ((JCheckBox) comp).setEnabled(false);
-                        }
                         numIntervalsCheckBox.setSelected(false);
                         numIntervalsSpinner.setEnabled(false);
                         discretizeComboBox.setSelectedIndex(0);
-                        ausentValuesComboBox.setSelectedIndex(0);
-                        modelNetFileChooser.setSelectedFile(null);
-                        modelNetTextPane.setText(null);
-                        useNodesModelNet.setEnabled(false);
-                        addLinkModelNet.setEnabled(false);
-                        deleteLinksModelNet.setEnabled(false);
-                        invertLinksModelNet.setEnabled(false);
-                        useNodesModelNet.setSelected(false);
-                        addLinkModelNet.setSelected(false);
-                        deleteLinksModelNet.setSelected(false);
-                        invertLinksModelNet.setSelected(false);
-                        modelNetVariablesRadioButton.setEnabled(false);
-                        allVariablesRadioButton.setSelected(true);
-                        noModelNetRadioButton.setSelected(true);
-                        modelNet = null;
+                        missingValuesComboBox.setSelectedIndex(0);
+                        modelNetVariablesRadioButton.setEnabled(true);
+                        if(modelNet == null)
+                        {
+                            allVariablesRadioButton.setSelected(true);
+                        }
                     }
                 } catch (IOException ex) {
                     Logger.getLogger(LearningGUI.class.getName()).log
@@ -1172,18 +1013,7 @@ public class LearningGUI extends javax.swing.JDialog {
                 	try{
                 		modelNetTextPane.setText(fileName);
                 		modelNet = NetsIO.openNetworkFile(filePath).getProbNet ();
-                        useNodesModelNet.setEnabled(true);
-                        addLinkModelNet.setEnabled(true);
-                        deleteLinksModelNet.setEnabled(true);
-                        invertLinksModelNet.setEnabled(true);
-                        modelNetVariablesRadioButton.setEnabled(true);
-                        modelNetVariablesRadioButton.setSelected(true);
-                        for (Component comp : varSelectionPanel.getComponents ())
-                        {
-                            JCheckBox checkbox = ((JCheckBox) comp);
-                            checkbox.setSelected (checkbox.getText () != null);
-                            checkbox.setEnabled (checkbox.getText () != null);
-                        }
+                		modelNetSelected ();
                 	} catch (Exception e){
                         JOptionPane.showMessageDialog (null,
                                                        learningStringResource.getString ("Learning.UnableToLoadModelNet"),
@@ -1222,6 +1052,7 @@ public class LearningGUI extends javax.swing.JDialog {
 
 	}
 
+    @SuppressWarnings("unchecked")
     private void discretizeComboBoxActionPerformed(
     		java.awt.event.ActionEvent evt) {
     	//GEN-FIRST:event_discretizeComboBoxActionPerformed
@@ -1231,182 +1062,248 @@ public class LearningGUI extends javax.swing.JDialog {
         for( Component component : discretizePanel.getComponents() ){
             if (Discretization.isNumeric[i]){
                 if (discretizeComboBox.getSelectedIndex()==0)
-                    ((JComboBox) component).setEnabled(true);
+                    ((JComboBox<String>) component).setEnabled(true);
                 else{
-                    ((JComboBox) component).setSelectedItem(selected);
-                    ((JComboBox) component).setEnabled(false);
+                    ((JComboBox<String>) component).setSelectedItem(selected);
+                    ((JComboBox<String>) component).setEnabled(false);
                 }
             }
             i++;
         }
     }//GEN-LAST:event_discretizeComboBoxActionPerformed
 
-    private void savePreprocessButtonActionPerformed(
-    		java.awt.event.ActionEvent evt) {
-    	//GEN-FIRST:event_savePreprocessButtonActionPerformed
-        if(savePreprocessFileChooser.showSaveDialog(this) ==
-                JFileChooser.APPROVE_OPTION){
-        
-            String path = savePreprocessFileChooser.getSelectedFile().
-                    getAbsolutePath();
-            if ((path != null) && (!path.equals(""))){ 
+    private void savePreprocessButtonActionPerformed (java.awt.event.ActionEvent evt)
+    {
+        // GEN-FIRST:event_savePreprocessButtonActionPerformed
+        if (savePreprocessFileChooser.showSaveDialog (this) == JFileChooser.APPROVE_OPTION)
+        {
+            String path = savePreprocessFileChooser.getSelectedFile ().getAbsolutePath ();
+            if ((path != null) && (!path.equals ("")))
+            {
                 CaseDatabaseWriter writer = caseDbManager.getWriter (FilenameUtils.getExtension (path));
-                if(writer == null){
-                	JOptionPane.showMessageDialog(
-        					null, learningStringResource.getString("Learning.IncorrectCaseDatabaseFileFormat"),  
-        					stringResource.getString("ErrorWindow.Title.Label"), 
-        					JOptionPane.ERROR_MESSAGE);
-                }
-                else{
-                    directoryPath = savePreprocessFileChooser.getSelectedFile().
-                            getParent();
-                    try {
-                        probNet = oldProbNet.copy();
-                        probNet.additionalProperties = oldProbNet.additionalProperties;
-                        probNet = AbsentValues.preprocess(getSelectedVariables()
-                                , selectedPreprocessOptions, probNet,
-                                cases);
-                        if (probNet == null) {
-                        	JOptionPane.showMessageDialog(
-                					null, learningStringResource.getString("Learning.MustChooseVariables"), 
-                					stringResource.getString(
-                							"ErrorWindow.Title.Label"), 
-                					JOptionPane.ERROR_MESSAGE);
-                            return;
-                        }
-                        cases = AbsentValues.getNewCases();
-
-                        probNet = Discretization.discretize(
-                                getSelectedVariables(),
-                                selectedDiscretizeOptions,
-                                selectedPreprocessOptions, selectedNumIntervals,
-                                probNet, cases, modelNet);
-
-                        cases = Discretization.getCases();
-                        
-                        writer.save(path, new CaseDatabase(probNet.getVariables (), cases));
-                    } catch (Exception ex) {
-                        Logger.getLogger(LearningGUI.class.getName()).log(
-                                Level.SEVERE, null, ex);
-                    }
-                }  
-            }
-        }
-        }//GEN-LAST:event_savePreprocessButtonActionPerformed
-
-        private void cancelButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cancelButtonActionPerformed
-            this.setVisible(false);
-        }//GEN-LAST:event_cancelButtonActionPerformed
-
-        private void learnButtonActionPerformed(java.awt.event.ActionEvent evt){//GEN-FIRST:event_learnButtonActionPerformed
-            ModelNetUse modelNetUse = new ModelNetUse();
-            
-            try {
-                if ((sourcePath == null) || (sourcePath.equals ("")))
+                if (writer == null)
                 {
                     JOptionPane.showMessageDialog (null,
-                                                   learningStringResource.getString ("Learning.MustLoadACaseDatabase"),
+                                                   learningStringResource.getString ("Learning.IncorrectCaseDatabaseFileFormat"),
                                                    stringResource.getString ("ErrorWindow.Title.Label"),
                                                    JOptionPane.ERROR_MESSAGE);
-                    return;
                 }
-                
-                probNet = oldProbNet.copy();
-                
-                probNet.additionalProperties = oldProbNet.additionalProperties;
-                try{
-                    probNet = AbsentValues.preprocess (getSelectedVariables (),
-                                                       selectedPreprocessOptions, probNet, cases);
-                    if (probNet == null)
+                else
+                {
+                    directoryPath = savePreprocessFileChooser.getSelectedFile ().getParent ();
+                    try
                     {
-                        JOptionPane.showMessageDialog (null,
-                                                       learningStringResource.getString ("Learning.MustChooseVariables"),
-                                                       stringResource.getString ("ErrorWindow.Title.Label"),
-                                                       JOptionPane.ERROR_MESSAGE);
-                        return;
+                        CaseDatabase preprocessedDb = MissingValues.preprocess (database,
+                                                                                getSelectedPreprocessOptions());
+                        Discretization discretization;
+                        if(numIntervalsCheckBox.isSelected ())
+                        {
+                            discretization = new Discretization((Integer)numIntervalsSpinner.getValue ());
+                        }else
+                        {
+                            discretization = new Discretization(getSelectedDiscretizeOptions (), getSelectedNumIntervals ());
+                        }                        
+                        CaseDatabase discretizedDB = discretization.discretize (preprocessedDb,
+                                                                                getSelectedPreprocessOptions (),
+                                                                                modelNet);
+                        writer.save (path, discretizedDB);
                     }
-	                cases = AbsentValues.getNewCases();
-	                
-	                probNet = Discretization.discretize(getSelectedVariables(),
-	                        selectedDiscretizeOptions, selectedPreprocessOptions,
-	                        selectedNumIntervals, probNet, cases, modelNet);
-	                
-	                cases = Discretization.getCases();
-                } catch (Exception e){
+                    catch (Exception ex)
+                    {
+                        Logger.getLogger (LearningGUI.class.getName ()).log (Level.SEVERE, null, ex);
+                    }
+                }
+            }
+        }
+    }// GEN-LAST:event_savePreprocessButtonActionPerformed
+
+    private Map<Variable, Integer> getSelectedNumIntervals ()
+    {
+        Map<Variable, Integer> selectedNumIntervals = new HashMap<>();
+        
+        for (int i= 0; i < varSelectionPanel.getComponents().length; ++i) {
+            Component comp = varSelectionPanel.getComponents()[i];
+            if (((JCheckBox) comp).isSelected()) {
+                String variableName = ((JCheckBox) comp).getText();
+                int numIntervals = (Integer)((JSpinner)numIntervalsPanel.getComponents()[i]).getValue();
+                selectedNumIntervals.put(database.getVariable (variableName), numIntervals);
+            }
+        }        
+        return selectedNumIntervals; 
+    }
+
+    private Map<Variable, Discretization.Option> getSelectedDiscretizeOptions ()
+    {
+        Map<Variable, Discretization.Option> selectedDiscretizeOptions = new HashMap<>();
+        
+        for (int i= 0; i < varSelectionPanel.getComponents().length; ++i) {
+            Component comp = varSelectionPanel.getComponents()[i];
+            if (((JCheckBox) comp).isSelected()) {
+                String variableName = ((JCheckBox) comp).getText();
+                @SuppressWarnings("unchecked")
+                int selectedIndex = ((JComboBox<String>)discretizeComboBox.getComponents()[i]).getSelectedIndex ();
+                Discretization.Option discretizationOption = Discretization.Option.values ()[selectedIndex];
+                selectedDiscretizeOptions.put(database.getVariable (variableName), discretizationOption);
+            }
+        }        
+        return selectedDiscretizeOptions; 
+    }
+
+    private Map<Variable, MissingValues.Option> getSelectedPreprocessOptions ()
+    {
+        Map<Variable, MissingValues.Option> selectedPreprocessOptions = new HashMap<>();
+        
+        for (int i= 0; i < varSelectionPanel.getComponents().length; ++i) {
+            Component comp = varSelectionPanel.getComponents()[i];
+            if (((JCheckBox) comp).isSelected()) {
+                String variableName = ((JCheckBox) comp).getText();
+                @SuppressWarnings("unchecked")
+                int selectedIndex = ((JComboBox<String>)missingValuesPanel.getComponents()[i]).getSelectedIndex ();
+                MissingValues.Option  missingValuesOption = MissingValues.Option.values ()[selectedIndex];             
+                
+                selectedPreprocessOptions.put(database.getVariable (variableName), missingValuesOption);
+            }
+        }        
+        return selectedPreprocessOptions;
+    }
+
+    private void cancelButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cancelButtonActionPerformed
+        this.setVisible(false);
+    }//GEN-LAST:event_cancelButtonActionPerformed
+
+    private void learnButtonActionPerformed (java.awt.event.ActionEvent evt)
+    {// GEN-FIRST:event_learnButtonActionPerformed
+        ModelNetUse modelNetUse = new ModelNetUse ();
+        if ((sourcePath == null) || (sourcePath.equals ("")))
+        {
+            JOptionPane.showMessageDialog (null,
+                                           learningStringResource.getString ("Learning.MustLoadACaseDatabase"),
+                                           stringResource.getString ("ErrorWindow.Title.Label"),
+                                           JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        List<Variable> selectedVariables = getSelectedVariables ();
+        if (selectedVariables.isEmpty ())
+        {
+            JOptionPane.showMessageDialog (null,
+                                           learningStringResource.getString ("Learning.MustChooseVariables"),
+                                           stringResource.getString ("ErrorWindow.Title.Label"),
+                                           JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        CaseDatabase preprocessedDatabase = null;
+        try
+        {
+            Map<Variable, MissingValues.Option> selectedPreprocessOptions = getSelectedPreprocessOptions ();
+            preprocessedDatabase = filterDatabase (database, selectedVariables);
+            preprocessedDatabase = MissingValues.preprocess (preprocessedDatabase, selectedPreprocessOptions);
+            Discretization discretization = null;
+            if(numIntervalsCheckBox.isSelected ())
+            {
+                discretization = new Discretization((Integer)numIntervalsSpinner.getValue ());
+            }else
+            {
+                discretization = new Discretization(getSelectedDiscretizeOptions (), getSelectedNumIntervals ());
+            }
+            preprocessedDatabase = discretization.discretize (preprocessedDatabase,
+                                                              selectedPreprocessOptions,
+                                                              modelNet);
+        }
+        catch (Exception e)
+        {
+            JOptionPane.showMessageDialog (null,
+                                           learningStringResource.getString ("Learning.ErrorPreprocessing"),
+                                           stringResource.getString ("ErrorWindow.Title.Label"),
+                                           JOptionPane.ERROR_MESSAGE);
+            e.printStackTrace ();
+            preprocessedDatabase = null;
+        }
+        if (preprocessedDatabase != null)
+        {
+            if (modelNet != null)
+            {
+                modelNetUse = new ModelNetUse (true, useNodesModelNet.isSelected (),
+                                               addLinkModelNet.isSelected (),
+                                               deleteLinksModelNet.isSelected (),
+                                               invertLinksModelNet.isSelected ());
+            }
+            ProbNet probNet = new ProbNet ();
+            for (Variable variable : selectedVariables)
+            {
+                probNet.addProbNode (variable, NodeType.CHANCE);
+            }
+            try
+            {
+                // Initialize learningManager
+                LearningManager learningManager = new LearningManager (
+                                                                       probNet,
+                                                                       preprocessedDatabase,
+                                                                       (String) algorithmComboBox.getSelectedItem (),
+                                                                       optionsGUI.getParameters (),
+                                                                       modelNet, modelNetUse);
+                if (automaticLearningRadioButton.isSelected ())
+                {
+                    /* Get current time */
+                    long start = System.currentTimeMillis ();
+                    learningManager.learn ();
+                    /* Get elapsed time in milliseconds */
+                    long elapsedTimeMillis = System.currentTimeMillis () - start;
+                    System.out.print (learningStringResource.getString ("Learning.LearningFinished")
+                                      + calculateTime (elapsedTimeMillis) + "\n");
+                }
+                else
+                {
+                    // INTERACTIVE LEARNING
+                    learningManager.init ();
+                    InteractiveLearningGUI interactiveLearningGUI = new InteractiveLearningGUI (
+                                                                                                this.parent,
+                                                                                                false,
+                                                                                                learningManager);
+                    interactiveLearningGUI.setVisible (true);
+                }
+                setProperName (probNet);
+                NetworkPanel networkPanel = MainPanel.getUniqueInstance ().getMainPanelListenerAssistant ().createNewFrame (probNet);
+                probNet.getPNESupport ().addUndoableEditListener (networkPanel);
+                this.setVisible (false);
+            }
+            catch (Exception e)
+            {
                 JOptionPane.showMessageDialog (null,
-                                               learningStringResource.getString ("Learning.ErrorPreprocessing"),
+                                               learningStringResource.getString ("Learning.Error"),
                                                stringResource.getString ("ErrorWindow.Title.Label"),
                                                JOptionPane.ERROR_MESSAGE);
-            		e.printStackTrace();
-            	}
-                
-                if(useNodesModelNet.isEnabled()){
-                    modelNetUse = new ModelNetUse (true, useNodesModelNet.isSelected (),
-                                                   addLinkModelNet.isSelected (),
-                                                   deleteLinksModelNet.isSelected (),
-                                                   invertLinksModelNet.isSelected ());
-                }
-                
-                /* force BNConstraint */
-                try
-                {
-                    probNet.setNetworkType (BayesianNetworkType.getUniqueInstance ());
-                }
-                catch (ConstraintViolationException ex)
-                {
-                }
-                //Initialize learningManager
-                LearningManager learningManager = new LearningManager (
-                                                                   probNet,
-                                                                   new CaseDatabase(probNet.getVariables (), cases),
-                                                                   (String) algorithmComboBox.getSelectedItem (),
-                                                                   optionsGUI.getParameters(),
-                                                                   modelNet,
-                                                                   modelNetUse);                
-                if (automaticLearningRadioButton.isSelected()){
-                    /* Get current time */
-                    long start = System.currentTimeMillis();
-                    learningManager.learn();
-                    /* Get elapsed time in milliseconds */
-                    long elapsedTimeMillis = System.currentTimeMillis() - start;
-                            
-                    System.out.print(learningStringResource.getString("Learning.LearningFinished")  
-                           + calculateTime(elapsedTimeMillis) + "\n"); 
-                }
-                else{
-                    // INTERACTIVE LEARNING
-                	learningManager.init();
-                	InteractiveLearningGUI interactiveLearningGUI = new InteractiveLearningGUI(this.parent, false, learningManager);
-                	interactiveLearningGUI.setVisible(true);
-                }
-                setProperName();
-
-                //Changed by mpalacios
-        		//ProbNet gNetwork = new Network(probNet);
-                NetworkPanel networkPanel =  MainPanel.getUniqueInstance()
-                    .getMainPanelListenerAssistant().createNewFrame(probNet);
-                probNet.getPNESupport().addUndoableEditListener(networkPanel);
-                this.setVisible(false);
-            } catch (Exception e) {
-            	JOptionPane.showMessageDialog(
-						null, learningStringResource.getString("Learning.Error") + e.getLocalizedMessage (), 
-						stringResource.
-							getString("ErrorWindow.Title.Label"), 
-						JOptionPane.ERROR_MESSAGE);
-				e.printStackTrace();
-			} 
-        }//GEN-LAST:event_learnButtonActionPerformed
+                e.printStackTrace ();
+            }
+        }
+    }// GEN-LAST:event_learnButtonActionPerformed
         
-        /* This function gives a proper name to the learned net.
-         * It avoids repeating names of other opened networks in OpenMarkov.
-         */
-        private void setProperName(){
-        	String name = sourcePath.substring(sourcePath.lastIndexOf('\\') + 1,
-                    sourcePath.lastIndexOf('.')) + learningStringResource.getString("Learning.NetSuffix"); 
-        	probNet.setName(name);
+    private CaseDatabase filterDatabase (CaseDatabase database, List<Variable> selectedVariables)
+    {
+        int[][] oldCases =  database.getCases ();
+        int[][] newCases = new int[oldCases.length][selectedVariables.size ()];
+        
+        for(int j=0; j < selectedVariables.size (); ++j)
+        {
+            int indexOfVariable = database.getVariables ().indexOf (selectedVariables.get (j));
+            for(int i=0; i < oldCases.length; ++i)
+            {
+                newCases[i][j] = oldCases[i][indexOfVariable];
+            }
         }
         
-        private void numIntervalsCheckBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_numIntervalsCheckBoxActionPerformed
+        return new CaseDatabase (selectedVariables, newCases);
+    }
+
+    /* This function gives a proper name to the learned net.
+     * It avoids repeating names of other opened networks in OpenMarkov.
+     */
+    private void setProperName(ProbNet probNet){
+    	String name = sourcePath.substring(sourcePath.lastIndexOf('\\') + 1,
+                sourcePath.lastIndexOf('.')) + learningStringResource.getString("Learning.NetSuffix"); 
+    	probNet.setName(name);
+    }
+    
+    private void numIntervalsCheckBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_numIntervalsCheckBoxActionPerformed
             int i = 0;
             
             if (numIntervalsCheckBox.isSelected()){
@@ -1426,7 +1323,7 @@ public class LearningGUI extends javax.swing.JDialog {
                     i++;
                 }
             }
-}//GEN-LAST:event_numIntervalsCheckBoxActionPerformed
+    }//GEN-LAST:event_numIntervalsCheckBoxActionPerformed
 
         private void numIntervalsSpinnerStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_numIntervalsSpinnerStateChanged
             Integer selected = (Integer) numIntervalsSpinner.getValue();
@@ -1438,7 +1335,6 @@ public class LearningGUI extends javax.swing.JDialog {
 
         private void resetButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_resetButtonActionPerformed
             sourcePath = null;
-            probNet = null;
             modelNet = null;
             caseFileTextPane.setText(null);
             modelNetTextPane.setText(null);
@@ -1459,20 +1355,26 @@ public class LearningGUI extends javax.swing.JDialog {
 
         private void fromOpenMarkovRadioButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fromOpenMarkovRadioButtonActionPerformed
             try{
-                NetworkPanel networkPanel = MainPanel.getUniqueInstance().
-                        getMainPanelListenerAssistant().
-                        getCurrentNetworkPanel();
-                    //changed by mpalacios                     
-                    //modelNet = networkPanel.getNetwork().getProbNet().copy();
-                    modelNet = networkPanel.getProbNet();
+                    modelNet = MainPanel.getUniqueInstance().
+                            getMainPanelListenerAssistant().
+                            getCurrentNetworkPanel().getProbNet();
+                    modelNetSelected();
             } catch (Exception e){
                 noModelNetRadioButton.setSelected(true);
                 JOptionPane.showMessageDialog(
     					null, learningStringResource.getString("Learning.NoOpenNet"), 
     					stringResource.getString("ErrorWindow.Title.Label"), 
     					JOptionPane.ERROR_MESSAGE);
-                return;
             }
+
+        }//GEN-LAST:event_fromOpenMarkovRadioButtonActionPerformed
+
+        private void modelNetSelected()
+        {
+            useNodesModelNet.setEnabled(true);
+            addLinkModelNet.setEnabled(true);
+            deleteLinksModelNet.setEnabled(true);
+            invertLinksModelNet.setEnabled(true);
             modelNetVariablesRadioButton.setSelected(true);
             modelNetTextPane.setText(null);
             loadModelNetButton.setEnabled(false);
@@ -1480,18 +1382,14 @@ public class LearningGUI extends javax.swing.JDialog {
             addLinkModelNet.setEnabled(true);
             deleteLinksModelNet.setEnabled(true);
             invertLinksModelNet.setEnabled(true);
-            
-            for (Component comp : varSelectionPanel.getComponents()){
-                try {
-					modelNet.getProbNode(((JCheckBox) comp).getText());
-					((JCheckBox) comp).setSelected(true);
-				} catch (ProbNodeNotFoundException e) {
-				    ((JCheckBox) comp).setSelected(false);
-				}
-                ((JCheckBox) comp).setEnabled(false);
-            }
-        }//GEN-LAST:event_fromOpenMarkovRadioButtonActionPerformed
+            addLinkModelNet.setSelected(true);
+            deleteLinksModelNet.setSelected(true);
+            invertLinksModelNet.setSelected(true);
 
+            updateVariableSelectionPanel ();
+        }
+
+        
         private void fromFileRadioButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fromFileRadioButtonActionPerformed
             loadModelNetButton.setEnabled(true);
         }//GEN-LAST:event_fromFileRadioButtonActionPerformed
@@ -1508,7 +1406,6 @@ public class LearningGUI extends javax.swing.JDialog {
         private void selectedVariablesRadioButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_selectedVariablesRadioButtonActionPerformed
             selectDeselectCheckBox.setEnabled(true);
             for (Component comp : varSelectionPanel.getComponents()){
-                ((JCheckBox) comp).setSelected(false);
                 ((JCheckBox) comp).setEnabled(true);
             }
         }//GEN-LAST:event_selectedVariablesRadioButtonActionPerformed
@@ -1527,28 +1424,16 @@ public class LearningGUI extends javax.swing.JDialog {
             selectDeselectCheckBox.setSelected(false);
             selectDeselectCheckBox.setEnabled(false);
 
-            for (Component comp : varSelectionPanel.getComponents()) {
-                try {
-                    modelNet.getProbNode(((JCheckBox) comp).getText());
-                        ((JCheckBox) comp).setSelected(true);
-                } catch (ProbNodeNotFoundException e) {
-                    ((JCheckBox) comp).setSelected(false);
-                }
-                ((JCheckBox) comp).setEnabled(false);
-            }
-        }//GEN-LAST:event_modelNetVariablesRadioButtonActionPerformed
+            updateVariableSelectionPanel();
+      }//GEN-LAST:event_modelNetVariablesRadioButtonActionPerformed
 
         private void useNodesModelNetActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_useNodesModelNetActionPerformed
-            if (useNodesModelNet.isSelected()){
-                addLinkModelNet.setEnabled(false);
-                deleteLinksModelNet.setEnabled(false);
-                invertLinksModelNet.setEnabled(false);
-            }
-            else {
-                addLinkModelNet.setEnabled(true);
-                deleteLinksModelNet.setEnabled(true);
-                invertLinksModelNet.setEnabled(true);
-            }
+            addLinkModelNet.setEnabled(!useNodesModelNet.isSelected());
+            addLinkModelNet.setSelected(!useNodesModelNet.isSelected());
+            deleteLinksModelNet.setEnabled(!useNodesModelNet.isSelected());
+            deleteLinksModelNet.setSelected(!useNodesModelNet.isSelected());
+            invertLinksModelNet.setEnabled(!useNodesModelNet.isSelected());
+            invertLinksModelNet.setSelected(!useNodesModelNet.isSelected());
         }//GEN-LAST:event_useNodesModelNetActionPerformed
 
         private void selectDeselectCheckBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_selectDeselectCheckBoxActionPerformed
@@ -1559,32 +1444,32 @@ public class LearningGUI extends javax.swing.JDialog {
 
         }//GEN-LAST:event_selectDeselectCheckBoxActionPerformed
 
-private void optionsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_optionsButtonActionPerformed
-        optionsGUI.setVisible (true);
-    }//GEN-LAST:event_optionsButtonActionPerformed
-
-private void algorithmComboBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_algorithmComboBoxActionPerformed
-    String selectedAlgorithm = (String) algorithmComboBox.getSelectedItem();
-    optionsGUI = algorithmConfigurationManager.getByName (selectedAlgorithm);
-    optionsTextArea.setText (optionsGUI.getDescription ());
-}//GEN-LAST:event_algorithmComboBoxActionPerformed
+    private void optionsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_optionsButtonActionPerformed
+            optionsGUI.setVisible (true);
+        }//GEN-LAST:event_optionsButtonActionPerformed
+    
+    private void algorithmComboBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_algorithmComboBoxActionPerformed
+        String selectedAlgorithm = (String) algorithmComboBox.getSelectedItem();
+        optionsGUI = algorithmConfigurationManager.getByName (selectedAlgorithm);
+        optionsTextArea.setText (optionsGUI.getDescription ());
+    }//GEN-LAST:event_algorithmComboBoxActionPerformed
     
     private void resetVariablePanel(){
         discretizeComboBox.setSelectedIndex(0);
-        ausentValuesComboBox.setSelectedIndex(0);
+        missingValuesComboBox.setSelectedIndex(0);
         numIntervalsCheckBox.setSelected(false);
         allVariablesRadioButton.setSelected(true);
         numIntervalsSpinner.setValue(new Integer(2));
         numIntervalsSpinner.setEnabled(false);
         varSelectionPanel.removeAll();
-        ausentValuesPanel.removeAll();
+        missingValuesPanel.removeAll();
         discretizePanel.removeAll();
         numIntervalsPanel.removeAll();
     }
     
-    private void setVariables(){
+    private void updateVariableSelectionPanel(){
         varSelectionPanel.removeAll();
-        ausentValuesPanel.removeAll();
+        missingValuesPanel.removeAll();
         discretizePanel.removeAll();
         numIntervalsPanel.removeAll();
         int i = 0;
@@ -1592,39 +1477,35 @@ private void algorithmComboBoxActionPerformed(java.awt.event.ActionEvent evt) {/
         allVariablesRadioButton.setEnabled(true);
         selectedVariablesRadioButton.setEnabled(true);
         
-        for (Component comp : varSelectionPanel.getComponents()){
-                try {
-					modelNet.getProbNode(((JCheckBox) comp).getText());
-				    ((JCheckBox) comp).setSelected(true);
-				} catch (ProbNodeNotFoundException e) {
-				    ((JCheckBox) comp).setSelected(false);
-				}
-                ((JCheckBox) comp).setEnabled(false);
-            }
-        
-        isNumeric = Discretization.numericAttributes(probNet);
-        for(Variable var : probNet.getVariables(NodeType.CHANCE)){
+        List<Variable> variables = new ArrayList<Variable>(database.getVariables());
+        isNumeric = Discretization.numericAttributes(variables);
+        for(Variable var : variables){
             /*JComboBox preprocessOptions = new JComboBox(new javax.swing.
                     DefaultComboBoxModel(AbsentValues.getOptions()));*/
-        	JComboBox preprocessOptions = new JComboBox();
+        	JComboBox<String> preprocessOptions = new JComboBox<String>();
         	preprocessOptions.addItem(learningStringResource.getString("Learning.MissingValues.KeepMissing"));
         	preprocessOptions.addItem(learningStringResource.getString("Learning.MissingValues.Eliminate"));
         	preprocessOptions.setSelectedItem(0);
         	preprocessOptions.setPreferredSize(new Dimension(125,18));
             JCheckBox varSelect = new JCheckBox(var.getName());
             varSelect.setPreferredSize(new Dimension(100,18));
+            varSelect.setEnabled (false);
+            boolean select = true;
+            if(modelNetVariablesRadioButton.isSelected ())
+            {
+                select = modelNet.containsVariable (var.getName());
+            }
+            varSelect.setSelected(select);
             /*JComboBox discretizeOptions = new JComboBox(new javax.swing.
                     DefaultComboBoxModel(Discretization.getOptions()));*/
-            JComboBox discretizeOptions = new JComboBox(new javax.swing.
-                    DefaultComboBoxModel());
+            JComboBox<String> discretizeOptions = new JComboBox<String>(new javax.swing.DefaultComboBoxModel<String>());
             discretizeOptions.addItem(learningStringResource.getString("Learning.Discretize.NoDiscretize"));
             discretizeOptions.addItem(learningStringResource.getString("Learning.Discretize.ModelNet"));
             discretizeOptions.addItem(learningStringResource.getString("Learning.Discretize.SameFreq"));
             discretizeOptions.addItem(learningStringResource.getString("Learning.Discretize.SameWidth"));
             discretizeOptions.setSelectedItem(0);
             discretizeOptions.setPreferredSize(new Dimension(105,18));
-            JSpinner numIntervals = new JSpinner(new SpinnerNumberModel(2,
-                    2,20,1)); 
+            JSpinner numIntervals = new JSpinner(new SpinnerNumberModel(2, 2, 20, 1));
             numIntervals.setPreferredSize(new Dimension(95,18));
             if(isNumeric[i] == false){
                 discretizeOptions.setEnabled(false);
@@ -1637,50 +1518,32 @@ private void algorithmComboBoxActionPerformed(java.awt.event.ActionEvent evt) {/
 					VariableType variableTypeInModel = modelNet.getProbNode(
 							var.getName()).getVariable().getVariableType();
 					if (variableTypeInModel == VariableType.DISCRETIZED) {
-						discretizeOptions
-							.setSelectedIndex(Discretization.MODELNET);
+						discretizeOptions.setSelectedItem(learningStringResource.getString("Learning.Discretize.ModelNet"));
 					}
 				} catch (ProbNodeNotFoundException e) {
 				}
             }
             
             varSelectionPanel.add(varSelect);
-            ausentValuesPanel.add(preprocessOptions);
+            missingValuesPanel.add(preprocessOptions);
             discretizePanel.add(discretizeOptions); 
             numIntervalsPanel.add(numIntervals);
             i++;
         }
+        
         varSelectionPanel.revalidate();
-        ausentValuesPanel.revalidate();
+        missingValuesPanel.revalidate();
         discretizePanel.revalidate();
         numIntervalsPanel.revalidate();
     }
     
-    private ArrayList<Variable> getSelectedVariables() {
-        ArrayList<Variable> variables = new ArrayList<Variable>();
-        int i=0;
-        selectedPreprocessOptions.clear();
-        selectedDiscretizeOptions.clear();
-        selectedNumIntervals.clear();
+    private List<Variable> getSelectedVariables() {
+        List<Variable> variables = new ArrayList<Variable>();
         
         for (Component comp : varSelectionPanel.getComponents()) {
             if (((JCheckBox) comp).isSelected()) {
-                try {
-					variables.add(probNet.getProbNode(((JCheckBox) comp)
-					        .getText()).getVariable());
-				} catch (ProbNodeNotFoundException e) {
-					e.printStackTrace();
-				}
-                selectedPreprocessOptions.add(prepOptions.indexOf(
-                        ((JComboBox)ausentValuesPanel.getComponents()[i]).
-                        getSelectedItem()));
-                selectedDiscretizeOptions.add(discretOptions.indexOf(
-                        ((JComboBox)discretizePanel.getComponents()[i]).
-                        getSelectedItem()));
-                selectedNumIntervals.add((Integer)(((JSpinner) 
-                        numIntervalsPanel.getComponents()[i]).getValue()));
+                variables.add (database.getVariable (((JCheckBox) comp).getText ()));
             }
-            i++;
         }
         return variables;
     }
@@ -1723,16 +1586,16 @@ private void algorithmComboBoxActionPerformed(java.awt.event.ActionEvent evt) {/
     private javax.swing.JRadioButton InteractiveLearningRadioButton;
     private javax.swing.ButtonGroup LearningTypeButtonGroup;
     private javax.swing.JCheckBox addLinkModelNet;
-    private javax.swing.JComboBox algorithmComboBox;
+    private javax.swing.JComboBox<String> algorithmComboBox;
     private javax.swing.JRadioButton allVariablesRadioButton;
-    private javax.swing.JComboBox ausentValuesComboBox;
-    private javax.swing.JPanel ausentValuesPanel;
+    private javax.swing.JComboBox<String> missingValuesComboBox;
+    private javax.swing.JPanel missingValuesPanel;
     private javax.swing.JRadioButton automaticLearningRadioButton;
     private javax.swing.JButton cancelButton;
     private javax.swing.JFileChooser caseFileChooser;
     private javax.swing.JTextPane caseFileTextPane;
     private javax.swing.JCheckBox deleteLinksModelNet;
-    private javax.swing.JComboBox discretizeComboBox;
+    private javax.swing.JComboBox<String> discretizeComboBox;
     private javax.swing.JPanel discretizePanel;
     private javax.swing.JRadioButton fromFileRadioButton;
     private javax.swing.JRadioButton fromOpenMarkovRadioButton;

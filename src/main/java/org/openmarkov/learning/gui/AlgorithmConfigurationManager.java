@@ -61,9 +61,12 @@ public class AlgorithmConfigurationManager
         AlgorithmOptionsGUI instance = null;
         try
         {
-            instance = algorithmConfigurations.get (algorithmName).getConstructor (JFrame.class,
-                                                                                    boolean.class).newInstance (parent,
-                                                                                                                true);
+            Class<? extends AlgorithmOptionsGUI> algorithmOptionsGUIClass = algorithmConfigurations.get (algorithmName);
+            if(algorithmOptionsGUIClass == null)
+            {
+                algorithmOptionsGUIClass = EmptyOptionsGUI.class;
+            }
+            instance = algorithmOptionsGUIClass.getConstructor (JFrame.class, boolean.class).newInstance (parent, true);
         }
         catch (Exception e)
         {

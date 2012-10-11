@@ -650,7 +650,7 @@
                                                   <EmptySpace max="-2" attributes="0"/>
                                               </Group>
                                           </Group>
-                                          <Component id="ausentValuesComboBox" alignment="0" min="-2" pref="203" max="-2" attributes="0"/>
+                                          <Component id="missingValuesComboBox" alignment="0" min="-2" pref="203" max="-2" attributes="0"/>
                                       </Group>
                                       <Group type="103" groupAlignment="0" attributes="0">
                                           <Group type="102" attributes="0">
@@ -703,7 +703,7 @@
                       <EmptySpace min="-2" pref="4" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
                           <Component id="jLabel6" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="ausentValuesComboBox" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="missingValuesComboBox" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="numIntervalsSpinner" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="jLabel10" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
@@ -742,7 +742,7 @@
 
                   <Layout class="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout"/>
                   <SubComponents>
-                    <Container class="javax.swing.JPanel" name="ausentValuesPanel">
+                    <Container class="javax.swing.JPanel" name="missingValuesPanel">
                       <AuxValues>
                         <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="10"/>
                       </AuxValues>
@@ -838,9 +838,9 @@
                 </Container>
               </SubComponents>
             </Container>
-            <Component class="javax.swing.JComboBox" name="ausentValuesComboBox">
+            <Component class="javax.swing.JComboBox" name="missingValuesComboBox">
               <Properties>
-                <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.RADConnectionPropertyEditor" postCode="ausentValuesComboBox.insertItemAt(AbsentValues.defaultOption, 0);&#xa;ausentValuesComboBox.setSelectedItem(AbsentValues.defaultOption);">
+                <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.RADConnectionPropertyEditor" postCode="missingValuesComboBox.insertItemAt(AbsentValues.defaultOption, 0);&#xa;missingValuesComboBox.setSelectedItem(AbsentValues.defaultOption);">
                   <Connection code="new javax.swing.DefaultComboBoxModel(AbsentValues.getOptions())" type="code"/>
                 </Property>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
@@ -848,7 +848,7 @@
                 </Property>
               </Properties>
               <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="ausentValuesComboBoxActionPerformed"/>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="missingValuesComboBoxActionPerformed"/>
               </Events>
               <AuxValues>
                 <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="10"/>

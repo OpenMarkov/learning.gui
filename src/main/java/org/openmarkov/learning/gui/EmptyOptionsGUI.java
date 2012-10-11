@@ -1,0 +1,38 @@
+package org.openmarkov.learning.gui;
+/*
+* Copyright 2011 CISIAD, UNED, Spain
+*
+* Licensed under the European Union Public Licence, version 1.1 (EUPL)
+*
+* Unless required by applicable law, this code is distributed
+* on an "AS IS" basis, WITHOUT WARRANTIES OF ANY KIND.
+*/
+
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.swing.JFrame;
+
+
+
+@SuppressWarnings("serial")
+public class EmptyOptionsGUI extends AlgorithmOptionsGUI
+{
+
+    public EmptyOptionsGUI (JFrame parent, boolean modal)
+    {
+        super (parent, modal);
+    }
+
+    @Override
+    public String getDescription ()
+    {
+        return "";
+    }
+
+    @Override
+    public List<Object> getParameters ()
+    {
+        return new ArrayList<> ();
+    }
+}
