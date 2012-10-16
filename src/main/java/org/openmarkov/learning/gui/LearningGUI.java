@@ -1060,7 +1060,7 @@ public class LearningGUI extends javax.swing.JDialog {
         String selected = (String) discretizeComboBox.getSelectedItem();
         
         for( Component component : discretizePanel.getComponents() ){
-            if (Discretization.isNumeric[i]){
+            if (isNumeric!=null && isNumeric[i]){
                 if (discretizeComboBox.getSelectedIndex()==0)
                     ((JComboBox<String>) component).setEnabled(true);
                 else{
@@ -1093,19 +1093,13 @@ public class LearningGUI extends javax.swing.JDialog {
                     directoryPath = savePreprocessFileChooser.getSelectedFile ().getParent ();
                     try
                     {
-                        CaseDatabase preprocessedDb = MissingValues.preprocess (database,
-                                                                                getSelectedPreprocessOptions());
-                        Discretization discretization;
-                        if(numIntervalsCheckBox.isSelected ())
-                        {
-                            discretization = new Discretization((Integer)numIntervalsSpinner.getValue ());
-                        }else
-                        {
-                            discretization = new Discretization(getSelectedDiscretizeOptions (), getSelectedNumIntervals ());
-                        }                        
-                        CaseDatabase discretizedDB = discretization.discretize (preprocessedDb,
-                                                                                getSelectedPreprocessOptions (),
-                                                                                modelNet);
+                        CaseDatabase preprocessedDb = MissingValues.process (database,
+                                                                                getSelectedMissingValuesOptions());
+
+                        CaseDatabase discretizedDB = Discretization.process (preprocessedDb,
+                                                                             getSelectedDiscretizeOptions (),
+                                                                             getSelectedNumIntervals (),
+                                                                             modelNet);
                         writer.save (path, discretizedDB);
                     }
                     catch (Exception ex)
@@ -1141,7 +1135,7 @@ public class LearningGUI extends javax.swing.JDialog {
             if (((JCheckBox) comp).isSelected()) {
                 String variableName = ((JCheckBox) comp).getText();
                 @SuppressWarnings("unchecked")
-                int selectedIndex = ((JComboBox<String>)discretizeComboBox.getComponents()[i]).getSelectedIndex ();
+                int selectedIndex = ((JComboBox<String>)discretizePanel.getComponents()[i]).getSelectedIndex ();
                 Discretization.Option discretizationOption = Discretization.Option.values ()[selectedIndex];
                 selectedDiscretizeOptions.put(database.getVariable (variableName), discretizationOption);
             }
@@ -1149,7 +1143,7 @@ public class LearningGUI extends javax.swing.JDialog {
         return selectedDiscretizeOptions; 
     }
 
-    private Map<Variable, MissingValues.Option> getSelectedPreprocessOptions ()
+    private Map<Variable, MissingValues.Option> getSelectedMissingValuesOptions ()
     {
         Map<Variable, MissingValues.Option> selectedPreprocessOptions = new HashMap<>();
         
@@ -1192,22 +1186,16 @@ public class LearningGUI extends javax.swing.JDialog {
             return;
         }
         CaseDatabase preprocessedDatabase = null;
+        CaseDatabase discretizedDB = null;
         try
         {
-            Map<Variable, MissingValues.Option> selectedPreprocessOptions = getSelectedPreprocessOptions ();
+            Map<Variable, MissingValues.Option> selectedPreprocessOptions = getSelectedMissingValuesOptions ();
             preprocessedDatabase = filterDatabase (database, selectedVariables);
-            preprocessedDatabase = MissingValues.preprocess (preprocessedDatabase, selectedPreprocessOptions);
-            Discretization discretization = null;
-            if(numIntervalsCheckBox.isSelected ())
-            {
-                discretization = new Discretization((Integer)numIntervalsSpinner.getValue ());
-            }else
-            {
-                discretization = new Discretization(getSelectedDiscretizeOptions (), getSelectedNumIntervals ());
-            }
-            preprocessedDatabase = discretization.discretize (preprocessedDatabase,
-                                                              selectedPreprocessOptions,
-                                                              modelNet);
+            preprocessedDatabase = MissingValues.process (preprocessedDatabase, selectedPreprocessOptions);
+            discretizedDB = Discretization.process (preprocessedDatabase,
+                                                                 getSelectedDiscretizeOptions (),
+                                                                 getSelectedNumIntervals (),
+                                                                 modelNet);
         }
         catch (Exception e)
         {
@@ -1216,9 +1204,9 @@ public class LearningGUI extends javax.swing.JDialog {
                                            stringResource.getString ("ErrorWindow.Title.Label"),
                                            JOptionPane.ERROR_MESSAGE);
             e.printStackTrace ();
-            preprocessedDatabase = null;
+            discretizedDB = null;
         }
-        if (preprocessedDatabase != null)
+        if (discretizedDB != null)
         {
             if (modelNet != null)
             {
@@ -1237,7 +1225,7 @@ public class LearningGUI extends javax.swing.JDialog {
                 // Initialize learningManager
                 LearningManager learningManager = new LearningManager (
                                                                        probNet,
-                                                                       preprocessedDatabase,
+                                                                       discretizedDB,
                                                                        (String) algorithmComboBox.getSelectedItem (),
                                                                        optionsGUI.getParameters (),
                                                                        modelNet, modelNetUse);
@@ -1478,7 +1466,6 @@ public class LearningGUI extends javax.swing.JDialog {
         selectedVariablesRadioButton.setEnabled(true);
         
         List<Variable> variables = new ArrayList<Variable>(database.getVariables());
-        isNumeric = Discretization.numericAttributes(variables);
         for(Variable var : variables){
             /*JComboBox preprocessOptions = new JComboBox(new javax.swing.
                     DefaultComboBoxModel(AbsentValues.getOptions()));*/
@@ -1507,7 +1494,12 @@ public class LearningGUI extends javax.swing.JDialog {
             discretizeOptions.setPreferredSize(new Dimension(105,18));
             JSpinner numIntervals = new JSpinner(new SpinnerNumberModel(2, 2, 20, 1));
             numIntervals.setPreferredSize(new Dimension(95,18));
-            if(isNumeric[i] == false){
+            if(isNumeric == null)
+            {
+                isNumeric = new boolean[variables.size ()];
+            }
+            isNumeric[i] = Discretization.isNumeric (var);
+            if(!isNumeric[i]){
                 discretizeOptions.setEnabled(false);
                 numIntervals.setEnabled(false);
             }
