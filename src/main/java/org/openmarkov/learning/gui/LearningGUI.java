@@ -153,6 +153,10 @@ public class LearningGUI extends javax.swing.JDialog {
         variablesButtonGroup.add(allVariablesRadioButton);
         variablesButtonGroup.add(selectedVariablesRadioButton);
         variablesButtonGroup.add(modelNetVariablesRadioButton);
+        fromOpenMarkovRadioButton.setEnabled (MainPanel.getUniqueInstance().
+                            getMainPanelListenerAssistant().
+                            getCurrentNetworkPanel() != null);
+        modelNetVariablesRadioButton.setEnabled (modelNet != null);
         setVisible(true);
     }
     
@@ -972,7 +976,7 @@ public class LearningGUI extends javax.swing.JDialog {
                         numIntervalsSpinner.setEnabled(false);
                         discretizeComboBox.setSelectedIndex(0);
                         missingValuesComboBox.setSelectedIndex(0);
-                        modelNetVariablesRadioButton.setEnabled(true);
+                        modelNetVariablesRadioButton.setEnabled(modelNet != null);
                         if(modelNet == null)
                         {
                             allVariablesRadioButton.setSelected(true);
@@ -1111,24 +1115,24 @@ public class LearningGUI extends javax.swing.JDialog {
         }
     }// GEN-LAST:event_savePreprocessButtonActionPerformed
 
-    private Map<Variable, Integer> getSelectedNumIntervals ()
+    private Map<String, Integer> getSelectedNumIntervals ()
     {
-        Map<Variable, Integer> selectedNumIntervals = new HashMap<>();
+        Map<String, Integer> selectedNumIntervals = new HashMap<>();
         
         for (int i= 0; i < varSelectionPanel.getComponents().length; ++i) {
             Component comp = varSelectionPanel.getComponents()[i];
             if (((JCheckBox) comp).isSelected()) {
                 String variableName = ((JCheckBox) comp).getText();
                 int numIntervals = (Integer)((JSpinner)numIntervalsPanel.getComponents()[i]).getValue();
-                selectedNumIntervals.put(database.getVariable (variableName), numIntervals);
+                selectedNumIntervals.put(variableName, numIntervals);
             }
         }        
         return selectedNumIntervals; 
     }
 
-    private Map<Variable, Discretization.Option> getSelectedDiscretizeOptions ()
+    private Map<String, Discretization.Option> getSelectedDiscretizeOptions ()
     {
-        Map<Variable, Discretization.Option> selectedDiscretizeOptions = new HashMap<>();
+        Map<String, Discretization.Option> selectedDiscretizeOptions = new HashMap<>();
         
         for (int i= 0; i < varSelectionPanel.getComponents().length; ++i) {
             Component comp = varSelectionPanel.getComponents()[i];
@@ -1137,15 +1141,15 @@ public class LearningGUI extends javax.swing.JDialog {
                 @SuppressWarnings("unchecked")
                 int selectedIndex = ((JComboBox<String>)discretizePanel.getComponents()[i]).getSelectedIndex ();
                 Discretization.Option discretizationOption = Discretization.Option.values ()[selectedIndex];
-                selectedDiscretizeOptions.put(database.getVariable (variableName), discretizationOption);
+                selectedDiscretizeOptions.put(variableName, discretizationOption);
             }
         }        
         return selectedDiscretizeOptions; 
     }
 
-    private Map<Variable, MissingValues.Option> getSelectedMissingValuesOptions ()
+    private Map<String, MissingValues.Option> getSelectedMissingValuesOptions ()
     {
-        Map<Variable, MissingValues.Option> selectedPreprocessOptions = new HashMap<>();
+        Map<String, MissingValues.Option> selectedPreprocessOptions = new HashMap<>();
         
         for (int i= 0; i < varSelectionPanel.getComponents().length; ++i) {
             Component comp = varSelectionPanel.getComponents()[i];
@@ -1155,7 +1159,7 @@ public class LearningGUI extends javax.swing.JDialog {
                 int selectedIndex = ((JComboBox<String>)missingValuesPanel.getComponents()[i]).getSelectedIndex ();
                 MissingValues.Option  missingValuesOption = MissingValues.Option.values ()[selectedIndex];             
                 
-                selectedPreprocessOptions.put(database.getVariable (variableName), missingValuesOption);
+                selectedPreprocessOptions.put(variableName, missingValuesOption);
             }
         }        
         return selectedPreprocessOptions;
@@ -1189,9 +1193,8 @@ public class LearningGUI extends javax.swing.JDialog {
         CaseDatabase discretizedDB = null;
         try
         {
-            Map<Variable, MissingValues.Option> selectedPreprocessOptions = getSelectedMissingValuesOptions ();
             preprocessedDatabase = filterDatabase (database, selectedVariables);
-            preprocessedDatabase = MissingValues.process (preprocessedDatabase, selectedPreprocessOptions);
+            preprocessedDatabase = MissingValues.process (preprocessedDatabase, getSelectedMissingValuesOptions ());
             discretizedDB = Discretization.process (preprocessedDatabase,
                                                                  getSelectedDiscretizeOptions (),
                                                                  getSelectedNumIntervals (),
