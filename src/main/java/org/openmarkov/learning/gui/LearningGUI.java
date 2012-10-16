@@ -1469,6 +1469,8 @@ public class LearningGUI extends javax.swing.JDialog {
         selectedVariablesRadioButton.setEnabled(true);
         
         List<Variable> variables = new ArrayList<Variable>(database.getVariables());
+        isNumeric = new boolean[variables.size ()];
+       
         for(Variable var : variables){
             /*JComboBox preprocessOptions = new JComboBox(new javax.swing.
                     DefaultComboBoxModel(AbsentValues.getOptions()));*/
@@ -1497,10 +1499,6 @@ public class LearningGUI extends javax.swing.JDialog {
             discretizeOptions.setPreferredSize(new Dimension(105,18));
             JSpinner numIntervals = new JSpinner(new SpinnerNumberModel(2, 2, 20, 1));
             numIntervals.setPreferredSize(new Dimension(95,18));
-            if(isNumeric == null)
-            {
-                isNumeric = new boolean[variables.size ()];
-            }
             isNumeric[i] = Discretization.isNumeric (var);
             if(!isNumeric[i]){
                 discretizeOptions.setEnabled(false);
