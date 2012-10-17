@@ -61,14 +61,20 @@
         <dependency>
             <groupId>org.openmarkov</groupId>
             <artifactId>org.openmarkov.learning.algorithm.hillclimbing</artifactId>
-            <version>0.0.1-SNAPSHOT</version>
+            <version>0.0.2-SNAPSHOT</version>
         </dependency>
         		
         <dependency>
             <groupId>org.openmarkov</groupId>
             <artifactId>org.openmarkov.learning.algorithm.pc</artifactId>
-            <version>0.0.1-SNAPSHOT</version>
+            <version>0.0.2-SNAPSHOT</version>
         </dependency>       
+
+        <dependency>
+            <groupId>org.openmarkov</groupId>
+            <artifactId>org.openmarkov.learning.algorithm.em</artifactId>
+            <version>0.0.2-SNAPSHOT</version>
+        </dependency>
 
 		<dependency>
 		  <groupId>org.apache.commons</groupId>

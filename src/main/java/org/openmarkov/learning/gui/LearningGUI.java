@@ -372,11 +372,11 @@ public class LearningGUI extends javax.swing.JDialog {
     jPanel7.setBorder(javax.swing.BorderFactory.createTitledBorder(learningStringResource.getString("Learning.LearningType"))); 
 
     LearningTypeButtonGroup.add(InteractiveLearningRadioButton);
-    InteractiveLearningRadioButton.setSelected(true);
     InteractiveLearningRadioButton.setText(learningStringResource.getString("Learning.Interactive")); 
 
     LearningTypeButtonGroup.add(automaticLearningRadioButton);
     automaticLearningRadioButton.setText(learningStringResource.getString("Learning.Automatic")); 
+    automaticLearningRadioButton.setSelected(true);
 
     org.jdesktop.layout.GroupLayout jPanel7Layout = new org.jdesktop.layout.GroupLayout(jPanel7);
     jPanel7.setLayout(jPanel7Layout);
@@ -1219,7 +1219,7 @@ public class LearningGUI extends javax.swing.JDialog {
                                                invertLinksModelNet.isSelected ());
             }
             ProbNet probNet = new ProbNet ();
-            for (Variable variable : selectedVariables)
+            for (Variable variable : discretizedDB.getVariables ())
             {
                 probNet.addProbNode (variable, NodeType.CHANCE);
             }
@@ -1459,75 +1459,79 @@ public class LearningGUI extends javax.swing.JDialog {
     }
     
     private void updateVariableSelectionPanel(){
-        varSelectionPanel.removeAll();
-        missingValuesPanel.removeAll();
-        discretizePanel.removeAll();
-        numIntervalsPanel.removeAll();
-        int i = 0;
         
-        allVariablesRadioButton.setEnabled(true);
-        selectedVariablesRadioButton.setEnabled(true);
-        
-        List<Variable> variables = new ArrayList<Variable>(database.getVariables());
-        isNumeric = new boolean[variables.size ()];
-       
-        for(Variable var : variables){
-            /*JComboBox preprocessOptions = new JComboBox(new javax.swing.
-                    DefaultComboBoxModel(AbsentValues.getOptions()));*/
-        	JComboBox<String> preprocessOptions = new JComboBox<String>();
-        	preprocessOptions.addItem(learningStringResource.getString("Learning.MissingValues.KeepMissing"));
-        	preprocessOptions.addItem(learningStringResource.getString("Learning.MissingValues.Eliminate"));
-        	preprocessOptions.setSelectedItem(0);
-        	preprocessOptions.setPreferredSize(new Dimension(125,18));
-            JCheckBox varSelect = new JCheckBox(var.getName());
-            varSelect.setPreferredSize(new Dimension(100,18));
-            varSelect.setEnabled (false);
-            boolean select = true;
-            if(modelNetVariablesRadioButton.isSelected ())
-            {
-                select = modelNet.containsVariable (var.getName());
-            }
-            varSelect.setSelected(select);
-            /*JComboBox discretizeOptions = new JComboBox(new javax.swing.
-                    DefaultComboBoxModel(Discretization.getOptions()));*/
-            JComboBox<String> discretizeOptions = new JComboBox<String>(new javax.swing.DefaultComboBoxModel<String>());
-            discretizeOptions.addItem(learningStringResource.getString("Learning.Discretize.NoDiscretize"));
-            discretizeOptions.addItem(learningStringResource.getString("Learning.Discretize.ModelNet"));
-            discretizeOptions.addItem(learningStringResource.getString("Learning.Discretize.SameFreq"));
-            discretizeOptions.addItem(learningStringResource.getString("Learning.Discretize.SameWidth"));
-            discretizeOptions.setSelectedItem(0);
-            discretizeOptions.setPreferredSize(new Dimension(105,18));
-            JSpinner numIntervals = new JSpinner(new SpinnerNumberModel(2, 2, 20, 1));
-            numIntervals.setPreferredSize(new Dimension(95,18));
-            isNumeric[i] = Discretization.isNumeric (var);
-            if(!isNumeric[i]){
-                discretizeOptions.setEnabled(false);
-                numIntervals.setEnabled(false);
-            }
-            /* If there is a model net and the variable is in the model net
-             * and is discretized, then the default option should be 'As in model'*/
-           if (modelNet != null) {
-            	try {
-					VariableType variableTypeInModel = modelNet.getProbNode(
-							var.getName()).getVariable().getVariableType();
-					if (variableTypeInModel == VariableType.DISCRETIZED) {
-						discretizeOptions.setSelectedItem(learningStringResource.getString("Learning.Discretize.ModelNet"));
-					}
-				} catch (ProbNodeNotFoundException e) {
-				}
+        if(database != null)
+        {
+            varSelectionPanel.removeAll();
+            missingValuesPanel.removeAll();
+            discretizePanel.removeAll();
+            numIntervalsPanel.removeAll();
+            int i = 0;
+            
+            allVariablesRadioButton.setEnabled(true);
+            selectedVariablesRadioButton.setEnabled(true);
+            
+            List<Variable> variables = new ArrayList<Variable>(database.getVariables());
+            isNumeric = new boolean[variables.size ()];
+           
+            for(Variable var : variables){
+                /*JComboBox preprocessOptions = new JComboBox(new javax.swing.
+                        DefaultComboBoxModel(AbsentValues.getOptions()));*/
+            	JComboBox<String> preprocessOptions = new JComboBox<String>();
+            	preprocessOptions.addItem(learningStringResource.getString("Learning.MissingValues.KeepMissing"));
+            	preprocessOptions.addItem(learningStringResource.getString("Learning.MissingValues.Eliminate"));
+            	preprocessOptions.setSelectedItem(0);
+            	preprocessOptions.setPreferredSize(new Dimension(125,18));
+                JCheckBox varSelect = new JCheckBox(var.getName());
+                varSelect.setPreferredSize(new Dimension(100,18));
+                varSelect.setEnabled (false);
+                boolean select = true;
+                if(modelNetVariablesRadioButton.isSelected ())
+                {
+                    select = modelNet.containsVariable (var.getName());
+                }
+                varSelect.setSelected(select);
+                /*JComboBox discretizeOptions = new JComboBox(new javax.swing.
+                        DefaultComboBoxModel(Discretization.getOptions()));*/
+                JComboBox<String> discretizeOptions = new JComboBox<String>(new javax.swing.DefaultComboBoxModel<String>());
+                discretizeOptions.addItem(learningStringResource.getString("Learning.Discretize.NoDiscretize"));
+                discretizeOptions.addItem(learningStringResource.getString("Learning.Discretize.ModelNet"));
+                discretizeOptions.addItem(learningStringResource.getString("Learning.Discretize.SameFreq"));
+                discretizeOptions.addItem(learningStringResource.getString("Learning.Discretize.SameWidth"));
+                discretizeOptions.setSelectedItem(0);
+                discretizeOptions.setPreferredSize(new Dimension(105,18));
+                JSpinner numIntervals = new JSpinner(new SpinnerNumberModel(2, 2, 20, 1));
+                numIntervals.setPreferredSize(new Dimension(95,18));
+                isNumeric[i] = Discretization.isNumeric (var);
+                if(!isNumeric[i]){
+                    discretizeOptions.setEnabled(false);
+                    numIntervals.setEnabled(false);
+                }
+                /* If there is a model net and the variable is in the model net
+                 * and is discretized, then the default option should be 'As in model'*/
+               if (modelNet != null) {
+                	try {
+    					VariableType variableTypeInModel = modelNet.getProbNode(
+    							var.getName()).getVariable().getVariableType();
+    					if (variableTypeInModel == VariableType.DISCRETIZED) {
+    						discretizeOptions.setSelectedItem(learningStringResource.getString("Learning.Discretize.ModelNet"));
+    					}
+    				} catch (ProbNodeNotFoundException e) {
+    				}
+                }
+                
+                varSelectionPanel.add(varSelect);
+                missingValuesPanel.add(preprocessOptions);
+                discretizePanel.add(discretizeOptions); 
+                numIntervalsPanel.add(numIntervals);
+                i++;
             }
             
-            varSelectionPanel.add(varSelect);
-            missingValuesPanel.add(preprocessOptions);
-            discretizePanel.add(discretizeOptions); 
-            numIntervalsPanel.add(numIntervals);
-            i++;
+            varSelectionPanel.revalidate();
+            missingValuesPanel.revalidate();
+            discretizePanel.revalidate();
+            numIntervalsPanel.revalidate();
         }
-        
-        varSelectionPanel.revalidate();
-        missingValuesPanel.revalidate();
-        discretizePanel.revalidate();
-        numIntervalsPanel.revalidate();
     }
     
     private List<Variable> getSelectedVariables() {
