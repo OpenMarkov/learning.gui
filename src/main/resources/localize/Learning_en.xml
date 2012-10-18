@@ -97,6 +97,7 @@
     <Discretize value="Discretize:" />
     <NoModelNet value="There is no Model Net." />
     <Options value="Options" />
+    <StartFromModelNet value="Start learning from model net"/>
   </Learning>
 </properties>
 

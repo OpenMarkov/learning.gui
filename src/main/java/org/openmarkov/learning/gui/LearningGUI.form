@@ -26,6 +26,8 @@
     </Component>
     <Component class="javax.swing.ButtonGroup" name="LearningTypeButtonGroup">
     </Component>
+    <Component class="javax.swing.ButtonGroup" name="modelNetUseBG">
+    </Component>
   </NonVisualComponents>
   <Properties>
     <Property name="defaultCloseOperation" type="int" value="2"/>
@@ -52,7 +54,7 @@
           <Group type="102" attributes="0">
               <EmptySpace max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="generalTabbedPane" alignment="0" pref="497" max="32767" attributes="1"/>
+                  <Component id="generalTabbedPane" alignment="0" pref="0" max="32767" attributes="1"/>
                   <Component id="jPanel5" alignment="0" min="-2" max="-2" attributes="1"/>
               </Group>
               <EmptySpace max="-2" attributes="0"/>
@@ -215,7 +217,7 @@
                                   <EmptySpace min="-2" pref="40" max="-2" attributes="0"/>
                                   <Component id="algorithmComboBox" min="-2" pref="193" max="-2" attributes="0"/>
                               </Group>
-                              <Component id="jScrollPane1" pref="282" max="32767" attributes="1"/>
+                              <Component id="jScrollPane1" max="32767" attributes="1"/>
                           </Group>
                           <EmptySpace pref="36" max="32767" attributes="0"/>
                           <Component id="optionsButton" min="-2" max="-2" attributes="0"/>
@@ -406,26 +408,23 @@
                       <Group type="102" attributes="0">
                           <EmptySpace max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
+                              <Group type="102" alignment="0" attributes="0">
+                                  <Component id="jLabel2" min="-2" max="-2" attributes="1"/>
+                                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                  <Component id="jScrollPane3" max="32767" attributes="1"/>
+                                  <EmptySpace min="-2" pref="22" max="-2" attributes="0"/>
+                              </Group>
                               <Group type="102" attributes="0">
                                   <Group type="103" groupAlignment="0" attributes="0">
                                       <Group type="102" alignment="0" attributes="0">
-                                          <Component id="fromArchiveRadioButton" min="-2" max="-2" attributes="0"/>
+                                          <Component id="fromFileRadioButton" min="-2" max="-2" attributes="0"/>
                                           <EmptySpace min="-2" pref="50" max="-2" attributes="0"/>
                                           <Component id="loadModelNetButton" min="-2" pref="88" max="-2" attributes="0"/>
                                       </Group>
                                       <Component id="noModelNetRadioButton" alignment="0" min="-2" max="-2" attributes="0"/>
+                                      <Component id="fromOpenMarkovRadioButton" alignment="0" min="-2" max="-2" attributes="0"/>
                                   </Group>
-                                  <EmptySpace min="143" pref="143" max="-2" attributes="0"/>
-                              </Group>
-                              <Group type="102" alignment="0" attributes="0">
-                                  <Component id="fromCarmenRadioButton" min="-2" max="-2" attributes="0"/>
-                                  <EmptySpace pref="255" max="32767" attributes="0"/>
-                              </Group>
-                              <Group type="102" alignment="0" attributes="0">
-                                  <Component id="jLabel2" min="-2" max="-2" attributes="1"/>
-                                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                  <Component id="jScrollPane3" pref="364" max="32767" attributes="1"/>
-                                  <EmptySpace min="-2" pref="22" max="-2" attributes="0"/>
+                                  <EmptySpace min="143" max="32767" attributes="0"/>
                               </Group>
                           </Group>
                       </Group>
@@ -438,9 +437,9 @@
                               <Group type="102" attributes="0">
                                   <Component id="noModelNetRadioButton" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Component id="fromCarmenRadioButton" min="-2" max="-2" attributes="0"/>
+                                  <Component id="fromOpenMarkovRadioButton" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace min="-2" pref="2" max="-2" attributes="0"/>
-                                  <Component id="fromArchiveRadioButton" min="-2" max="-2" attributes="0"/>
+                                  <Component id="fromFileRadioButton" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <Component id="loadModelNetButton" min="-2" max="-2" attributes="0"/>
                           </Group>
@@ -467,23 +466,23 @@
                     <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="10"/>
                   </AuxValues>
                 </Component>
-                <Component class="javax.swing.JRadioButton" name="fromArchiveRadioButton">
+                <Component class="javax.swing.JRadioButton" name="fromFileRadioButton">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Abrir red modelo desde archivo"/>
                   </Properties>
                   <Events>
-                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="fromArchiveRadioButtonActionPerformed"/>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="fromFileRadioButtonActionPerformed"/>
                   </Events>
                   <AuxValues>
                     <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="10"/>
                   </AuxValues>
                 </Component>
-                <Component class="javax.swing.JRadioButton" name="fromCarmenRadioButton">
+                <Component class="javax.swing.JRadioButton" name="fromOpenMarkovRadioButton">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Tomar la red abierta en OpenMarkov"/>
                   </Properties>
                   <Events>
-                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="fromCarmenRadioButtonActionPerformed"/>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="fromOpenMarkovRadioButtonActionPerformed"/>
                   </Events>
                   <AuxValues>
                     <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="10"/>
@@ -538,47 +537,49 @@
               <Layout>
                 <DimensionLayout dim="0">
                   <Group type="103" groupAlignment="0" attributes="0">
-                      <Group type="102" alignment="0" attributes="0">
-                          <EmptySpace min="-2" pref="19" max="-2" attributes="0"/>
+                      <Group type="102" attributes="0">
                           <Group type="103" groupAlignment="0" attributes="0">
-                              <Component id="addLinkModelNet" alignment="0" min="-2" max="-2" attributes="0"/>
-                              <Component id="useNodesModelNet" alignment="0" min="-2" max="-2" attributes="0"/>
-                              <Component id="deleteLinksModelNet" min="-2" max="-2" attributes="0"/>
-                              <Component id="invertLinksModelNet" alignment="0" min="-2" max="-2" attributes="0"/>
+                              <Group type="102" alignment="0" attributes="0">
+                                  <EmptySpace min="-2" pref="19" max="-2" attributes="0"/>
+                                  <Group type="103" groupAlignment="0" attributes="0">
+                                      <Component id="justNodePositionsBtn" min="-2" max="-2" attributes="0"/>
+                                      <Component id="startFromModelNetBtn" min="-2" pref="244" max="-2" attributes="0"/>
+                                  </Group>
+                              </Group>
+                              <Group type="102" alignment="0" attributes="0">
+                                  <EmptySpace min="-2" pref="59" max="-2" attributes="0"/>
+                                  <Group type="103" groupAlignment="0" attributes="0">
+                                      <Component id="deleteLinksModelNet" min="-2" max="-2" attributes="0"/>
+                                      <Component id="invertLinksModelNet" alignment="0" min="-2" max="-2" attributes="0"/>
+                                      <Group type="102" alignment="0" attributes="0">
+                                          <Component id="addLinkModelNet" min="-2" max="-2" attributes="0"/>
+                                          <EmptySpace min="4" pref="4" max="-2" attributes="0"/>
+                                      </Group>
+                                  </Group>
+                              </Group>
                           </Group>
-                          <EmptySpace pref="246" max="32767" attributes="0"/>
+                          <EmptySpace pref="238" max="32767" attributes="0"/>
                       </Group>
                   </Group>
                 </DimensionLayout>
                 <DimensionLayout dim="1">
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Group type="102" alignment="0" attributes="0">
+                          <Component id="justNodePositionsBtn" min="-2" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
-                          <Component id="useNodesModelNet" min="-2" max="-2" attributes="0"/>
-                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                          <Component id="startFromModelNetBtn" min="-2" max="-2" attributes="0"/>
+                          <EmptySpace max="-2" attributes="0"/>
                           <Component id="addLinkModelNet" min="-2" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
                           <Component id="deleteLinksModelNet" min="-2" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
                           <Component id="invertLinksModelNet" min="-2" max="-2" attributes="0"/>
-                          <EmptySpace pref="22" max="32767" attributes="0"/>
+                          <EmptySpace pref="17" max="32767" attributes="0"/>
                       </Group>
                   </Group>
                 </DimensionLayout>
               </Layout>
               <SubComponents>
-                <Component class="javax.swing.JCheckBox" name="useNodesModelNet">
-                  <Properties>
-                    <Property name="text" type="java.lang.String" value="Usar s&#xf3;lo las posiciones de los nodos"/>
-                    <Property name="enabled" type="boolean" value="false"/>
-                  </Properties>
-                  <Events>
-                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="useNodesModelNetActionPerformed"/>
-                  </Events>
-                  <AuxValues>
-                    <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="10"/>
-                  </AuxValues>
-                </Component>
                 <Component class="javax.swing.JCheckBox" name="addLinkModelNet">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Permitir a&#xf1;adir enlaces"/>
@@ -608,6 +609,24 @@
                   <AuxValues>
                     <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="10"/>
                   </AuxValues>
+                </Component>
+                <Component class="javax.swing.JRadioButton" name="justNodePositionsBtn">
+                  <Properties>
+                    <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+                      <ComponentRef name="modelNetUseBG"/>
+                    </Property>
+                    <Property name="text" type="java.lang.String" value="Usar s&#xf3;lo las posiciones de los nodos"/>
+                    <Property name="enabled" type="boolean" value="false"/>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JRadioButton" name="startFromModelNetBtn">
+                  <Properties>
+                    <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+                      <ComponentRef name="modelNetUseBG"/>
+                    </Property>
+                    <Property name="text" type="java.lang.String" value="Arrancar aprendizaje a partir de red modelo"/>
+                    <Property name="enabled" type="boolean" value="false"/>
+                  </Properties>
                 </Component>
               </SubComponents>
             </Container>
@@ -647,7 +666,6 @@
                                                   <Component id="jLabel4" min="-2" pref="96" max="-2" attributes="0"/>
                                                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
                                                   <Component id="jLabel5" min="-2" pref="99" max="-2" attributes="0"/>
-                                                  <EmptySpace max="-2" attributes="0"/>
                                               </Group>
                                           </Group>
                                           <Component id="missingValuesComboBox" alignment="0" min="-2" pref="203" max="-2" attributes="0"/>
@@ -684,7 +702,7 @@
                           </Group>
                           <Group type="102" alignment="1" attributes="0">
                               <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
-                              <Component id="modelNetVariablesRadioButton" pref="477" max="32767" attributes="1"/>
+                              <Component id="modelNetVariablesRadioButton" max="32767" attributes="1"/>
                           </Group>
                       </Group>
                       <EmptySpace max="-2" attributes="0"/>
