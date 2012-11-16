@@ -5,13 +5,13 @@
     <Discretize>
       <SameWidth value="Same width" />
       <SameFreq value="Same frequency" />
-      <NoDiscretize value="No discretize" />
+      <NoDiscretize value="Do not discretize" />
       <ModelNet value="Use model network" />
     </Discretize>
-    <CaseFile value="Case file" />
+    <CaseFile value="Database" />
     <MissingValues>
-      <KeepMissing value="Keep missing" />
-      <Eliminate value="Erase entries" />
+      <KeepMissing value="Keep records with missing values" />
+      <Eliminate value="Erase records with missing values" />
     </MissingValues>
     <Open value="Open" />
     <Algorithm value="Algorithm" />
@@ -66,7 +66,7 @@
     <Interactive value="Interactive Learning" />
     <IncorrectCaseDatabaseFileFormat value="Unsupported data file format.&#xA;Supported formats are: .dbc, .arff  y.xls" />
     <MustChooseVariables value="The variables to use during learning must be chosen." />
-    <SameIntervalCount value="Same interval count" />
+    <SameIntervalNumber value="Same interval number" />
     <TreatAbsentValues value="Treat missing values:" />
     <DefaultOption value="Specify for each variable " />
     <InitialValues value="Reset values" />
@@ -74,9 +74,9 @@
     <TakeOpenModelNet value="Use net already opened in OpenMarkov" />
     <Automatic value="Automatic learning" />
     <IntervalCount value="Number of intervals" />
-    <Variables value="Variables" />
-    <MustLoadACaseDatabase value="A case file must be loaded." />
-    <UnableToLoadModelNet value="Unable to load model net." />
+    <Preprocessing value="Preprocessing" />
+    <MustLoadACaseDatabase value="A database must be loaded." />
+    <UnableToLoadModelNet value="Unable to load model network." />
     <Cancel value="Cancel" />
     <General value="General   " />
     <AbsentValues value="Missing Values" />
@@ -87,17 +87,17 @@
     <SaveDatabase value="Save database" />
     <Alpha value="Alpha parameter" />
     <AllowLinkInversion value="Allow link inversion" />
-    <DontUseModelNet value="Do not use any model" />
+    <DontUseModelNet value="Do not use any model network" />
     <AllowLinkAddition value="Allow link addition" />
-    <ModelNetUse value="Model Net use" />
+    <ModelNetUse value="Model Network use" />
     <UseSelectedVariables value="Use selected variables" />
-    <ModelNet value="Model Net" />
+    <ModelNet value="Model Network" />
     <Error value="Error during learning" />
     <NetSuffix value="_learned" />
     <Discretize value="Discretize:" />
-    <NoModelNet value="There is no Model Net." />
+    <NoModelNet value="There is no model network." />
     <Options value="Options" />
-    <StartFromModelNet value="Start learning from model net"/>
+    <StartFromModelNet value="Start learning from model network"/>
   </Learning>
 </properties>
 

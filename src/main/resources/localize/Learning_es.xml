@@ -8,10 +8,10 @@
       <NoDiscretize value="No discretizar" />
       <ModelNet value="Según red modelo" />
     </Discretize>
-    <CaseFile value="Archivo de casos" />
+    <CaseFile value="Base de datos" />
     <MissingValues>
-      <KeepMissing value="Mantener ausentes" />
-      <Eliminate value="Eliminar registros" />
+      <KeepMissing value="Mantener registros con valores ausentes" />
+      <Eliminate value="Eliminar registros con valores ausentes" />
     </MissingValues>
     <Open value="Abrir" />
     <Algorithm value="Algoritmo" />
@@ -74,8 +74,8 @@
     <TakeOpenModelNet value="Tomar la red abierta en OpenMarkov" />
     <Automatic value="Aprendizaje automático" />
     <IntervalCount value="Número de intervalos" />
-    <Variables value="Variables" />
-    <MustLoadACaseDatabase value="Ha de cargar un fichero de casos." />
+    <Preprocessing value="Preprocesado" />
+    <MustLoadACaseDatabase value="Ha de cargar una  base de datos." />
     <UnableToLoadModelNet value="No fue posible cargar la red modelo." />
     <Cancel value="Cancelar" />
     <General value="General   " />

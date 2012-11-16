@@ -60,6 +60,7 @@ import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.VariableType;
 import org.openmarkov.learning.core.LearningManager;
 import org.openmarkov.learning.core.preprocess.Discretization;
+import org.openmarkov.learning.core.preprocess.FilterDatabase;
 import org.openmarkov.learning.core.preprocess.MissingValues;
 import org.openmarkov.learning.core.util.ModelNetUse;
 import org.openmarkov.learning.gui.interactive.InteractiveLearningGUI;
@@ -707,7 +708,7 @@ public class LearningGUI extends javax.swing.JDialog {
         }
     });
 
-    jLabel3.setText(learningStringResource.getString("Learning.Variables")); 
+    jLabel3.setText(learningStringResource.getString("Learning.Preprocessing")); 
 
     jLabel4.setText(learningStringResource.getString("Learning.AbsentValues"));   
     jLabel4.setHorizontalAlignment(JLabel.CENTER);
@@ -726,7 +727,7 @@ public class LearningGUI extends javax.swing.JDialog {
 
     jLabel10.setText(learningStringResource.getString("Learning.Intervals")); 
 
-    numIntervalsCheckBox.setText(learningStringResource.getString("Learning.SameIntervalCount")); 
+    numIntervalsCheckBox.setText(learningStringResource.getString("Learning.SameIntervalNumber")); 
     numIntervalsCheckBox.setContentAreaFilled(false);
     numIntervalsCheckBox.setMargin(new java.awt.Insets(2, 2, 2, 0));
     numIntervalsCheckBox.addActionListener(new java.awt.event.ActionListener() {
@@ -853,7 +854,7 @@ public class LearningGUI extends javax.swing.JDialog {
             .add(52, 52, 52))
     );
 
-    generalTabbedPane.addTab("   "+learningStringResource.getString("Learning.Variables")+ "   ", variablesPanel); 
+    generalTabbedPane.addTab("   "+learningStringResource.getString("Learning.Preprocessing")+ "   ", variablesPanel); 
 
     learnButton.setText(learningStringResource.getString("Learning.LearnNet")); 
     learnButton.setEnabled(false);
@@ -1206,7 +1207,7 @@ public class LearningGUI extends javax.swing.JDialog {
         CaseDatabase discretizedDB = null;
         try
         {
-            preprocessedDatabase = filterDatabase (database, selectedVariables);
+            preprocessedDatabase = FilterDatabase.filter(database, selectedVariables);
             preprocessedDatabase = MissingValues.process (preprocessedDatabase, getSelectedMissingValuesOptions ());
             discretizedDB = Discretization.process (preprocessedDatabase,
                                                                  getSelectedDiscretizeOptions (),
@@ -1275,23 +1276,6 @@ public class LearningGUI extends javax.swing.JDialog {
         }
     }// GEN-LAST:event_learnButtonActionPerformed
         
-    private CaseDatabase filterDatabase (CaseDatabase database, List<Variable> selectedVariables)
-    {
-        int[][] oldCases =  database.getCases ();
-        int[][] newCases = new int[oldCases.length][selectedVariables.size ()];
-        
-        for(int j=0; j < selectedVariables.size (); ++j)
-        {
-            int indexOfVariable = database.getVariables ().indexOf (selectedVariables.get (j));
-            for(int i=0; i < oldCases.length; ++i)
-            {
-                newCases[i][j] = oldCases[i][indexOfVariable];
-            }
-        }
-        
-        return new CaseDatabase (selectedVariables, newCases);
-    }
-
     /* This function gives a proper name to the learned net.
      * It avoids repeating names of other opened networks in OpenMarkov.
      */
