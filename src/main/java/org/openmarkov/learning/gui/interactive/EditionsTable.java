@@ -27,6 +27,7 @@ import java.awt.event.MouseListener;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 
 import javax.swing.JTable;
 import javax.swing.ListSelectionModel;
@@ -39,7 +40,7 @@ import org.openmarkov.core.action.BaseLinkEdit;
 import org.openmarkov.core.action.PNEdit;
 import org.openmarkov.core.gui.localize.StringResource;
 import org.openmarkov.core.gui.localize.StringResourceLoader;
-import org.openmarkov.learning.core.editionsgenerator.EditAndScorePair;
+import org.openmarkov.learning.core.editionsgenerator.LearningEditProposal;
 
 /**
  * 
@@ -53,8 +54,8 @@ public class EditionsTable extends javax.swing.JTable {
 
 	private boolean sortStatus = DESCENDING;
 	private int sortColumn = 3;
-	private ArrayList<EditionsTableRow> rows;
-	private ArrayList<EditSelectionListener> listeners;	
+	private List<EditionsTableRow> rows;
+	private List<EditSelectionListener> listeners;	
 	private EditionsTableModel tableModel;
     private StringResource learningStringResource;
 	
@@ -82,11 +83,11 @@ public class EditionsTable extends javax.swing.JTable {
 		this.setDefaultRenderer(Object.class, new EditionsTableRenderer());
 	}
 
-	public void fill(ArrayList<EditAndScorePair> edits)
+	public void fill(List<LearningEditProposal> edits)
 	{
 		rows = new ArrayList<EditionsTable.EditionsTableRow>();
 		
-		for (EditAndScorePair edit : edits) {
+		for (LearningEditProposal edit : edits) {
 			rows.add(new EditionsTableRow(edit));
 		}
 		
@@ -117,7 +118,7 @@ public class EditionsTable extends javax.swing.JTable {
 		this.tableModel.removeRow(getSelectedRow());
 	}
 	
-	private void populateTable(ArrayList<EditionsTableRow> rows)
+	private void populateTable(List<EditionsTableRow> rows)
 	{
 		tableModel.setRowCount(0);
 		
@@ -162,8 +163,8 @@ public class EditionsTable extends javax.swing.JTable {
 		private PNEdit edit;
 		private String node1, node2, operation;
 		private boolean isAllowed;
-		private double score;
-		public EditionsTableRow(EditAndScorePair editAndScore)
+		private String motivation;
+		public EditionsTableRow(LearningEditProposal editAndScore)
 		{
 			this.edit = editAndScore.getEdition();
 			if(BaseLinkEdit.class.isAssignableFrom (this.edit.getClass ()))
@@ -177,12 +178,12 @@ public class EditionsTable extends javax.swing.JTable {
 			    this.operation = this.edit.toString ();
 			}
 			this.isAllowed = editAndScore.isAllowed();
-			this.score = new BigDecimal(editAndScore.getScore()).setScale(2, BigDecimal.ROUND_FLOOR).doubleValue();
+			this.motivation = editAndScore.getMotivation ().toString ();
 		}
 		
 		public Object[] toArray() {
 			return new Object[] {this.operation, this.node1, this.node2, 
-					this.score};
+					this.motivation};
 		}
 
 		@SuppressWarnings("unused")
@@ -211,12 +212,7 @@ public class EditionsTable extends javax.swing.JTable {
 	                	comparison = node2.compareTo(row.node2);
 	                	break;
 	            	case 3:
-	            		if(score > row.score)
-	            			comparison = 1;
-	            		else if (score < row.score)
-	            			comparison = -1;
-	            		else
-	            			comparison = 0;
+	            		motivation.compareTo (row.motivation);
 	                	break;
             	}
             }

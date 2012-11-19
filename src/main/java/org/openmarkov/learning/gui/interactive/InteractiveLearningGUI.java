@@ -22,6 +22,7 @@ package org.openmarkov.learning.gui.interactive;
 
 import java.text.DecimalFormat;
 import java.util.ArrayList;
+import java.util.List;
 
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
@@ -38,7 +39,7 @@ import org.openmarkov.core.gui.action.MoveNodeEdit;
 import org.openmarkov.core.gui.localize.StringResource;
 import org.openmarkov.core.gui.localize.StringResourceLoader;
 import org.openmarkov.learning.core.LearningManager;
-import org.openmarkov.learning.core.editionsgenerator.EditAndScorePair;
+import org.openmarkov.learning.core.editionsgenerator.LearningEditProposal;
 import org.openmarkov.learning.gui.interactive.EditionsTable.EditSelectionListener;
 import org.openmarkov.learning.gui.interactive.EditionsTable.EditionEvent;
 
@@ -307,11 +308,11 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
 			WrongCriterionException {
 	}
 	
-	private void updateEditionsTable(boolean onlyAllowed, boolean onlyPositive, ArrayList<PNEdit> blockedEdits) 
+	private void updateEditionsTable(boolean onlyAllowed, boolean onlyPositive, List<PNEdit> blockedEdits) 
 	{
-		ArrayList<EditAndScorePair> showableEditions = new ArrayList<EditAndScorePair>();
-		ArrayList<EditAndScorePair> blockedEditions = new ArrayList<EditAndScorePair>();
-		EditAndScorePair bestEdition = learningManager.getBestEdition(onlyAllowed, onlyPositive);
+		List<LearningEditProposal> showableEditions = new ArrayList<LearningEditProposal>();
+		List<LearningEditProposal> blockedEditions = new ArrayList<LearningEditProposal>();
+		LearningEditProposal bestEdition = learningManager.getBestEdition(onlyAllowed, onlyPositive);
 		while(showableEditions.size() < SHOWING_EDIT_NUM && bestEdition!=null)
 		{
 			showableEditions.add(bestEdition);
@@ -322,7 +323,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
         if(blockedEditsGUI != null)
         {
 			for(PNEdit blockedEdit : blockedEdits)
-				blockedEditions.add(new EditAndScorePair(blockedEdit, learningManager.getScore(blockedEdit)));
+				blockedEditions.add(new LearningEditProposal(blockedEdit, learningManager.getMotivation(blockedEdit)));
 
 			blockedEditsGUI.fill(blockedEditions);
         }

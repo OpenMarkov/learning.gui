@@ -20,11 +20,11 @@
 
 package org.openmarkov.learning.gui.interactive;
 
-import java.util.ArrayList;
+import java.util.List;
 
 import org.openmarkov.core.gui.localize.StringResource;
 import org.openmarkov.core.gui.localize.StringResourceLoader;
-import org.openmarkov.learning.core.editionsgenerator.EditAndScorePair;
+import org.openmarkov.learning.core.editionsgenerator.LearningEditProposal;
 
 /**
  *
@@ -111,7 +111,7 @@ public class BlockedEditsGUI extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    public void fill(ArrayList<EditAndScorePair> blockedEditions)
+    public void fill(List<LearningEditProposal> blockedEditions)
     {
     	editionsTable.fill(blockedEditions);
     }
