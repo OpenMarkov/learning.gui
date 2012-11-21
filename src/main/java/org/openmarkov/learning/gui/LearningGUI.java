@@ -55,7 +55,10 @@ import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.io.database.CaseDatabaseReader;
 import org.openmarkov.core.io.database.CaseDatabaseWriter;
 import org.openmarkov.core.io.database.plugin.CaseDatabaseManager;
+import org.openmarkov.core.model.graph.Graph;
+import org.openmarkov.core.model.graph.Node;
 import org.openmarkov.core.model.network.ProbNet;
+import org.openmarkov.core.model.network.ProbNode;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.VariableType;
 import org.openmarkov.learning.core.LearningManager;
@@ -1244,6 +1247,11 @@ public class LearningGUI extends javax.swing.JDialog {
                     /* Get current time */
                     long start = System.currentTimeMillis ();
                     learningManager.learn ();
+                    if(!modelNetUse.isOnlyUseNodes ())
+                    {
+                        // Place nodes in a sensible way
+                        placeNodes(learningManager.getLearnedNet ());
+                    }                      
                     /* Get elapsed time in milliseconds */
                     long elapsedTimeMillis = System.currentTimeMillis () - start;
                     System.out.print (learningStringResource.getString ("Learning.LearningFinished")
@@ -1575,6 +1583,62 @@ public class LearningGUI extends javax.swing.JDialog {
         
         return timeString.toString();
     }    
+    
+    /**
+     * Places the nodes in a sensible way instead of putting them all in the same point 
+     * @param learnedNet
+     */
+    private void placeNodes (ProbNet learnedNet)
+    {
+        double top =  0.0;
+        double bottom =  600.0;
+        double left =  100.0;
+        double right =  800.0;
+        
+        Graph graph = learnedNet.getGraph ().copy ();
+        List<List<Node>> nodesInLevels = new ArrayList<List<Node>>(); 
+        while (!graph.getNodes ().isEmpty ())
+        {
+            // Look for the leaves
+            List<Node> leaves = new ArrayList<> ();
+            for(Node node : graph.getNodes ())
+            {
+                if(node.getChildren ().isEmpty ())
+                {
+                    leaves.add (node);
+                }
+            }
+            for(Node leave : leaves)
+            {
+                graph.removeNode (leave);
+            }            
+            nodesInLevels.add (leaves);
+        }
+        
+        double verticalStep  = (bottom - top) / nodesInLevels.size ();
+        double currentY = bottom;
+        for(List<Node> nodes : nodesInLevels)
+        {
+            double currentX = left;
+            double horizontalStep = (right - left) / nodes.size ();
+            for(Node node : nodes)
+            {
+                Node realNode = null;
+                try
+                {
+                    realNode = learnedNet.getProbNode (((ProbNode)node.getObject ()).getName ()).getNode ();
+                    realNode.setCoordinateX (currentX);
+                    realNode.setCoordinateY (currentY);
+                }
+                catch (ProbNodeNotFoundException e)
+                {
+                }
+                currentX += horizontalStep;
+            }
+            currentY -= verticalStep;
+        }
+        
+    }        
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel AlgorithmLabel;

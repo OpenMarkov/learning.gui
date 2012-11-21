@@ -33,6 +33,7 @@ import org.openmarkov.core.action.PNUndoableEditListener;
 import org.openmarkov.core.exception.CanNotDoEditException;
 import org.openmarkov.core.exception.ConstraintViolationException;
 import org.openmarkov.core.exception.NonProjectablePotentialException;
+import org.openmarkov.core.exception.NormalizeNullVectorException;
 import org.openmarkov.core.exception.NotEnoughMemoryException;
 import org.openmarkov.core.exception.WrongCriterionException;
 import org.openmarkov.core.gui.action.MoveNodeEdit;
@@ -91,6 +92,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
         btnBlockEdit = new javax.swing.JButton();
         btnShowBlocked = new javax.swing.JButton();
         lblScore = new javax.swing.JLabel();
+        btnRun = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle(learningStringResource.getString ("Learning.Interactive.Title"));
@@ -167,6 +169,13 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
 
         lblScore.setText(learningStringResource.getString ("Learning.Interactive.Score") + ": ");
 
+        btnRun.setText("Run");
+        btnRun.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRunActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -177,12 +186,14 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
                         .addContainerGap()
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 366, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(71, 71, 71)
+                        .addGap(37, 37, 37)
                         .addComponent(btnEdit)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGap(14, 14, 14)
                         .addComponent(btnUndo)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btnRedo)))
+                        .addComponent(btnRedo)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnRun)))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblScore)
@@ -208,11 +219,13 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
                         .addComponent(btnShowBlocked))
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 151, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnEdit)
-                    .addComponent(btnUndo)
-                    .addComponent(btnRedo)
-                    .addComponent(lblScore))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblScore)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(btnEdit)
+                        .addComponent(btnUndo)
+                        .addComponent(btnRedo)
+                        .addComponent(btnRun)))
                 .addContainerGap())
         );
 
@@ -262,6 +275,23 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
        	blockedEditsGUI.setLocation(this.getX()+this.getWidth()-blockedEditsGUI.getWidth(), this.getY()+this.getHeight());
         blockedEditsGUI.setVisible(true);
     }//GEN-LAST:event_btnShowBlockedActionPerformed
+
+    private void btnRunActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRunActionPerformed
+        try
+        {
+            learningManager.learn ();
+            this.setVisible (false);
+        }
+        catch (NotEnoughMemoryException | NormalizeNullVectorException e)
+        {
+            JOptionPane.showMessageDialog (null,
+                                           learningStringResource.getString ("Learning.Error")
+                                                   + ":" + e.getMessage (),
+                                           stringResource.getString ("ErrorWindow.Title.Label"),
+                                           JOptionPane.ERROR_MESSAGE);
+            e.printStackTrace();
+        }
+    }//GEN-LAST:event_btnRunActionPerformed
     
 	public void editionPerformed(EditionEvent editionEvent) {
 		applySelected();
@@ -336,6 +366,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
     private javax.swing.JButton btnBlockEdit;
     private javax.swing.JButton btnEdit;
     private javax.swing.JButton btnRedo;
+    private javax.swing.JButton btnRun;
     private javax.swing.JButton btnShowBlocked;
     private javax.swing.JButton btnUndo;
     private javax.swing.JCheckBox chkOnlyAllowedEdits;
