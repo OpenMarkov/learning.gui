@@ -19,6 +19,7 @@ package org.openmarkov.learning.gui;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.GridLayout;
+import java.awt.geom.Point2D;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -1250,7 +1251,7 @@ public class LearningGUI extends javax.swing.JDialog {
                     if(!modelNetUse.isOnlyUseNodes ())
                     {
                         // Place nodes in a sensible way
-                        placeNodes(learningManager.getLearnedNet ());
+                        placeNodesInLearnedNet(learningManager.getLearnedNet ());
                     }                      
                     /* Get elapsed time in milliseconds */
                     long elapsedTimeMillis = System.currentTimeMillis () - start;
@@ -1265,6 +1266,7 @@ public class LearningGUI extends javax.swing.JDialog {
                                                                                                 this.parent,
                                                                                                 false,
                                                                                                 learningManager);
+                    placeNodesInCircle (learningManager.getLearnedNet ());
                     interactiveLearningGUI.setVisible (true);
                 }
                 ProbNet probNet = learningManager.getLearnedNet ();
@@ -1588,7 +1590,7 @@ public class LearningGUI extends javax.swing.JDialog {
      * Places the nodes in a sensible way instead of putting them all in the same point 
      * @param learnedNet
      */
-    private void placeNodes (ProbNet learnedNet)
+    private void placeNodesInLearnedNet (ProbNet learnedNet)
     {
         double top =  0.0;
         double bottom =  600.0;
@@ -1639,6 +1641,21 @@ public class LearningGUI extends javax.swing.JDialog {
         }
         
     }        
+    
+    private void placeNodesInCircle (ProbNet probNet)
+    {
+        ArrayList<ProbNode> nodes = probNet.getProbNodes ();
+        double radius = 250 + nodes.size () * 2;
+        double margin = 100;
+        Point2D center = new Point2D.Double(radius + margin, radius + margin); 
+        for(int i=0; i < nodes.size (); ++i)
+        {
+            double rad = 2 * Math.PI * i/(double)nodes.size ();
+            
+            nodes.get (i).getNode ().setCoordinateX (center.getX ()+ Math.sin (rad) * radius);
+            nodes.get (i).getNode ().setCoordinateY (center.getY ()- Math.cos (rad) * radius);
+        }
+    }
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel AlgorithmLabel;
