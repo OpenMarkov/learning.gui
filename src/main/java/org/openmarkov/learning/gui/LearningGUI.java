@@ -69,6 +69,7 @@ import org.openmarkov.learning.core.preprocess.MissingValues;
 import org.openmarkov.learning.core.util.ModelNetUse;
 import org.openmarkov.learning.gui.interactive.InteractiveLearningGUI;
 import org.openmarkov.learning.gui.io.FileFilterArff;
+import org.openmarkov.learning.gui.io.FileFilterCSV;
 import org.openmarkov.learning.gui.io.FileFilterDbc;
 import org.openmarkov.learning.gui.io.FileFilterElv;
 import org.openmarkov.learning.gui.io.FileFilterXls;
@@ -246,6 +247,7 @@ public class LearningGUI extends javax.swing.JDialog {
         caseFileChooser.addChoosableFileFilter (new FileFilterArff ());
         caseFileChooser.addChoosableFileFilter (new FileFilterDbc ());
         caseFileChooser.addChoosableFileFilter (new FileFilterXls ());
+        caseFileChooser.addChoosableFileFilter (new FileFilterCSV ());
         caseFileChooser.setFileFilter (caseFileChooser.getAcceptAllFileFilter ());
         caseFileChooser.setCurrentDirectory (new File (directoryPath));
         modelNetFileChooser.addChoosableFileFilter (new FileFilterElv ());
@@ -255,6 +257,7 @@ public class LearningGUI extends javax.swing.JDialog {
         savePreprocessFileChooser.addChoosableFileFilter (new FileFilterArff ());
         savePreprocessFileChooser.addChoosableFileFilter (new FileFilterDbc ());
         savePreprocessFileChooser.addChoosableFileFilter (new FileFilterXls ());
+        savePreprocessFileChooser.addChoosableFileFilter (new FileFilterCSV ());
         savePreprocessFileChooser.setFileFilter (savePreprocessFileChooser.getAcceptAllFileFilter ());
         savePreprocessFileChooser.setCurrentDirectory (new File (directoryPath));
 
