@@ -28,7 +28,6 @@ import javax.swing.JOptionPane;
 import org.openmarkov.core.gui.localize.StringResourceLoader;
 import org.openmarkov.learning.algorithm.pc.PCAlgorithm;
 import org.openmarkov.learning.algorithm.pc.independencetester.CrossEntropyIndependenceTester;
-import org.openmarkov.learning.core.LearningManager;
 
 /**
  * This abstract class represents the dialog that shows the user the options
@@ -39,8 +38,11 @@ import org.openmarkov.learning.core.LearningManager;
 @AlgorithmConfiguration(algorithm=PCAlgorithm.class)
 public class PCOptionsGUI extends AlgorithmOptionsGUI {
 
+    /** Implemented independence tester. */
+    public static final String[] independenceTesters = {"Entropía cruzada"};
+    
     //Default values for Metric and alpha parameter and degree of accuracy
-    private static String independenceTester = LearningManager.independenceTesters[0];
+    private static String independenceTester = independenceTesters[0];
     private static String degreeOfAccuracy = "0.95";
     private static String alphaParameter = "0.5";
             
