@@ -40,10 +40,13 @@ import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.UIManager;
 import javax.swing.UnsupportedLookAndFeelException;
+import javax.swing.filechooser.FileFilter;
 
 import org.apache.commons.io.FilenameUtils;
 import org.openmarkov.core.exception.ProbNodeNotFoundException;
 import org.openmarkov.core.gui.configuration.OpenMarkovPreferences;
+import org.openmarkov.core.gui.dialog.io.FileFilterAll;
+import org.openmarkov.core.gui.dialog.io.FileFilterElv;
 import org.openmarkov.core.gui.dialog.io.FileFilterPGMX;
 import org.openmarkov.core.gui.dialog.io.NetsIO;
 import org.openmarkov.core.gui.loader.element.OpenMarkovLogoIcon;
@@ -68,11 +71,6 @@ import org.openmarkov.learning.core.preprocess.FilterDatabase;
 import org.openmarkov.learning.core.preprocess.MissingValues;
 import org.openmarkov.learning.core.util.ModelNetUse;
 import org.openmarkov.learning.gui.interactive.InteractiveLearningGUI;
-import org.openmarkov.learning.gui.io.FileFilterArff;
-import org.openmarkov.learning.gui.io.FileFilterCSV;
-import org.openmarkov.learning.gui.io.FileFilterDbc;
-import org.openmarkov.learning.gui.io.FileFilterElv;
-import org.openmarkov.learning.gui.io.FileFilterXls;
 
 /** GUI to the learning option
  * @author joliva
@@ -244,22 +242,27 @@ public class LearningGUI extends javax.swing.JDialog {
         cancelButton = new javax.swing.JButton ();
         savePreprocessButton = new javax.swing.JButton ();
         resetButton = new javax.swing.JButton ();
-        caseFileChooser.addChoosableFileFilter (new FileFilterArff ());
-        caseFileChooser.addChoosableFileFilter (new FileFilterDbc ());
-        caseFileChooser.addChoosableFileFilter (new FileFilterXls ());
-        caseFileChooser.addChoosableFileFilter (new FileFilterCSV ());
-        caseFileChooser.setFileFilter (caseFileChooser.getAcceptAllFileFilter ());
+        
+        HashMap<String, String> readersInfo = caseDbManager.getAllReaders ();
+        for(String extension : readersInfo.keySet ())
+        {
+            FileFilter fileFilter = new FileFilterAll(extension, readersInfo.get (extension));
+            caseFileChooser.addChoosableFileFilter(fileFilter);
+        }
         caseFileChooser.setCurrentDirectory (new File (directoryPath));
+        caseFileChooser.setAcceptAllFileFilterUsed (false);
         modelNetFileChooser.addChoosableFileFilter (new FileFilterElv ());
         modelNetFileChooser.addChoosableFileFilter (new FileFilterPGMX ());
         modelNetFileChooser.setFileFilter (modelNetFileChooser.getAcceptAllFileFilter ());
         modelNetFileChooser.setCurrentDirectory (new File (directoryPath));
-        savePreprocessFileChooser.addChoosableFileFilter (new FileFilterArff ());
-        savePreprocessFileChooser.addChoosableFileFilter (new FileFilterDbc ());
-        savePreprocessFileChooser.addChoosableFileFilter (new FileFilterXls ());
-        savePreprocessFileChooser.addChoosableFileFilter (new FileFilterCSV ());
-        savePreprocessFileChooser.setFileFilter (savePreprocessFileChooser.getAcceptAllFileFilter ());
+        HashMap<String, String> writersInfo = caseDbManager.getAllWriters ();
+        for(String extension : writersInfo.keySet ())
+        {
+            FileFilter fileFilter = new FileFilterAll(extension, readersInfo.get (extension));
+            savePreprocessFileChooser.addChoosableFileFilter(fileFilter);
+        }
         savePreprocessFileChooser.setCurrentDirectory (new File (directoryPath));
+        savePreprocessFileChooser.setAcceptAllFileFilterUsed (false);
 
         setDefaultCloseOperation (javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle (learningStringResource.getString ("Learning.Title"));
