@@ -45,10 +45,11 @@ import javax.swing.filechooser.FileFilter;
 import org.apache.commons.io.FilenameUtils;
 import org.openmarkov.core.exception.ProbNodeNotFoundException;
 import org.openmarkov.core.gui.configuration.OpenMarkovPreferences;
+import org.openmarkov.core.gui.dialog.io.DBReaderFileChooser;
+import org.openmarkov.core.gui.dialog.io.DBWriterFileChooser;
 import org.openmarkov.core.gui.dialog.io.FileFilterAll;
-import org.openmarkov.core.gui.dialog.io.FileFilterElv;
-import org.openmarkov.core.gui.dialog.io.FileFilterPGMX;
 import org.openmarkov.core.gui.dialog.io.NetsIO;
+import org.openmarkov.core.gui.dialog.io.NetworkFileChooser;
 import org.openmarkov.core.gui.loader.element.OpenMarkovLogoIcon;
 import org.openmarkov.core.gui.localize.StringResource;
 import org.openmarkov.core.gui.localize.StringResourceLoader;
@@ -175,9 +176,9 @@ public class LearningGUI extends javax.swing.JDialog {
     private void initComponents() {
         java.awt.GridBagConstraints gridBagConstraints;
 
-        caseFileChooser = new javax.swing.JFileChooser();
-        modelNetFileChooser = new javax.swing.JFileChooser();
-        savePreprocessFileChooser = new javax.swing.JFileChooser();
+        caseFileChooser = new DBReaderFileChooser ();
+        modelNetFileChooser = new NetworkFileChooser();
+        savePreprocessFileChooser = new DBWriterFileChooser ();
         modelNetButtonGroup = new javax.swing.ButtonGroup();
         variablesButtonGroup = new javax.swing.ButtonGroup();
         LearningTypeButtonGroup = new javax.swing.ButtonGroup();
@@ -243,26 +244,9 @@ public class LearningGUI extends javax.swing.JDialog {
         savePreprocessButton = new javax.swing.JButton ();
         resetButton = new javax.swing.JButton ();
         
-        HashMap<String, String> readersInfo = caseDbManager.getAllReaders ();
-        for(String extension : readersInfo.keySet ())
-        {
-            FileFilter fileFilter = new FileFilterAll(extension, readersInfo.get (extension));
-            caseFileChooser.addChoosableFileFilter(fileFilter);
-        }
         caseFileChooser.setCurrentDirectory (new File (directoryPath));
-        caseFileChooser.setAcceptAllFileFilterUsed (false);
-        modelNetFileChooser.addChoosableFileFilter (new FileFilterElv ());
-        modelNetFileChooser.addChoosableFileFilter (new FileFilterPGMX ());
-        modelNetFileChooser.setFileFilter (modelNetFileChooser.getAcceptAllFileFilter ());
         modelNetFileChooser.setCurrentDirectory (new File (directoryPath));
-        HashMap<String, String> writersInfo = caseDbManager.getAllWriters ();
-        for(String extension : writersInfo.keySet ())
-        {
-            FileFilter fileFilter = new FileFilterAll(extension, readersInfo.get (extension));
-            savePreprocessFileChooser.addChoosableFileFilter(fileFilter);
-        }
         savePreprocessFileChooser.setCurrentDirectory (new File (directoryPath));
-        savePreprocessFileChooser.setAcceptAllFileFilterUsed (false);
 
         setDefaultCloseOperation (javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle (learningStringResource.getString ("Learning.Title"));
@@ -1709,7 +1693,7 @@ public class LearningGUI extends javax.swing.JDialog {
     private static javax.swing.JComboBox<String> missingValuesComboBox;
     private static javax.swing.JPanel missingValuesPanel;
     private javax.swing.ButtonGroup modelNetButtonGroup;
-    private static javax.swing.JFileChooser modelNetFileChooser;
+    private static NetworkFileChooser modelNetFileChooser;
     private javax.swing.JPanel modelNetPanel;
     private static javax.swing.JTextPane modelNetTextPane;
     private javax.swing.ButtonGroup modelNetUseBG;
