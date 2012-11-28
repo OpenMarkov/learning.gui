@@ -40,14 +40,12 @@ import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.UIManager;
 import javax.swing.UnsupportedLookAndFeelException;
-import javax.swing.filechooser.FileFilter;
 
 import org.apache.commons.io.FilenameUtils;
 import org.openmarkov.core.exception.ProbNodeNotFoundException;
 import org.openmarkov.core.gui.configuration.OpenMarkovPreferences;
 import org.openmarkov.core.gui.dialog.io.DBReaderFileChooser;
 import org.openmarkov.core.gui.dialog.io.DBWriterFileChooser;
-import org.openmarkov.core.gui.dialog.io.FileFilterAll;
 import org.openmarkov.core.gui.dialog.io.NetsIO;
 import org.openmarkov.core.gui.dialog.io.NetworkFileChooser;
 import org.openmarkov.core.gui.loader.element.OpenMarkovLogoIcon;
@@ -1634,7 +1632,7 @@ public class LearningGUI extends javax.swing.JDialog {
     
     private void placeNodesInCircle (ProbNet probNet)
     {
-        ArrayList<ProbNode> nodes = probNet.getProbNodes ();
+        List<ProbNode> nodes = probNet.getProbNodes ();
         double radius = 250 + nodes.size () * 2;
         double margin = 100;
         Point2D center = new Point2D.Double(radius + margin, radius + margin); 
