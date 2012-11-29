@@ -1433,6 +1433,7 @@ public class LearningGUI extends javax.swing.JDialog {
 
     private void optionsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_optionsButtonActionPerformed
             optionsGUI.setVisible (true);
+            optionsTextArea.setText (optionsGUI.getDescription ());
         }//GEN-LAST:event_optionsButtonActionPerformed
     
     private void algorithmComboBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_algorithmComboBoxActionPerformed
