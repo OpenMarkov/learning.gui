@@ -706,6 +706,7 @@ public class LearningGUI extends javax.swing.JDialog {
     jLabel4.setHorizontalAlignment(JLabel.CENTER);
 
     jLabel5.setText(learningStringResource.getString("Learning.Discretization")); 
+    jLabel5.setHorizontalAlignment(JLabel.CENTER);
 
     jLabel9.setText(learningStringResource.getString("Learning.IntervalCount"));
     jLabel9.setHorizontalAlignment(JLabel.CENTER);

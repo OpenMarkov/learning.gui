@@ -915,6 +915,7 @@
               <Properties>
                 <Property name="horizontalAlignment" type="int" value="0"/>
                 <Property name="text" type="java.lang.String" value="Discretizaci&#xf3;n"/>
+                <Property name="alignmentX" type="float" value="10.0"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JLabel" name="jLabel9">
