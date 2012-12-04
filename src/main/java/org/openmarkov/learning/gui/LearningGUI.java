@@ -170,7 +170,7 @@ public class LearningGUI extends javax.swing.JDialog {
      */
     // <editor-fold defaultstate="collapsed" desc="Generated Code">
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
-    @SuppressWarnings("unchecked")
+    @SuppressWarnings({"unchecked", "rawtypes"})
     private void initComponents() {
         java.awt.GridBagConstraints gridBagConstraints;
 
@@ -1072,14 +1072,17 @@ public class LearningGUI extends javax.swing.JDialog {
     	//GEN-FIRST:event_discretizeComboBoxActionPerformed
         String selected = (String) discretizeComboBox.getSelectedItem();
         
+        int i = 0;
         for (Component component : discretizePanel.getComponents ())
         {
             JComboBox<String> variableDiscretizeComboBox = ((JComboBox<String>) component); 
             variableDiscretizeComboBox.setEnabled (discretizeComboBox.getSelectedIndex () == 0);
             if (discretizeComboBox.getSelectedIndex () >= 0) 
             {
-                variableDiscretizeComboBox.setSelectedItem (selected);
+                variableDiscretizeComboBox.setSelectedItem ((isNumeric[i])?selected:0);
+                variableDiscretizeComboBox.setEnabled (isNumeric[i]);
             }
+            ++i;
         }
     }//GEN-LAST:event_discretizeComboBoxActionPerformed
 
@@ -1469,10 +1472,9 @@ public class LearningGUI extends javax.swing.JDialog {
             allVariablesRadioButton.setEnabled(true);
             selectedVariablesRadioButton.setEnabled(true);
             
-            List<Variable> variables = new ArrayList<Variable>(database.getVariables());
-            isNumeric = new boolean[variables.size ()];
-           
-            for(Variable var : variables){
+            isNumeric = new boolean[database.getVariables().size ()];
+
+            for(Variable var : database.getVariables()){
                 /*JComboBox preprocessOptions = new JComboBox(new javax.swing.
                         DefaultComboBoxModel(AbsentValues.getOptions()));*/
             	JComboBox<String> preprocessOptions = new JComboBox<String>();
