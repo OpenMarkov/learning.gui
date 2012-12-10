@@ -34,7 +34,6 @@ import org.openmarkov.core.exception.CanNotDoEditException;
 import org.openmarkov.core.exception.ConstraintViolationException;
 import org.openmarkov.core.exception.NonProjectablePotentialException;
 import org.openmarkov.core.exception.NormalizeNullVectorException;
-import org.openmarkov.core.exception.NotEnoughMemoryException;
 import org.openmarkov.core.exception.WrongCriterionException;
 import org.openmarkov.core.gui.action.MoveNodeEdit;
 import org.openmarkov.core.gui.localize.StringResource;
@@ -282,7 +281,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
             learningManager.learn ();
             this.setVisible (false);
         }
-        catch (NotEnoughMemoryException | NormalizeNullVectorException e)
+        catch (NormalizeNullVectorException e)
         {
             JOptionPane.showMessageDialog (null,
                                            learningStringResource.getString ("Learning.Error")
@@ -334,7 +333,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
 	
 	public void undoableEditWillHappen(UndoableEditEvent event)
 			throws ConstraintViolationException, CanNotDoEditException,
-			NotEnoughMemoryException, NonProjectablePotentialException,
+			NonProjectablePotentialException,
 			WrongCriterionException {
 	}
 	
