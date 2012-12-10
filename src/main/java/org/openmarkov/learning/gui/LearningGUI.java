@@ -1181,7 +1181,7 @@ public class LearningGUI extends javax.swing.JDialog {
 
     private void learnButtonActionPerformed (java.awt.event.ActionEvent evt)
     {// GEN-FIRST:event_learnButtonActionPerformed
-        ModelNetUse modelNetUse = new ModelNetUse ();
+        ModelNetUse modelNetUse = null;
         if ((sourcePath == null) || (sourcePath.equals ("")))
         {
             JOptionPane.showMessageDialog (null,
@@ -1240,7 +1240,7 @@ public class LearningGUI extends javax.swing.JDialog {
                     /* Get current time */
                     long start = System.currentTimeMillis ();
                     learningManager.learn ();
-                    if(!modelNetUse.isOnlyUseNodes ())
+                    if(modelNetUse == null || !modelNetUse.isUseModelNet ())
                     {
                         // Place nodes in a sensible way
                         placeNodesInLearnedNet(learningManager.getLearnedNet ());
@@ -1258,7 +1258,10 @@ public class LearningGUI extends javax.swing.JDialog {
                                                                                                 this.parent,
                                                                                                 false,
                                                                                                 learningManager);
-                    placeNodesInCircle (learningManager.getLearnedNet ());
+                    if(modelNetUse == null || !modelNetUse.isOnlyUseNodePositions ())
+                    {
+                        placeNodesInCircle (learningManager.getLearnedNet ());
+                    }
                     interactiveLearningGUI.setVisible (true);
                 }
                 ProbNet probNet = learningManager.getLearnedNet ();
