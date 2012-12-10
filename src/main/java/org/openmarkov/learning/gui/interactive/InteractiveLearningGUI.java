@@ -70,6 +70,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
                                   - this.getSize ().width,
                           140 + parent.getLocationOnScreen ().y);
         this.blockedEditsGUI = new BlockedEditsGUI(this, false, escalarName);
+        this.btnNextPhase.setEnabled (!this.learningManager.isLastPhase ());
     	
     }
 
@@ -92,6 +93,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
         btnShowBlocked = new javax.swing.JButton();
         lblScore = new javax.swing.JLabel();
         btnRun = new javax.swing.JButton();
+        btnNextPhase = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle(learningStringResource.getString ("Learning.Interactive.Title"));
@@ -175,23 +177,31 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
             }
         });
 
+        btnNextPhase.setText("Next Phase");
+        btnNextPhase.setToolTipText("");
+        btnNextPhase.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnNextPhaseActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 366, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 366, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(37, 37, 37)
                         .addComponent(btnEdit)
-                        .addGap(14, 14, 14)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnUndo)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnRedo)
-                        .addGap(18, 18, 18)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(btnNextPhase)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(btnRun)))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -224,7 +234,8 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
                         .addComponent(btnEdit)
                         .addComponent(btnUndo)
                         .addComponent(btnRedo)
-                        .addComponent(btnRun)))
+                        .addComponent(btnRun)
+                        .addComponent(btnNextPhase)))
                 .addContainerGap())
         );
 
@@ -291,6 +302,11 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
             e.printStackTrace();
         }
     }//GEN-LAST:event_btnRunActionPerformed
+
+    private void btnNextPhaseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNextPhaseActionPerformed
+        learningManager.goToNextPhase ();
+        btnNextPhase.setEnabled (learningManager.isLastPhase ());
+    }//GEN-LAST:event_btnNextPhaseActionPerformed
     
 	public void editionPerformed(EditionEvent editionEvent) {
 		applySelected();
@@ -364,6 +380,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBlockEdit;
     private javax.swing.JButton btnEdit;
+    private javax.swing.JButton btnNextPhase;
     private javax.swing.JButton btnRedo;
     private javax.swing.JButton btnRun;
     private javax.swing.JButton btnShowBlocked;
