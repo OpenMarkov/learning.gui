@@ -38,6 +38,8 @@ import org.openmarkov.core.exception.WrongCriterionException;
 import org.openmarkov.core.gui.action.MoveNodeEdit;
 import org.openmarkov.core.gui.localize.StringResource;
 import org.openmarkov.core.gui.localize.StringResourceLoader;
+import org.openmarkov.core.model.network.type.BayesianNetworkType;
+import org.openmarkov.learning.algorithm.pc.editionsgenerator.PCEditionsGenerator;
 import org.openmarkov.learning.core.LearningManager;
 import org.openmarkov.learning.core.editionsgenerator.LearningEditProposal;
 import org.openmarkov.learning.gui.interactive.EditionsTable.EditSelectionListener;
@@ -304,8 +306,23 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
     }//GEN-LAST:event_btnRunActionPerformed
 
     private void btnNextPhaseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNextPhaseActionPerformed
-        learningManager.goToNextPhase ();
-        btnNextPhase.setEnabled (learningManager.isLastPhase ());
+    	try
+        {
+    		learningManager.getLearnedNet ().getPNESupport ().removeUndoableEditListener (this);
+	    	learningManager.goToNextPhase ();
+	        btnNextPhase.setEnabled (!learningManager.isLastPhase ());
+	        updateEditionsTable (onlyAllowed, onlyPositive, learningManager.getBlockedEdits ());
+	        learningManager.getLearnedNet ().getPNESupport ().addUndoableEditListener (this);
+        }
+        catch (NormalizeNullVectorException e)
+        {
+            JOptionPane.showMessageDialog (null,
+                                           learningStringResource.getString ("Learning.Error")
+                                                   + ":" + e.getMessage (),
+                                           stringResource.getString ("ErrorWindow.Title.Label"),
+                                           JOptionPane.ERROR_MESSAGE);
+            e.printStackTrace();
+        }
     }//GEN-LAST:event_btnNextPhaseActionPerformed
     
 	public void editionPerformed(EditionEvent editionEvent) {
@@ -357,6 +374,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
 	{
 		List<LearningEditProposal> showableEditions = new ArrayList<LearningEditProposal>();
 		List<LearningEditProposal> blockedEditions = new ArrayList<LearningEditProposal>();
+		
 		LearningEditProposal bestEdition = learningManager.getBestEdition(onlyAllowed, onlyPositive);
 		while(showableEditions.size() < SHOWING_EDIT_NUM && bestEdition!=null)
 		{
@@ -364,6 +382,12 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
 			bestEdition = learningManager.getNextEdition(onlyAllowed, onlyPositive);
 		}
 		editionsTable.fill(showableEditions);
+		try {
+			if (showableEditions.isEmpty ())
+				learningManager.getLearnedNet ().setNetworkType (BayesianNetworkType.getUniqueInstance ());
+		} catch (ConstraintViolationException e) {
+				e.printStackTrace ();
+		}
 		
         if(blockedEditsGUI != null)
         {
@@ -375,6 +399,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
         
         DecimalFormat twoPlaces = new DecimalFormat("0.00");
         lblScore.setText("Score: " + twoPlaces.format(learningManager.getScore()));
+        btnNextPhase.setEnabled (!learningManager.isLastPhase ());
 	}
 	
     // Variables declaration - do not modify//GEN-BEGIN:variables
