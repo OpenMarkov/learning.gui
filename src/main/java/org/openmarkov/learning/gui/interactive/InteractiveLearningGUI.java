@@ -39,7 +39,6 @@ import org.openmarkov.core.gui.action.MoveNodeEdit;
 import org.openmarkov.core.gui.localize.StringResource;
 import org.openmarkov.core.gui.localize.StringResourceLoader;
 import org.openmarkov.core.model.network.type.BayesianNetworkType;
-import org.openmarkov.learning.algorithm.pc.editionsgenerator.PCEditionsGenerator;
 import org.openmarkov.learning.core.LearningManager;
 import org.openmarkov.learning.core.editionsgenerator.LearningEditProposal;
 import org.openmarkov.learning.gui.interactive.EditionsTable.EditSelectionListener;
@@ -60,7 +59,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
         this.learningManager = learningManager;
         this.learningManager.getLearnedNet().getPNESupport().setWithUndo(true);
         this.learningManager.getLearnedNet().getPNESupport().addUndoableEditListener(this);
-        editionsTable = new EditionsTable(escalarName);
+        editionsTable = new EditionsTable();
         editionsTable.addEditSelectionListener(this);
         stringResource = StringResourceLoader.getUniqueInstance ().getBundleMessages ();
         learningStringResource = StringResourceLoader.getUniqueInstance ().getBundle ("Learning");
@@ -71,7 +70,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
                                   + parent.getSize ().width
                                   - this.getSize ().width,
                           140 + parent.getLocationOnScreen ().y);
-        this.blockedEditsGUI = new BlockedEditsGUI(this, false, escalarName);
+        this.blockedEditsGUI = new BlockedEditsGUI(this, false);
         this.btnNextPhase.setEnabled (!this.learningManager.isLastPhase ());
     	
     }
@@ -423,6 +422,5 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
 	private LearningManager learningManager;
 	private boolean onlyAllowed = true, onlyPositive = true;
     private BlockedEditsGUI blockedEditsGUI;
-    private String escalarName = "";
 	    
 }

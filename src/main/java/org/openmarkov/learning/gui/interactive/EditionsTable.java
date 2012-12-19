@@ -39,6 +39,7 @@ import org.openmarkov.core.action.BaseLinkEdit;
 import org.openmarkov.core.action.PNEdit;
 import org.openmarkov.core.gui.localize.StringResource;
 import org.openmarkov.core.gui.localize.StringResourceLoader;
+import org.openmarkov.learning.core.editionsgenerator.LearningEditMotivation;
 import org.openmarkov.learning.core.editionsgenerator.LearningEditProposal;
 
 /**
@@ -60,7 +61,7 @@ public class EditionsTable extends javax.swing.JTable {
 	
 
 	/** Creates new EditionsTable */
-	public EditionsTable(String escalarName) {
+	public EditionsTable() {
 		super();
 		listeners = new ArrayList<EditSelectionListener>();
         learningStringResource = 
@@ -70,7 +71,7 @@ public class EditionsTable extends javax.swing.JTable {
 		tableModel = new EditionsTableModel(new String[] { learningStringResource.getString ("Learning.Interactive.EditType"), 
 		                                                   learningStringResource.getString ("Learning.Interactive.SourceNode"),
 		                                                   learningStringResource.getString ("Learning.Interactive.DestinationNode"),
-		                                                   escalarName });
+		                                                   learningStringResource.getString ("Learning.Interactive.Motivation"),});
 
 		this.getSelectionModel().setSelectionMode(
 				ListSelectionModel.SINGLE_SELECTION);
@@ -151,6 +152,8 @@ public class EditionsTable extends javax.swing.JTable {
 		     {
 		         comp.setForeground(null);
 		     }
+		     
+		     setToolTipText (value.toString ());
 	
 		     return( comp );
 		}
@@ -162,7 +165,7 @@ public class EditionsTable extends javax.swing.JTable {
 		private PNEdit edit;
 		private String node1, node2, operation;
 		private boolean isAllowed;
-		private String motivation;
+		private LearningEditMotivation motivation;
 		public EditionsTableRow(LearningEditProposal editAndScore)
 		{
 			this.edit = editAndScore.getEdition();
@@ -177,7 +180,7 @@ public class EditionsTable extends javax.swing.JTable {
 			    this.operation = this.edit.toString ();
 			}
 			this.isAllowed = editAndScore.isAllowed();
-			this.motivation = editAndScore.getMotivation ().toString ();
+			this.motivation = editAndScore.getMotivation ();
 		}
 		
 		public Object[] toArray() {
@@ -211,7 +214,7 @@ public class EditionsTable extends javax.swing.JTable {
 	                	comparison = node2.compareTo(row.node2);
 	                	break;
 	            	case 3:
-	            		motivation.compareTo (row.motivation);
+	            	    comparison = motivation.compareTo (row.motivation);
 	                	break;
             	}
             }

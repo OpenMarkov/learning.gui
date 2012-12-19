@@ -50,6 +50,7 @@
       <PValue value="valor-p" />
       <ShowBlocked value="Mostrar bloqueadas" />
       <Title value="Aprendizaje interactivo" />
+      <Motivation value="Motivación" />
     </Interactive>
     <LearningType value="Tipo de aprendizaje" />
     <Intervals value="Intervalos:" />

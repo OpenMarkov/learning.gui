@@ -34,10 +34,10 @@ import org.openmarkov.learning.core.editionsgenerator.LearningEditProposal;
 public class BlockedEditsGUI extends javax.swing.JDialog {
 
     /** Creates new form InteractiveLearningGUI */
-    public BlockedEditsGUI(InteractiveLearningGUI parent, boolean modal, String escalarName) {
+    public BlockedEditsGUI(InteractiveLearningGUI parent, boolean modal) {
         super(parent, modal);
         this.parent = parent;
-        editionsTable = new EditionsTable(escalarName);
+        editionsTable = new EditionsTable();
         learningStringResource = 
                 StringResourceLoader.getUniqueInstance().getBundle("Learning");
         initComponents();
