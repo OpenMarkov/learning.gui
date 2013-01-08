@@ -277,11 +277,15 @@ public class LearningGUI extends javax.swing.JDialog {
         jPanel1Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
         .add(jPanel1Layout.createSequentialGroup()
             .addContainerGap()
-            .add(jLabel1, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, 108, Short.MAX_VALUE)
+            .add(jLabel1, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, 174, Short.MAX_VALUE)
             .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-            .add(jPanel1Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                .add(loadCaseFileButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 90, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                .add(jScrollPane2, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, 328, Short.MAX_VALUE))
+            .add(jPanel1Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.TRAILING)
+                .add(jPanel1Layout.createSequentialGroup()
+                    .add(loadCaseFileButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 90, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
+                    .add(0, 0, Short.MAX_VALUE))
+                .add(jPanel1Layout.createSequentialGroup()
+                    .add(0, 0, Short.MAX_VALUE)
+                    .add(jScrollPane2, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 644, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)))
             .addContainerGap())
     );
     jPanel1Layout.setVerticalGroup(
@@ -318,7 +322,7 @@ public class LearningGUI extends javax.swing.JDialog {
     jPanel6.setLayout(jPanel6Layout);
     jPanel6Layout.setHorizontalGroup(
         jPanel6Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-        .add(0, 450, Short.MAX_VALUE)
+        .add(0, 836, Short.MAX_VALUE)
     );
     jPanel6Layout.setVerticalGroup(
         jPanel6Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
@@ -351,9 +355,10 @@ public class LearningGUI extends javax.swing.JDialog {
                 .add(jPanel3Layout.createSequentialGroup()
                     .add(AlgorithmLabel)
                     .add(40, 40, 40)
-                    .add(algorithmComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 193, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
-                .add(jScrollPane1, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, 282, Short.MAX_VALUE))
-            .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED, 36, Short.MAX_VALUE)
+                    .add(algorithmComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 369, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
+                    .add(0, 0, Short.MAX_VALUE))
+                .add(jScrollPane1))
+            .add(18, 18, 18)
             .add(optionsButton)
             .add(32, 32, 32))
     );
@@ -390,7 +395,7 @@ public class LearningGUI extends javax.swing.JDialog {
             .add(jPanel7Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
                 .add(automaticLearningRadioButton)
                 .add(InteractiveLearningRadioButton))
-            .addContainerGap(288, Short.MAX_VALUE))
+            .addContainerGap(674, Short.MAX_VALUE))
     );
     jPanel7Layout.setVerticalGroup(
         jPanel7Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
@@ -410,7 +415,7 @@ public class LearningGUI extends javax.swing.JDialog {
             .add(generalPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.TRAILING)
                 .add(org.jdesktop.layout.GroupLayout.LEADING, jPanel7, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .add(org.jdesktop.layout.GroupLayout.LEADING, jPanel1, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .add(org.jdesktop.layout.GroupLayout.LEADING, jPanel3, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, 472, Short.MAX_VALUE))
+                .add(org.jdesktop.layout.GroupLayout.LEADING, jPanel3, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, 858, Short.MAX_VALUE))
             .addContainerGap())
     );
     generalPanelLayout.setVerticalGroup(
@@ -485,7 +490,7 @@ public class LearningGUI extends javax.swing.JDialog {
                             .add(loadModelNetButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 88, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
                         .add(noModelNetRadioButton)
                         .add(fromOpenMarkovRadioButton))
-                    .addContainerGap())))
+                    .add(143, 523, Short.MAX_VALUE))))
     );
     jPanel2Layout.setVerticalGroup(
         jPanel2Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
@@ -551,9 +556,7 @@ public class LearningGUI extends javax.swing.JDialog {
                     .add(jPanel4Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
                         .add(deleteLinksModelNet)
                         .add(invertLinksModelNet)
-                        .add(jPanel4Layout.createSequentialGroup()
-                            .add(addLinkModelNet)
-                            .add(4, 4, 4)))))
+                        .add(addLinkModelNet))))
             .addContainerGap(238, Short.MAX_VALUE))
     );
     jPanel4Layout.setVerticalGroup(
@@ -604,7 +607,7 @@ public class LearningGUI extends javax.swing.JDialog {
     missingValuesPanel.setLayout(missingValuesPanelLayout);
     missingValuesPanelLayout.setHorizontalGroup(
         missingValuesPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-        .add(0, 100, Short.MAX_VALUE)
+        .add(0, 250, Short.MAX_VALUE)
     );
     missingValuesPanelLayout.setVerticalGroup(
         missingValuesPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
@@ -623,7 +626,7 @@ public class LearningGUI extends javax.swing.JDialog {
     discretizePanel.setLayout(discretizePanelLayout);
     discretizePanelLayout.setHorizontalGroup(
         discretizePanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-        .add(0, 100, Short.MAX_VALUE)
+        .add(0, 250, Short.MAX_VALUE)
     );
     discretizePanelLayout.setVerticalGroup(
         discretizePanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
@@ -661,7 +664,7 @@ public class LearningGUI extends javax.swing.JDialog {
     varSelectionPanel.setLayout(varSelectionPanelLayout);
     varSelectionPanelLayout.setHorizontalGroup(
         varSelectionPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-        .add(0, 100, Short.MAX_VALUE)
+        .add(0, 200, Short.MAX_VALUE)
     );
     varSelectionPanelLayout.setVerticalGroup(
         varSelectionPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
@@ -672,7 +675,7 @@ public class LearningGUI extends javax.swing.JDialog {
     gridBagConstraints.gridx = 0;
     gridBagConstraints.gridy = 0;
     gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
-    gridBagConstraints.insets = new java.awt.Insets(4, 0, 4, 4);
+    gridBagConstraints.insets = new java.awt.Insets(4, 0, 4, 8);
     showVariablesPanel.add(varSelectionPanel, gridBagConstraints);
 
     jScrollPane4.setViewportView(showVariablesPanel);
@@ -780,6 +783,11 @@ public class LearningGUI extends javax.swing.JDialog {
                 .add(variablesPanelLayout.createSequentialGroup()
                     .addContainerGap()
                     .add(variablesPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+                        .add(allVariablesRadioButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 140, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
+                        .add(variablesPanelLayout.createSequentialGroup()
+                            .add(selectedVariablesRadioButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 192, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
+                            .add(28, 28, 28)
+                            .add(selectDeselectCheckBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 251, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
                         .add(variablesPanelLayout.createSequentialGroup()
                             .add(variablesPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
                                 .add(jLabel8)
@@ -787,38 +795,35 @@ public class LearningGUI extends javax.swing.JDialog {
                                 .add(variablesPanelLayout.createSequentialGroup()
                                     .add(13, 13, 13)
                                     .add(jLabel3, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 102, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)))
-                            .add(6, 6, 6)
                             .add(variablesPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                                .add(org.jdesktop.layout.GroupLayout.TRAILING, variablesPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.TRAILING)
-                                    .add(discretizeComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 203, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                                    .add(org.jdesktop.layout.GroupLayout.LEADING, variablesPanelLayout.createSequentialGroup()
-                                        .add(jLabel4, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 96, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                                        .addPreferredGap(org.jdesktop.layout.LayoutStyle.UNRELATED)
-                                        .add(jLabel5, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 99, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)))
-                                .add(missingValuesComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 203, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
-                            .add(variablesPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+                                .add(variablesPanelLayout.createSequentialGroup()
+                                    .add(151, 151, 151)
+                                    .add(jLabel4, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 96, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
+                                    .add(0, 0, Short.MAX_VALUE))
+                                .add(org.jdesktop.layout.GroupLayout.TRAILING, variablesPanelLayout.createSequentialGroup()
+                                    .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .add(discretizeComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 403, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
                                 .add(variablesPanelLayout.createSequentialGroup()
                                     .add(6, 6, 6)
-                                    .add(variablesPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+                                    .add(missingValuesComboBox, 0, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                            .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
+                            .add(variablesPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+                                .add(org.jdesktop.layout.GroupLayout.TRAILING, variablesPanelLayout.createSequentialGroup()
+                                    .add(jLabel5, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 99, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
+                                    .add(108, 108, 108)
+                                    .add(jLabel9, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 121, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
+                                .add(org.jdesktop.layout.GroupLayout.TRAILING, variablesPanelLayout.createSequentialGroup()
+                                    .add(variablesPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.TRAILING, false)
+                                        .add(numIntervalsCheckBox)
                                         .add(variablesPanelLayout.createSequentialGroup()
-                                            .add(12, 12, 12)
                                             .add(jLabel10)
-                                            .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-                                            .add(numIntervalsSpinner, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 48, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
-                                        .add(org.jdesktop.layout.GroupLayout.TRAILING, numIntervalsCheckBox)))
-                                .add(variablesPanelLayout.createSequentialGroup()
-                                    .addPreferredGap(org.jdesktop.layout.LayoutStyle.UNRELATED)
-                                    .add(jLabel9, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 121, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))))
-                        .add(allVariablesRadioButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 140, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                        .add(variablesPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.TRAILING, false)
-                            .add(org.jdesktop.layout.GroupLayout.LEADING, jScrollPane4, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 471, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                            .add(org.jdesktop.layout.GroupLayout.LEADING, variablesPanelLayout.createSequentialGroup()
-                                .add(selectedVariablesRadioButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 192, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                                .add(28, 28, 28)
-                                .add(selectDeselectCheckBox, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
+                                            .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                            .add(numIntervalsSpinner, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 48, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)))
+                                    .add(22, 22, 22))))))
                 .add(org.jdesktop.layout.GroupLayout.TRAILING, variablesPanelLayout.createSequentialGroup()
                     .add(10, 10, 10)
-                    .add(modelNetVariablesRadioButton, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .add(modelNetVariablesRadioButton, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .add(org.jdesktop.layout.GroupLayout.TRAILING, jScrollPane4))
             .addContainerGap())
     );
     variablesPanelLayout.setVerticalGroup(
@@ -829,14 +834,18 @@ public class LearningGUI extends javax.swing.JDialog {
                 .add(discretizeComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
                 .add(jLabel8)
                 .add(numIntervalsCheckBox))
-            .add(4, 4, 4)
-            .add(variablesPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE)
-                .add(jLabel6)
-                .add(missingValuesComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                .add(numIntervalsSpinner, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                .add(jLabel10))
-            .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-            .add(allVariablesRadioButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
+            .add(variablesPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+                .add(variablesPanelLayout.createSequentialGroup()
+                    .add(4, 4, 4)
+                    .add(variablesPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE)
+                        .add(jLabel6)
+                        .add(missingValuesComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
+                        .add(numIntervalsSpinner, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
+                    .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
+                    .add(allVariablesRadioButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
+                .add(variablesPanelLayout.createSequentialGroup()
+                    .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
+                    .add(jLabel10)))
             .addPreferredGap(org.jdesktop.layout.LayoutStyle.UNRELATED)
             .add(modelNetVariablesRadioButton)
             .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
@@ -893,13 +902,13 @@ public class LearningGUI extends javax.swing.JDialog {
         jPanel5Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
         .add(jPanel5Layout.createSequentialGroup()
             .addContainerGap()
-            .add(learnButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 105, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
+            .add(learnButton)
             .add(14, 14, 14)
-            .add(savePreprocessButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 145, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
+            .add(savePreprocessButton)
             .addPreferredGap(org.jdesktop.layout.LayoutStyle.UNRELATED)
-            .add(resetButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 110, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
+            .add(resetButton)
             .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED, 12, Short.MAX_VALUE)
-            .add(cancelButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 80, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
+            .add(cancelButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 90, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
             .addContainerGap())
     );
     jPanel5Layout.setVerticalGroup(
@@ -921,8 +930,11 @@ public class LearningGUI extends javax.swing.JDialog {
         .add(layout.createSequentialGroup()
             .addContainerGap()
             .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                .add(generalTabbedPane, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, 497, Short.MAX_VALUE)
-                .add(jPanel5, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
+                .add(generalTabbedPane)
+                .add(layout.createSequentialGroup()
+                    .add(152, 152, 152)
+                    .add(jPanel5, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
+                    .add(0, 0, Short.MAX_VALUE)))
             .addContainerGap())
     );
     layout.setVerticalGroup(
@@ -959,9 +971,9 @@ public class LearningGUI extends javax.swing.JDialog {
         caseFileChooser.setDialogTitle( learningStringResource
                                             .getString( "Learning.OpenDatabase" ) );         
         if(caseFileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION){
-            caseFileTextPane.setText(caseFileChooser.getSelectedFile().getName());
             databaseDirectory = caseFileChooser.getSelectedFile ().getParent ();
             databasePath = caseFileChooser.getSelectedFile ().getAbsolutePath ();            
+            caseFileTextPane.setText(databasePath);
             loadCaseFile(databasePath);
         }
     }//GEN-LAST:event_loadCaseFileButtonActionPerformed
@@ -1496,9 +1508,9 @@ public class LearningGUI extends javax.swing.JDialog {
             	preprocessOptions.addItem(learningStringResource.getString("Learning.MissingValues.KeepMissing"));
             	preprocessOptions.addItem(learningStringResource.getString("Learning.MissingValues.Eliminate"));
             	preprocessOptions.setSelectedItem(0);
-            	preprocessOptions.setPreferredSize(new Dimension(125,18));
+            	preprocessOptions.setPreferredSize(new Dimension(250,18));
                 JCheckBox varSelect = new JCheckBox(var.getName());
-                varSelect.setPreferredSize(new Dimension(100,18));
+                varSelect.setPreferredSize(new Dimension(200,18));
                 varSelect.setEnabled (false);
                 boolean select = true;
                 if(modelNetVariablesRadioButton.isSelected ())
@@ -1517,7 +1529,7 @@ public class LearningGUI extends javax.swing.JDialog {
                 discretizeOptions.addItem(learningStringResource.getString("Learning.Discretize.SameFreq"));
                 discretizeOptions.addItem(learningStringResource.getString("Learning.Discretize.SameWidth"));
                 discretizeOptions.setSelectedItem(0);
-                discretizeOptions.setPreferredSize(new Dimension(105,18));
+                discretizeOptions.setPreferredSize(new Dimension(250,18));
                 discretizeOptions.addItemListener (new ItemListener()
                     {
                         @Override
