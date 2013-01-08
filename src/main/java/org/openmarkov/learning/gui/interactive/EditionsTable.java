@@ -153,8 +153,10 @@ public class EditionsTable extends javax.swing.JTable {
 		         comp.setForeground(null);
 		     }
 		     
-		     setToolTipText (value.toString ());
-	
+		     if(value != null)
+		     {
+		         setToolTipText (value.toString ());
+		     }
 		     return( comp );
 		}
 	}
