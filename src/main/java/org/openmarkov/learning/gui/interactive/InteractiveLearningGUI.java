@@ -28,6 +28,7 @@ import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.event.UndoableEditEvent;
 
+import org.junit.internal.runners.statements.RunBefores;
 import org.openmarkov.core.action.PNEdit;
 import org.openmarkov.core.action.PNUndoableEditListener;
 import org.openmarkov.core.exception.CanNotDoEditException;
@@ -352,11 +353,14 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
                                            JOptionPane.ERROR_MESSAGE);
 			e.printStackTrace();
 		} 
+    	
 	}
 	
 	public void undoableEditHappened(UndoableEditEvent event) {
-        if(!(event.getEdit() instanceof MoveNodeEdit)) 
-			updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());	
+        if(!(event.getEdit() instanceof MoveNodeEdit))
+        {
+			updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
+        }
 	}
 
 	public void undoEditHappened(UndoableEditEvent event) {
@@ -399,6 +403,8 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
         DecimalFormat twoPlaces = new DecimalFormat("0.00");
         lblScore.setText("Score: " + twoPlaces.format(learningManager.getScore()));
         btnNextPhase.setEnabled (!learningManager.isLastPhase ());
+        btnRun.setEnabled (!showableEditions.isEmpty ());
+        btnEdit.setEnabled (!showableEditions.isEmpty ());
 	}
 	
     // Variables declaration - do not modify//GEN-BEGIN:variables
