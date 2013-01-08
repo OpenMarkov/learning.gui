@@ -171,14 +171,14 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
 
         lblScore.setText(learningStringResource.getString ("Learning.Interactive.Score") + ": ");
 
-        btnRun.setText("Run");
+        btnRun.setText(learningStringResource.getString ("Learning.Interactive.Run"));
         btnRun.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnRunActionPerformed(evt);
             }
         });
 
-        btnNextPhase.setText("Next Phase");
+        btnNextPhase.setText(learningStringResource.getString ("Learning.Interactive.NextPhase"));
         btnNextPhase.setToolTipText("");
         btnNextPhase.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

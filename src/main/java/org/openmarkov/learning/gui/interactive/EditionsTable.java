@@ -148,6 +148,10 @@ public class EditionsTable extends javax.swing.JTable {
 		     {
 		         comp.setForeground(Color.red);
 		     }
+             else if(isSelected) 
+             {
+                 comp.setForeground(Color.white);
+             }
 		     else 
 		     {
 		         comp.setForeground(null);

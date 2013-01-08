@@ -43,7 +43,7 @@ public class PCOptionsGUI extends AlgorithmOptionsGUI {
     
     //Default values for Metric and alpha parameter and degree of accuracy
     private static String independenceTester = independenceTesters[0];
-    private static String degreeOfAccuracy = "0.95";
+    private static String significanceLevel = "0.05";
     private static String alphaParameter = "0.5";
             
     /** Creates new form PCOptionsGUI */
@@ -70,7 +70,7 @@ public class PCOptionsGUI extends AlgorithmOptionsGUI {
         jLabel7 = new javax.swing.JLabel();
         AceptButton = new javax.swing.JButton();
         jLabel8 = new javax.swing.JLabel();
-        accuracyDegreeText = new javax.swing.JTextField();
+        significanceLevelText = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle(learningStringResource.getString ("Learning.PC.Title"));
@@ -94,10 +94,10 @@ public class PCOptionsGUI extends AlgorithmOptionsGUI {
             }
         });
 
-        jLabel8.setText(learningStringResource.getString ("Learning.PC.AccuracyDegree")+":");
-        jLabel8.setToolTipText(learningStringResource.getString ("Learning.PC.AccuracyDegree.Tooltip"));
+        jLabel8.setText(learningStringResource.getString ("Learning.PC.SignificanceLevel")+":");
+        jLabel8.setToolTipText(learningStringResource.getString ("Learning.PC.SignificanceLevel.Tooltip"));
 
-        accuracyDegreeText.setText(degreeOfAccuracy);
+        significanceLevelText.setText(significanceLevel);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -120,7 +120,7 @@ public class PCOptionsGUI extends AlgorithmOptionsGUI {
                             .addComponent(jLabel7))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(accuracyDegreeText, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(significanceLevelText, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(alphaText, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addContainerGap(12, Short.MAX_VALUE))
         );
@@ -134,7 +134,7 @@ public class PCOptionsGUI extends AlgorithmOptionsGUI {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 15, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel8)
-                    .addComponent(accuracyDegreeText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(significanceLevelText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel7)
@@ -168,7 +168,7 @@ private void AceptButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
     
     try{
     	double alpha = Double.parseDouble(alphaText.getText());
-    	double degreeAcc = Double.parseDouble(accuracyDegreeText.getText());
+    	double degreeAcc = Double.parseDouble(significanceLevelText.getText());
     	if ((alpha < 0) || (alpha > 1) || (degreeAcc < 0) || (degreeAcc >1)){
                 JOptionPane.showMessageDialog (null,
                                                learningStringResource.getString ("Learning.PC.IncorrectParameter"),
@@ -184,7 +184,7 @@ private void AceptButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
     	return;
     }
     independenceTester = independenceTesterComboBox.getSelectedItem().toString ();
-    degreeOfAccuracy = accuracyDegreeText.getText();
+    significanceLevel = significanceLevelText.getText();
     alphaParameter = alphaText.getText();
 	this.setVisible(false);
 }//GEN-LAST:event_AceptButtonActionPerformed
@@ -196,7 +196,7 @@ private void AceptButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                + "\r\n"
                + learningStringResource.getString ("Learning.PC.AccuracyDegree")
                + ": "
-               + degreeOfAccuracy
+               + significanceLevel
                + "\r\n"
                + learningStringResource.getString ("Learning.Alpha")
                + ": "
@@ -208,7 +208,7 @@ private void AceptButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
     }
     
     public String getDegreeOfAccuracy(){
-        return degreeOfAccuracy;
+        return significanceLevel;
     }
     
     public String getAlphaParameter(){
@@ -218,7 +218,7 @@ private void AceptButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton AceptButton;
     private javax.swing.JLabel testerLabel;
-    private javax.swing.JTextField accuracyDegreeText;
+    private javax.swing.JTextField significanceLevelText;
     private javax.swing.JTextField alphaText;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
@@ -232,7 +232,7 @@ private void AceptButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
         List<Object> params = new ArrayList<Object> ();
         params.add (Double.parseDouble (alphaParameter));
         params.add (new CrossEntropyIndependenceTester ());
-        params.add (Double.parseDouble (degreeOfAccuracy));
+        params.add (Double.parseDouble (significanceLevel));
         return params;
     }
 }

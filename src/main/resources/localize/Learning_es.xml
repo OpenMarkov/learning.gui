@@ -23,9 +23,9 @@
     </Alpha>
     <UseModelNetVariables value="Usar las variables de la red modelo" />
     <PC>
-      <AccuracyDegree value="Nivel de confianza">
-        <Tooltip value="Parámetro alfa usado en el aprendizaje estructural.&#xA;El parámetro ha de pertenecer al intervalo [0, 1].&#xA;El valor de 1 corresponde a la corrección de Laplace.&#xA;El valor de 0 implica no usar ningún tipo de corrección.&#xA;" />
-      </AccuracyDegree>
+      <SignificanceLevel value="Nivel de confianza">
+        <Tooltip value="Nivel de confianza" />
+      </SignificanceLevel>
       <Title value="Algoritmo PC: Opciones" />
       <IndependenceTest>
         <Short value="Test de indep." />
@@ -40,14 +40,16 @@
       <Score value="Puntuación" />
       <DestinationNode value="Nodo destino" />
       <Undo value="Deshacer" />
-      <EditType value="Tipo edición" />
+      <EditType value="Tipo de edición" />
       <BlockEdit value="Bloquear edición" />
       <ApplyEdit value="Aplicar edición" />
+      <NextPhase value="Siguiente fase" />
       <UnblockEdit value="Desbloquear edición" />
       <OnlyPositiveEdits value="Sólo positivas" />
       <OnlyAllowedEdits value="Sólo permitidas" />
       <Redo value="Rehacer" />
       <PValue value="valor-p" />
+      <Run value="Lanzar"/>
       <ShowBlocked value="Mostrar bloqueadas" />
       <Title value="Aprendizaje interactivo" />
       <Motivation value="Motivación" />
@@ -99,6 +101,7 @@
     <NoModelNet value="No hay red modelo." />
     <Options value="Opciones" />
     <StartFromModelNet value="Arrancar aprendizaje a partir de red modelo"/>
+    <OpenDatabase value="Abrir conjunto de datos" />
   </Learning>
 </properties>
 

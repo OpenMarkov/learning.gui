@@ -19,6 +19,8 @@ package org.openmarkov.learning.gui;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.GridLayout;
+import java.awt.event.ItemEvent;
+import java.awt.event.ItemListener;
 import java.awt.geom.Point2D;
 import java.io.File;
 import java.io.IOException;
@@ -88,14 +90,13 @@ public class LearningGUI extends javax.swing.JDialog {
     
     private boolean[] isNumeric;
     
-    private String sourcePath = null;
-    private String filePath = null;
+    private static String databasePath = null;
     private String fileName = null;
     
     /**
      * Directory where the dialog box searches the files.
      */
-    private String directoryPath = System.getProperty("user.home"); 
+    private String databaseDirectory = System.getProperty("user.home"); 
     
     /**
      * Messages string resource.
@@ -160,6 +161,13 @@ public class LearningGUI extends javax.swing.JDialog {
                             getCurrentNetworkPanel() != null);
         modelNetVariablesRadioButton.setEnabled (modelNet != null);
         startFromModelNetBtn.setSelected(true);
+        
+        if(databasePath != null)
+        {
+            caseFileTextPane.setText(databasePath);
+            loadCaseFile (databasePath);
+        }
+        
         setVisible(true);
     }
     
@@ -174,7 +182,7 @@ public class LearningGUI extends javax.swing.JDialog {
     private void initComponents() {
         java.awt.GridBagConstraints gridBagConstraints;
 
-        caseFileChooser = new DBReaderFileChooser ();
+        caseFileChooser = new DBReaderFileChooser (true);
         modelNetFileChooser = new NetworkFileChooser();
         savePreprocessFileChooser = new DBWriterFileChooser ();
         modelNetButtonGroup = new javax.swing.ButtonGroup();
@@ -242,9 +250,9 @@ public class LearningGUI extends javax.swing.JDialog {
         savePreprocessButton = new javax.swing.JButton ();
         resetButton = new javax.swing.JButton ();
         
-        caseFileChooser.setCurrentDirectory (new File (directoryPath));
-        modelNetFileChooser.setCurrentDirectory (new File (directoryPath));
-        savePreprocessFileChooser.setCurrentDirectory (new File (directoryPath));
+        caseFileChooser.setCurrentDirectory (new File (databaseDirectory));
+        modelNetFileChooser.setCurrentDirectory (new File (databaseDirectory));
+        savePreprocessFileChooser.setCurrentDirectory (new File (databaseDirectory));
 
         setDefaultCloseOperation (javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle (learningStringResource.getString ("Learning.Title"));
@@ -371,7 +379,7 @@ public class LearningGUI extends javax.swing.JDialog {
 
     LearningTypeButtonGroup.add(automaticLearningRadioButton);
     automaticLearningRadioButton.setText(learningStringResource.getString("Learning.Automatic")); 
-    automaticLearningRadioButton.setSelected(true);
+    InteractiveLearningRadioButton.setSelected(true);
 
     org.jdesktop.layout.GroupLayout jPanel7Layout = new org.jdesktop.layout.GroupLayout(jPanel7);
     jPanel7.setLayout(jPanel7Layout);
@@ -689,7 +697,6 @@ public class LearningGUI extends javax.swing.JDialog {
     //discretizeComboBox.setModel(new javax.swing.DefaultComboBoxModel(Discretization.getOptions()));
     discretizeComboBox.addItem(learningStringResource.getString("Learning.DefaultOption"));
     discretizeComboBox.addItem(learningStringResource.getString("Learning.Discretize.NoDiscretize"));
-    discretizeComboBox.addItem(learningStringResource.getString("Learning.Discretize.ModelNet"));
     discretizeComboBox.addItem(learningStringResource.getString("Learning.Discretize.SameFreq"));
     discretizeComboBox.addItem(learningStringResource.getString("Learning.Discretize.SameWidth"));
     discretizeComboBox.setPreferredSize(new java.awt.Dimension(27, 20));
@@ -949,58 +956,62 @@ public class LearningGUI extends javax.swing.JDialog {
     private void loadCaseFileButtonActionPerformed(
     		java.awt.event.ActionEvent evt) {
     	//GEN-FIRST:event_loadCaseFileButtonActionPerformed
-        
+        caseFileChooser.setDialogTitle( learningStringResource
+                                            .getString( "Learning.OpenDatabase" ) );         
         if(caseFileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION){
-            caseFileTextPane.setText(caseFileChooser.getSelectedFile()
-                    .getName());
-            loadCaseFile(caseFileChooser.getSelectedFile().getAbsolutePath());
+            caseFileTextPane.setText(caseFileChooser.getSelectedFile().getName());
+            databaseDirectory = caseFileChooser.getSelectedFile ().getParent ();
+            databasePath = caseFileChooser.getSelectedFile ().getAbsolutePath ();            
+            loadCaseFile(databasePath);
         }
     }//GEN-LAST:event_loadCaseFileButtonActionPerformed
     
-    private void loadCaseFile(String path){
-        if ((path != null) && (!path.equals(""))){ 
-            CaseDatabaseReader reader = caseDbManager.getReader (FilenameUtils.getExtension (path)); 
-            if(reader == null){
-            	JOptionPane.showMessageDialog(
-    					null, learningStringResource.getString("Learning.IncorrectCaseDatabaseFileFormat"),  
-    					stringResource.getString("ErrorWindow.Title.Label"), 
-    					JOptionPane.ERROR_MESSAGE);
-                caseFileChooser.setSelectedFile(null);
-                caseFileTextPane.setText(null);
-                learnButton.setEnabled(false);
-                allVariablesRadioButton.setEnabled(false);
-                selectedVariablesRadioButton.setEnabled(false);
-                modelNetVariablesRadioButton.setEnabled(false);
-                selectDeselectCheckBox.setEnabled(false);
+    private void loadCaseFile (String path)
+    {
+        if ((path != null) && (!path.equals ("")))
+        {
+            CaseDatabaseReader reader = caseDbManager.getReader (FilenameUtils.getExtension (path));
+            if (reader == null)
+            {
+                JOptionPane.showMessageDialog (null,
+                                               learningStringResource.getString ("Learning.IncorrectCaseDatabaseFileFormat"),
+                                               stringResource.getString ("ErrorWindow.Title.Label"),
+                                               JOptionPane.ERROR_MESSAGE);
+                caseFileChooser.setSelectedFile (null);
+                caseFileTextPane.setText (null);
+                learnButton.setEnabled (false);
+                allVariablesRadioButton.setEnabled (false);
+                selectedVariablesRadioButton.setEnabled (false);
+                modelNetVariablesRadioButton.setEnabled (false);
+                selectDeselectCheckBox.setEnabled (false);
             }
-            else{
-                directoryPath = caseFileChooser.getSelectedFile().
-                        getParent();
-                sourcePath = caseFileChooser.getSelectedFile().
-                        getAbsolutePath();
-                try {
-                    //Load the database
-                    if (sourcePath != null) {
-                        database = reader.load(sourcePath);
-                        updateVariableSelectionPanel();
-                        learnButton.setEnabled(true);
-                        savePreprocessButton.setEnabled(true);
-                        numIntervalsCheckBox.setSelected(false);
-                        numIntervalsSpinner.setEnabled(false);
-                        modelNetVariablesRadioButton.setEnabled(modelNet != null);
-                        if(modelNet == null)
+            else
+            {
+                try
+                {
+                    // Load the database
+                    if (databasePath != null)
+                    {
+                        database = reader.load (databasePath);
+                        updateVariableSelectionPanel ();
+                        learnButton.setEnabled (true);
+                        savePreprocessButton.setEnabled (true);
+                        numIntervalsCheckBox.setSelected (false);
+                        numIntervalsSpinner.setEnabled (false);
+                        modelNetVariablesRadioButton.setEnabled (modelNet != null);
+                        if (modelNet == null)
                         {
-                            allVariablesRadioButton.setSelected(true);
+                            allVariablesRadioButton.setSelected (true);
                         }
                     }
-                } catch (IOException ex) {
-                    Logger.getLogger(LearningGUI.class.getName()).log
-                            (Level.SEVERE, null, ex);
-                }                 
+                }
+                catch (IOException ex)
+                {
+                    Logger.getLogger (LearningGUI.class.getName ()).log (Level.SEVERE, null, ex);
+                }
             }
         }
-        else
-            learnButton.setEnabled(false);
+        else learnButton.setEnabled (false);
     }
 
     private void loadModelNetButtonActionPerformed(
@@ -1008,7 +1019,7 @@ public class LearningGUI extends javax.swing.JDialog {
     	//GEN-FIRST:event_loadModelNetButtonActionPerformed
         if(fromFileRadioButton.isSelected()){
         	
-        	filePath = requestNetworkFileToOpen();
+        	String modelNetFilePath = requestNetworkFileToOpen();
         	
             if(fileName != null){
                 if(!isSupportedNetFormat(fileName)){
@@ -1026,7 +1037,7 @@ public class LearningGUI extends javax.swing.JDialog {
                 else{
                 	try{
                 		modelNetTextPane.setText(fileName);
-                		modelNet = NetsIO.openNetworkFile(filePath).getProbNet ();
+                		modelNet = NetsIO.openNetworkFile(modelNetFilePath).getProbNet ();
                 		modelNetSelected ();
                 	} catch (Exception e){
                         JOptionPane.showMessageDialog (null,
@@ -1058,7 +1069,6 @@ public class LearningGUI extends javax.swing.JDialog {
 		if(modelNetFileChooser.showOpenDialog(this.parent) == JFileChooser.APPROVE_OPTION)
 		{
 		    filePath = modelNetFileChooser.getSelectedFile().getAbsolutePath();
-		    directoryPath = modelNetFileChooser.getSelectedFile().getParent();
 		    fileName = modelNetFileChooser.getSelectedFile().getName();
 		}
 
@@ -1080,7 +1090,7 @@ public class LearningGUI extends javax.swing.JDialog {
             if (discretizeComboBox.getSelectedIndex () >= 0) 
             {
                 variableDiscretizeComboBox.setSelectedItem ((isNumeric[i])?selected:0);
-                variableDiscretizeComboBox.setEnabled (isNumeric[i]);
+                variableDiscretizeComboBox.setEnabled (isNumeric[i] && discretizeComboBox.getSelectedIndex () == 0);
             }
             ++i;
         }
@@ -1089,6 +1099,7 @@ public class LearningGUI extends javax.swing.JDialog {
     private void savePreprocessButtonActionPerformed (java.awt.event.ActionEvent evt)
     {
         // GEN-FIRST:event_savePreprocessButtonActionPerformed
+        savePreprocessFileChooser.setDialogTitle (learningStringResource.getString( "Learning.SaveDatabase" ));
         if (savePreprocessFileChooser.showSaveDialog (this) == JFileChooser.APPROVE_OPTION)
         {
             String path = savePreprocessFileChooser.getSelectedFile ().getAbsolutePath ();
@@ -1104,7 +1115,7 @@ public class LearningGUI extends javax.swing.JDialog {
                 }
                 else
                 {
-                    directoryPath = savePreprocessFileChooser.getSelectedFile ().getParent ();
+                    databaseDirectory = savePreprocessFileChooser.getSelectedFile ().getParent ();
                     try
                     {
                         CaseDatabase preprocessedDb = MissingValues.process (database,
@@ -1182,7 +1193,7 @@ public class LearningGUI extends javax.swing.JDialog {
     private void learnButtonActionPerformed (java.awt.event.ActionEvent evt)
     {// GEN-FIRST:event_learnButtonActionPerformed
         ModelNetUse modelNetUse = null;
-        if ((sourcePath == null) || (sourcePath.equals ("")))
+        if ((databasePath == null) || (databasePath.equals ("")))
         {
             JOptionPane.showMessageDialog (null,
                                            learningStringResource.getString ("Learning.MustLoadACaseDatabase"),
@@ -1285,8 +1296,8 @@ public class LearningGUI extends javax.swing.JDialog {
      * It avoids repeating names of other opened networks in OpenMarkov.
      */
     private void setProperName(ProbNet probNet){
-    	String name = sourcePath.substring(sourcePath.lastIndexOf('\\') + 1,
-                sourcePath.lastIndexOf('.')) + learningStringResource.getString("Learning.NetSuffix"); 
+    	String name = databasePath.substring(databasePath.lastIndexOf('\\') + 1,
+                databasePath.lastIndexOf('.')) + learningStringResource.getString("Learning.NetSuffix"); 
     	probNet.setName(name);
     }
     
@@ -1334,7 +1345,7 @@ public class LearningGUI extends javax.swing.JDialog {
         }//GEN-LAST:event_numIntervalsSpinnerStateChanged
 
         private void resetButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_resetButtonActionPerformed
-            sourcePath = null;
+            databasePath = null;
             modelNet = null;
             caseFileTextPane.setText(null);
             modelNetTextPane.setText(null);
@@ -1389,7 +1400,8 @@ public class LearningGUI extends javax.swing.JDialog {
             
             updateVariableSelectionPanel ();
             
-            discretizeComboBox.setSelectedIndex (Discretization.Option.MODEL_NET.ordinal () + 1);
+            discretizeComboBox.addItem(learningStringResource.getString("Learning.Discretize.ModelNet"));
+            discretizeComboBox.setSelectedItem (learningStringResource.getString("Learning.Discretize.ModelNet"));
         }
 
         
@@ -1498,18 +1510,36 @@ public class LearningGUI extends javax.swing.JDialog {
                         DefaultComboBoxModel(Discretization.getOptions()));*/
                 JComboBox<String> discretizeOptions = new JComboBox<String>(new javax.swing.DefaultComboBoxModel<String>());
                 discretizeOptions.addItem(learningStringResource.getString("Learning.Discretize.NoDiscretize"));
-                discretizeOptions.addItem(learningStringResource.getString("Learning.Discretize.ModelNet"));
+                if(modelNet != null)
+                {
+                    discretizeOptions.addItem(learningStringResource.getString("Learning.Discretize.ModelNet"));
+                }
                 discretizeOptions.addItem(learningStringResource.getString("Learning.Discretize.SameFreq"));
                 discretizeOptions.addItem(learningStringResource.getString("Learning.Discretize.SameWidth"));
                 discretizeOptions.setSelectedItem(0);
                 discretizeOptions.setPreferredSize(new Dimension(105,18));
+                discretizeOptions.addItemListener (new ItemListener()
+                    {
+                        @Override
+                        public void itemStateChanged (ItemEvent arg0)
+                        {
+                            int i = 0;
+                            for(Component comboBox : discretizePanel.getComponents ())
+                            {
+                                if(comboBox.equals (arg0.getSource ()))
+                                {
+                                    numIntervalsPanel.getComponent (i).setEnabled (isNumeric[i]
+                                                                                           && ((JComboBox<String>) comboBox).getSelectedIndex () > 0
+                                                                                           && !numIntervalsCheckBox.isSelected ());
+                                }
+                                ++i;
+                            }
+                        }
+                    });
                 JSpinner numIntervals = new JSpinner(new SpinnerNumberModel(2, 2, 20, 1));
                 numIntervals.setPreferredSize(new Dimension(95,18));
                 isNumeric[i] = Discretization.isNumeric (var);
-                if(!isNumeric[i]){
-                    discretizeOptions.setEnabled(false);
-                    numIntervals.setEnabled(false);
-                }
+                discretizeOptions.setEnabled(isNumeric[i] && discretizeComboBox.getSelectedIndex () == 0);
                 /* If there is a model net and the variable is in the model net
                  * and is discretized, then the default option should be 'As in model'*/
                if (modelNet != null) {
@@ -1522,6 +1552,7 @@ public class LearningGUI extends javax.swing.JDialog {
     				} catch (ProbNodeNotFoundException e) {
     				}
                 }
+               numIntervals.setEnabled(isNumeric[i] && discretizeOptions.getSelectedIndex () > 1);
                 
                 varSelectionPanel.add(varSelect);
                 missingValuesPanel.add(preprocessOptions);
@@ -1722,3 +1753,4 @@ public class LearningGUI extends javax.swing.JDialog {
     // End of variables declaration//GEN-END:variables
     
 }
+
