@@ -35,21 +35,23 @@
       <IndependenceTest value="Test de independencia" />
     </PC>
     <Interactive>
-      <SourceNode value="Nodo origen " />
       <BlockedEdits value="Ediciones bloqueadas" />
       <Score value="Puntuación" />
-      <DestinationNode value="Nodo destino" />
       <Undo value="Deshacer" />
-      <EditType value="Tipo de edición" />
+      <EditDescription value="Descripción de la edición" />
       <BlockEdit value="Bloquear edición" />
       <ApplyEdit value="Aplicar edición" />
-      <NextPhase value="Siguiente fase" />
+      <NextPhase value="Completar fase">
+        <ToolTip value="Ejecuta el algoritmo hasta el final de la fase actual"/>
+      </NextPhase>
       <UnblockEdit value="Desbloquear edición" />
       <OnlyPositiveEdits value="Sólo positivas" />
       <OnlyAllowedEdits value="Sólo permitidas" />
       <Redo value="Rehacer" />
       <PValue value="valor-p" />
-      <Run value="Lanzar"/>
+      <Run value="Finalizar">
+        <ToolTip value="Lanza la ejecución del algoritmo desde el estado actual"/>
+      </Run>
       <ShowBlocked value="Mostrar bloqueadas" />
       <Title value="Aprendizaje interactivo" />
       <Motivation value="Motivación" />

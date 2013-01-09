@@ -28,7 +28,6 @@ import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.event.UndoableEditEvent;
 
-import org.junit.internal.runners.statements.RunBefores;
 import org.openmarkov.core.action.PNEdit;
 import org.openmarkov.core.action.PNUndoableEditListener;
 import org.openmarkov.core.exception.CanNotDoEditException;
@@ -72,7 +71,6 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
                                   - this.getSize ().width,
                           140 + parent.getLocationOnScreen ().y);
         this.blockedEditsGUI = new BlockedEditsGUI(this, false);
-        this.btnNextPhase.setEnabled (!this.learningManager.isLastPhase ());
     	
     }
 
@@ -171,6 +169,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
         });
 
         lblScore.setText(learningStringResource.getString ("Learning.Interactive.Score") + ": ");
+        lblScore.setVisible (false);
 
         btnRun.setText(learningStringResource.getString ("Learning.Interactive.Run"));
         btnRun.addActionListener(new java.awt.event.ActionListener() {
@@ -178,6 +177,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
                 btnRunActionPerformed(evt);
             }
         });
+        btnRun.setToolTipText (learningStringResource.getString ("Learning.Interactive.Run.ToolTip"));
 
         btnNextPhase.setText(learningStringResource.getString ("Learning.Interactive.NextPhase"));
         btnNextPhase.setToolTipText("");
@@ -186,6 +186,8 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
                 btnNextPhaseActionPerformed(evt);
             }
         });
+        
+        btnNextPhase.setToolTipText (learningStringResource.getString ("Learning.Interactive.NextPhase.ToolTip"));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -194,14 +196,14 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 366, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 500, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(btnEdit)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(btnUndo)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(btnRedo)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(btnNextPhase)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(btnRun)))
@@ -310,7 +312,6 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
         {
     		learningManager.getLearnedNet ().getPNESupport ().removeUndoableEditListener (this);
 	    	learningManager.goToNextPhase ();
-	        btnNextPhase.setEnabled (!learningManager.isLastPhase ());
 	        updateEditionsTable (onlyAllowed, onlyPositive, learningManager.getBlockedEdits ());
 	        learningManager.getLearnedNet ().getPNESupport ().addUndoableEditListener (this);
         }
@@ -402,7 +403,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
         
         DecimalFormat twoPlaces = new DecimalFormat("0.00");
         lblScore.setText("Score: " + twoPlaces.format(learningManager.getScore()));
-        btnNextPhase.setEnabled (!learningManager.isLastPhase ());
+        btnNextPhase.setEnabled (!showableEditions.isEmpty ());
         btnRun.setEnabled (!showableEditions.isEmpty ());
         btnEdit.setEnabled (!showableEditions.isEmpty ());
 	}

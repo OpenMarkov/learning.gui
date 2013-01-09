@@ -35,7 +35,6 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.table.JTableHeader;
 import javax.swing.table.TableColumnModel;
 
-import org.openmarkov.core.action.BaseLinkEdit;
 import org.openmarkov.core.action.PNEdit;
 import org.openmarkov.core.gui.localize.StringResource;
 import org.openmarkov.core.gui.localize.StringResourceLoader;
@@ -68,9 +67,7 @@ public class EditionsTable extends javax.swing.JTable {
                 StringResourceLoader.getUniqueInstance().getBundle("Learning");
 		
 
-		tableModel = new EditionsTableModel(new String[] { learningStringResource.getString ("Learning.Interactive.EditType"), 
-		                                                   learningStringResource.getString ("Learning.Interactive.SourceNode"),
-		                                                   learningStringResource.getString ("Learning.Interactive.DestinationNode"),
+		tableModel = new EditionsTableModel(new String[] { learningStringResource.getString ("Learning.Interactive.EditDescription"), 
 		                                                   learningStringResource.getString ("Learning.Interactive.Motivation"),});
 
 		this.getSelectionModel().setSelectionMode(
@@ -81,6 +78,8 @@ public class EditionsTable extends javax.swing.JTable {
 		this.addMouseListener(rowListener);
 		this.setModel(tableModel);
 		this.setDefaultRenderer(Object.class, new EditionsTableRenderer());
+		this.getColumnModel ().getColumn (0).setPreferredWidth (250);
+        setAutoResizeMode (AUTO_RESIZE_LAST_COLUMN);
 	}
 
 	public void fill(List<LearningEditProposal> edits)
@@ -169,29 +168,19 @@ public class EditionsTable extends javax.swing.JTable {
     private class EditionsTableRow implements Comparable{
 		
 		private PNEdit edit;
-		private String node1, node2, operation;
+		private String description;
 		private boolean isAllowed;
 		private LearningEditMotivation motivation;
 		public EditionsTableRow(LearningEditProposal editAndScore)
 		{
 			this.edit = editAndScore.getEdition();
-			if(BaseLinkEdit.class.isAssignableFrom (this.edit.getClass ()))
-			{
-			    BaseLinkEdit baseLinkEdit = (BaseLinkEdit)this.edit;
-    			this.node1 = baseLinkEdit.getVariable1().getName();
-    			this.node2 = baseLinkEdit.getVariable2().getName(); 
-    			this.operation = baseLinkEdit.getOperationName();
-			}else
-			{
-			    this.operation = this.edit.toString ();
-			}
+		    this.description = this.edit.toString ();
 			this.isAllowed = editAndScore.isAllowed();
 			this.motivation = editAndScore.getMotivation ();
 		}
 		
 		public Object[] toArray() {
-			return new Object[] {this.operation, this.node1, this.node2, 
-					this.motivation};
+			return new Object[] {this.description, this.motivation};
 		}
 
 		@SuppressWarnings("unused")
@@ -211,15 +200,9 @@ public class EditionsTable extends javax.swing.JTable {
             	switch(sortColumn)
             	{
 	            	case 0:
-	                	comparison = operation.compareTo(row.operation);
+	                	comparison = description.compareTo(row.description);
 	                	break;
 	            	case 1:
-	                	comparison = node1.compareTo(row.node1);
-	                	break;
-	            	case 2:
-	                	comparison = node2.compareTo(row.node2);
-	                	break;
-	            	case 3:
 	            	    comparison = motivation.compareTo (row.motivation);
 	                	break;
             	}

@@ -35,21 +35,23 @@
       <IndependenceTest value="Independence test" />
     </PC>
     <Interactive>
-      <SourceNode value="Source node " />
       <BlockedEdits value="Blocked edits" />
       <Score value="Score" />
-      <DestinationNode value="Dest. node" />
       <Undo value="Undo" />
-      <EditType value="Edit type" />
+      <EditDescription value="Edit description" />
       <BlockEdit value="Block edit" />
       <ApplyEdit value="Apply edit" />
       <UnblockEdit value="Unblock edit" />
-      <NextPhase value="Next phase" />
+      <NextPhase value="Complete phase">
+        <ToolTip value="Runs the algorithm until the end of the current phase"/>
+      </NextPhase>
       <OnlyPositiveEdits value="Only positive edits" />
       <OnlyAllowedEdits value="Only allowed edits" />
       <Redo value="Redo" />
       <PValue value="p-value" />
-      <Run value="Run"/>
+      <Run value="Finish">
+        <ToolTip value="Launches the algorithm from the current state"/>
+      </Run>
       <ShowBlocked value="Show blocked" />
       <Title value="Interactive learning" />
       <Motivation value="Motivation" />

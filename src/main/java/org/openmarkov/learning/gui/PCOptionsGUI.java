@@ -194,7 +194,7 @@ private void AceptButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                + ": "
                + independenceTesterComboBox.getSelectedItem()
                + "\r\n"
-               + learningStringResource.getString ("Learning.PC.AccuracyDegree")
+               + learningStringResource.getString ("Learning.PC.SignificanceLevel")
                + ": "
                + significanceLevel
                + "\r\n"
