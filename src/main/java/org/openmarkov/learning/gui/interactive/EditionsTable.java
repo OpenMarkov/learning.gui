@@ -52,7 +52,7 @@ public class EditionsTable extends javax.swing.JTable {
 	public static final boolean DESCENDING = true;
 
 	private boolean sortStatus = DESCENDING;
-	private int sortColumn = 3;
+	private int sortColumn = 1;
 	private List<EditionsTableRow> rows;
 	private List<EditSelectionListener> listeners;	
 	private EditionsTableModel tableModel;
