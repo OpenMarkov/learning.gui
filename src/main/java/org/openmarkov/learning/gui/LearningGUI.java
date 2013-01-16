@@ -182,7 +182,7 @@ public class LearningGUI extends javax.swing.JDialog {
     private void initComponents() {
         java.awt.GridBagConstraints gridBagConstraints;
 
-        caseFileChooser = new DBReaderFileChooser (true);
+        databaseFileChooser = new DBReaderFileChooser (true);
         modelNetFileChooser = new NetworkFileChooser();
         savePreprocessFileChooser = new DBWriterFileChooser ();
         modelNetButtonGroup = new javax.swing.ButtonGroup();
@@ -250,10 +250,6 @@ public class LearningGUI extends javax.swing.JDialog {
         savePreprocessButton = new javax.swing.JButton ();
         resetButton = new javax.swing.JButton ();
         
-        caseFileChooser.setCurrentDirectory (new File (databaseDirectory));
-        modelNetFileChooser.setCurrentDirectory (new File (databaseDirectory));
-        savePreprocessFileChooser.setCurrentDirectory (new File (databaseDirectory));
-
         setDefaultCloseOperation (javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle (learningStringResource.getString ("Learning.Title"));
         jPanel1.setBorder (javax.swing.BorderFactory.createTitledBorder (learningStringResource.getString ("Learning.CaseFile")));
@@ -960,11 +956,11 @@ public class LearningGUI extends javax.swing.JDialog {
     private void loadCaseFileButtonActionPerformed(
     		java.awt.event.ActionEvent evt) {
     	//GEN-FIRST:event_loadCaseFileButtonActionPerformed
-        caseFileChooser.setDialogTitle( learningStringResource
+        databaseFileChooser.setDialogTitle( learningStringResource
                                             .getString( "Learning.OpenDatabase" ) );         
-        if(caseFileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION){
-            databaseDirectory = caseFileChooser.getSelectedFile ().getParent ();
-            databasePath = caseFileChooser.getSelectedFile ().getAbsolutePath ();            
+        if(databaseFileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION){
+            databaseDirectory = databaseFileChooser.getSelectedFile ().getParent ();
+            databasePath = databaseFileChooser.getSelectedFile ().getAbsolutePath ();            
             caseFileTextPane.setText(databasePath);
             loadCaseFile(databasePath);
         }
@@ -981,7 +977,7 @@ public class LearningGUI extends javax.swing.JDialog {
                                                learningStringResource.getString ("Learning.IncorrectCaseDatabaseFileFormat"),
                                                stringResource.getString ("ErrorWindow.Title.Label"),
                                                JOptionPane.ERROR_MESSAGE);
-                caseFileChooser.setSelectedFile (null);
+                databaseFileChooser.setSelectedFile (null);
                 caseFileTextPane.setText (null);
                 learnButton.setEnabled (false);
                 allVariablesRadioButton.setEnabled (false);
@@ -1063,13 +1059,7 @@ public class LearningGUI extends javax.swing.JDialog {
 	private String requestNetworkFileToOpen() {
 
 	    String filePath = null;
-		modelNetFileChooser.setDialogTitle( stringResource
-			.getString( "OpenNetwork.Title.Label" ) ); 
-		File currentDirectory =
-			new File( OpenMarkovPreferences.get(
-				OpenMarkovPreferences.LAST_OPEN_DIRECTORY,
-				OpenMarkovPreferences.OPENMARKOV_DIRECTORIES, "." ) ); 
-		modelNetFileChooser.setCurrentDirectory( currentDirectory );
+		modelNetFileChooser.setDialogTitle( stringResource.getString( "OpenNetwork.Title.Label" ) ); 
 		if(modelNetFileChooser.showOpenDialog(this.parent) == JFileChooser.APPROVE_OPTION)
 		{
 		    filePath = modelNetFileChooser.getSelectedFile().getAbsolutePath();
@@ -1696,7 +1686,7 @@ public class LearningGUI extends javax.swing.JDialog {
     private static javax.swing.JRadioButton allVariablesRadioButton;
     private javax.swing.JRadioButton automaticLearningRadioButton;
     private static javax.swing.JButton cancelButton;
-    private static javax.swing.JFileChooser caseFileChooser;
+    private static javax.swing.JFileChooser databaseFileChooser;
     private static javax.swing.JTextPane caseFileTextPane;
     private static javax.swing.JCheckBox deleteLinksModelNet;
     private static javax.swing.JComboBox<String> discretizeComboBox;

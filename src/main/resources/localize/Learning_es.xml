@@ -3,8 +3,8 @@
   <Learning>
     <Ok value="Aceptar" />
     <Discretize>
-      <SameWidth value="Igual anchura" />
-      <SameFreq value="Igual frecuencia" />
+      <SameWidth value="Intervalos de igual anchura" />
+      <SameFreq value="Intervalos de igual frecuencia" />
       <NoDiscretize value="No discretizar" />
       <ModelNet value="Según red modelo" />
     </Discretize>
