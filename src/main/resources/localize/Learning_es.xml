@@ -97,7 +97,9 @@
     <ModelNetUse value="Uso de la red modelo" />
     <UseSelectedVariables value="Usar las variables seleccionadas" />
     <ModelNet value="Red modelo" />
-    <Error value="Error en el aprendizaje" />
+    <Error value="Error en el aprendizaje">
+        <LatentVariables value="El algoritmo seleccionado no es capaz de aprender con variables latentes, por favor escoja otro algoritmo o otra red modelo. Esta es la lista de variables latentes" />
+    </Error>
     <NetSuffix value="_learned" />
     <Discretize value="Discretizar:" />
     <NoModelNet value="No hay red modelo." />

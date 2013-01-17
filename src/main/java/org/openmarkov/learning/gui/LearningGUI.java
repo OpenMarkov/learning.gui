@@ -22,7 +22,6 @@ import java.awt.GridLayout;
 import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
 import java.awt.geom.Point2D;
-import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -45,7 +44,6 @@ import javax.swing.UnsupportedLookAndFeelException;
 
 import org.apache.commons.io.FilenameUtils;
 import org.openmarkov.core.exception.ProbNodeNotFoundException;
-import org.openmarkov.core.gui.configuration.OpenMarkovPreferences;
 import org.openmarkov.core.gui.dialog.io.DBReaderFileChooser;
 import org.openmarkov.core.gui.dialog.io.DBWriterFileChooser;
 import org.openmarkov.core.gui.dialog.io.NetsIO;
@@ -67,6 +65,7 @@ import org.openmarkov.core.model.network.ProbNode;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.VariableType;
 import org.openmarkov.learning.core.LearningManager;
+import org.openmarkov.learning.core.exception.LatentVariablesException;
 import org.openmarkov.learning.core.preprocess.Discretization;
 import org.openmarkov.learning.core.preprocess.FilterDatabase;
 import org.openmarkov.learning.core.preprocess.MissingValues;
@@ -1064,6 +1063,10 @@ public class LearningGUI extends javax.swing.JDialog {
 		{
 		    filePath = modelNetFileChooser.getSelectedFile().getAbsolutePath();
 		    fileName = modelNetFileChooser.getSelectedFile().getName();
+		}else
+		{
+		    filePath = null;
+		    fileName = null;
 		}
 
 		return filePath;
@@ -1237,9 +1240,10 @@ public class LearningGUI extends javax.swing.JDialog {
             {
                 // Initialize learningManager
                 LearningManager learningManager = new LearningManager (discretizedDB,
-                                                                       (String) algorithmComboBox.getSelectedItem (),
+                                                                       algorithmComboBox.getSelectedItem ().toString (),
                                                                        optionsGUI.getParameters (),
                                                                        modelNet, modelNetUse);
+                
                 if (automaticLearningRadioButton.isSelected ())
                 {
                     /* Get current time */
@@ -1274,6 +1278,13 @@ public class LearningGUI extends javax.swing.JDialog {
                 NetworkPanel networkPanel = MainPanel.getUniqueInstance ().getMainPanelListenerAssistant ().createNewFrame (probNet);
                 probNet.getPNESupport ().addUndoableEditListener (networkPanel);
                 this.setVisible (false);
+            }
+            catch (LatentVariablesException e1)
+            {
+                JOptionPane.showMessageDialog (null,
+                                               learningStringResource.getString ("Learning.Error.LatentVariables") + " :" + e1.getLatentVariables (),
+                                               stringResource.getString ("ErrorWindow.Title.Label"),
+                                               JOptionPane.ERROR_MESSAGE);
             }
             catch (Exception e)
             {
@@ -1364,6 +1375,8 @@ public class LearningGUI extends javax.swing.JDialog {
                     modelNet = MainPanel.getUniqueInstance().
                             getMainPanelListenerAssistant().
                             getCurrentNetworkPanel().getProbNet();
+                    modelNetTextPane.setText(null);
+                    loadModelNetButton.setEnabled(false);
                     modelNetSelected();
             } catch (Exception e){
                 noModelNetRadioButton.setSelected(true);
@@ -1381,8 +1394,6 @@ public class LearningGUI extends javax.swing.JDialog {
             deleteLinksModelNet.setEnabled(true);
             invertLinksModelNet.setEnabled(true);
             modelNetVariablesRadioButton.setSelected(true);
-            modelNetTextPane.setText(null);
-            loadModelNetButton.setEnabled(false);
             justNodePositionsBtn.setEnabled(true);
             startFromModelNetBtn.setEnabled(true);
             addLinkModelNet.setEnabled(true);
