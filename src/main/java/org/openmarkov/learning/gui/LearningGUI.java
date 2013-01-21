@@ -960,7 +960,7 @@ public class LearningGUI extends javax.swing.JDialog {
         if(databaseFileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION){
             databaseDirectory = databaseFileChooser.getSelectedFile ().getParent ();
             databasePath = databaseFileChooser.getSelectedFile ().getAbsolutePath ();            
-            caseFileTextPane.setText(databasePath);
+            caseFileTextPane.setText(databaseFileChooser.getSelectedFile().getName());
             loadCaseFile(databasePath);
         }
     }//GEN-LAST:event_loadCaseFileButtonActionPerformed
