@@ -90,6 +90,7 @@ public class LearningGUI extends javax.swing.JDialog {
     private boolean[] isNumeric;
     
     private static String databasePath = null;
+    private static String databaseName = null;
     private String fileName = null;
     
     /**
@@ -163,7 +164,7 @@ public class LearningGUI extends javax.swing.JDialog {
         
         if(databasePath != null)
         {
-            caseFileTextPane.setText(databasePath);
+            caseFileTextPane.setText(databaseName);
             loadCaseFile (databasePath);
         }
         
@@ -959,8 +960,9 @@ public class LearningGUI extends javax.swing.JDialog {
                                             .getString( "Learning.OpenDatabase" ) );         
         if(databaseFileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION){
             databaseDirectory = databaseFileChooser.getSelectedFile ().getParent ();
-            databasePath = databaseFileChooser.getSelectedFile ().getAbsolutePath ();            
-            caseFileTextPane.setText(databaseFileChooser.getSelectedFile().getName());
+            databasePath = databaseFileChooser.getSelectedFile ().getAbsolutePath (); 
+            databaseName = databaseFileChooser.getSelectedFile().getName();
+            caseFileTextPane.setText(databaseName);
             loadCaseFile(databasePath);
         }
     }//GEN-LAST:event_loadCaseFileButtonActionPerformed
@@ -1351,6 +1353,7 @@ public class LearningGUI extends javax.swing.JDialog {
 
         private void resetButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_resetButtonActionPerformed
             databasePath = null;
+            databaseName = null;
             modelNet = null;
             caseFileTextPane.setText(null);
             modelNetTextPane.setText(null);
