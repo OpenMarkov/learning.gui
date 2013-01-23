@@ -1269,7 +1269,7 @@ public class LearningGUI extends javax.swing.JDialog {
                                                                                                 this.parent,
                                                                                                 false,
                                                                                                 learningManager);
-                    if(modelNetUse == null || !modelNetUse.isOnlyUseNodePositions ())
+                    if(modelNetUse == null)
                     {
                         placeNodesInCircle (learningManager.getLearnedNet ());
                     }
