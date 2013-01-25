@@ -15,7 +15,7 @@
     </MissingValues>
     <Open value="Abrir" />
     <Algorithm value="Algoritmo" />
-    <ModelNetUseOnlyPositions value="Usar sólo las posiciones de los nodos" />
+    <ModelNetUseOnlyPositions value="Usar las posiciones de los nodos" />
     <AllowLinkRemoval value="Permitir borrar enlaces" />
     <Alpha>
       <Error value="Ha de introducir un valor numérico entre 0 y 1 para el parámetro alfa.&quot;" />

@@ -160,7 +160,6 @@ public class LearningGUI extends javax.swing.JDialog {
                             getMainPanelListenerAssistant().
                             getCurrentNetworkPanel() != null);
         modelNetVariablesRadioButton.setEnabled (modelNet != null);
-        startFromModelNetBtn.setSelected(true);
         
         if(databasePath != null)
         {
@@ -188,7 +187,6 @@ public class LearningGUI extends javax.swing.JDialog {
         modelNetButtonGroup = new javax.swing.ButtonGroup();
         variablesButtonGroup = new javax.swing.ButtonGroup();
         LearningTypeButtonGroup = new javax.swing.ButtonGroup();
-        modelNetUseBG = new javax.swing.ButtonGroup();
         generalTabbedPane = new javax.swing.JTabbedPane();
         generalPanel = new javax.swing.JPanel();
         jPanel1 = new javax.swing.JPanel();
@@ -219,8 +217,8 @@ public class LearningGUI extends javax.swing.JDialog {
         addLinkModelNet = new javax.swing.JCheckBox();
         deleteLinksModelNet = new javax.swing.JCheckBox();
         invertLinksModelNet = new javax.swing.JCheckBox();
-        justNodePositionsBtn = new javax.swing.JRadioButton();
-        startFromModelNetBtn = new javax.swing.JRadioButton();
+        useNodePositionsCheckBox = new javax.swing.JCheckBox();
+        startFromModelNetCheckBox = new javax.swing.JCheckBox();
         variablesPanel = new javax.swing.JPanel();
         jScrollPane4 = new javax.swing.JScrollPane();
         showVariablesPanel = new javax.swing.JPanel();
@@ -513,25 +511,17 @@ public class LearningGUI extends javax.swing.JDialog {
     invertLinksModelNet.setText(learningStringResource.getString("Learning.AllowLinkInversion")); 
     invertLinksModelNet.setEnabled(false);
 
-    justNodePositionsBtn.setText(learningStringResource.getString("Learning.ModelNetUseOnlyPositions"));
-    justNodePositionsBtn.setEnabled(false);
-    justNodePositionsBtn.addActionListener(new java.awt.event.ActionListener() {
-        public void actionPerformed(java.awt.event.ActionEvent evt) {
-            justNodePositionsBtnActionPerformed(evt);
-        }
-    });    
-    modelNetUseBG.add (justNodePositionsBtn);
+    useNodePositionsCheckBox.setText(learningStringResource.getString("Learning.ModelNetUseOnlyPositions"));
+    useNodePositionsCheckBox.setEnabled(false);  
 
-    startFromModelNetBtn.setText(learningStringResource.getString("Learning.StartFromModelNet"));
-    startFromModelNetBtn.setEnabled(false);
-    startFromModelNetBtn.addActionListener(new java.awt.event.ActionListener() {
+    startFromModelNetCheckBox.setText(learningStringResource.getString("Learning.StartFromModelNet"));
+    startFromModelNetCheckBox.setEnabled(false);
+    startFromModelNetCheckBox.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
-            startFromModelNetBtnActionPerformed(evt);
+            startFromModelNetCheckBoxActionPerformed(evt);
         }
     });    
-    modelNetUseBG.add (startFromModelNetBtn);
     
-
     org.jdesktop.layout.GroupLayout jPanel4Layout = new org.jdesktop.layout.GroupLayout(jPanel4);
     jPanel4.setLayout(jPanel4Layout);
     jPanel4Layout.setHorizontalGroup(
@@ -541,8 +531,8 @@ public class LearningGUI extends javax.swing.JDialog {
                 .add(jPanel4Layout.createSequentialGroup()
                     .add(19, 19, 19)
                     .add(jPanel4Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                        .add(justNodePositionsBtn)
-                        .add(startFromModelNetBtn, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 244, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)))
+                        .add(useNodePositionsCheckBox)
+                        .add(startFromModelNetCheckBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 244, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)))
                 .add(jPanel4Layout.createSequentialGroup()
                     .add(59, 59, 59)
                     .add(jPanel4Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
@@ -554,9 +544,9 @@ public class LearningGUI extends javax.swing.JDialog {
     jPanel4Layout.setVerticalGroup(
         jPanel4Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
         .add(jPanel4Layout.createSequentialGroup()
-            .add(justNodePositionsBtn)
+            .add(useNodePositionsCheckBox)
             .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-            .add(startFromModelNetBtn)
+            .add(startFromModelNetCheckBox)
             .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
             .add(addLinkModelNet)
             .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
@@ -1037,8 +1027,8 @@ public class LearningGUI extends javax.swing.JDialog {
                 }
                 else{
                 	try{
-                		modelNetTextPane.setText(fileName);
                 		modelNet = NetsIO.openNetworkFile(modelNetFilePath).getProbNet ();
+                		modelNetTextPane.setText(fileName);
                 		modelNetSelected ();
                 	} catch (Exception e){
                         JOptionPane.showMessageDialog (null,
@@ -1233,7 +1223,8 @@ public class LearningGUI extends javax.swing.JDialog {
         {
             if (modelNet != null)
             {
-                modelNetUse = new ModelNetUse (true, justNodePositionsBtn.isSelected (),
+                modelNetUse = new ModelNetUse (true, useNodePositionsCheckBox.isSelected (),
+                							   startFromModelNetCheckBox.isSelected(),
                                                addLinkModelNet.isSelected (),
                                                deleteLinksModelNet.isSelected (),
                                                invertLinksModelNet.isSelected ());
@@ -1269,7 +1260,7 @@ public class LearningGUI extends javax.swing.JDialog {
                                                                                                 this.parent,
                                                                                                 false,
                                                                                                 learningManager);
-                    if(modelNetUse == null)
+                    if( (modelNetUse == null) || (!modelNetUse.isUseNodePositions()) )
                     {
                         placeNodesInCircle (learningManager.getLearnedNet ());
                     }
@@ -1329,19 +1320,23 @@ public class LearningGUI extends javax.swing.JDialog {
                 }
             }
     }//GEN-LAST:event_numIntervalsCheckBoxActionPerformed
-
-    private void justNodePositionsBtnActionPerformed (java.awt.event.ActionEvent evt)
-    {
-        addLinkModelNet.setEnabled(false);
-        deleteLinksModelNet.setEnabled(false);
-        invertLinksModelNet.setEnabled(false);        
-    }    
     
-    private void startFromModelNetBtnActionPerformed (java.awt.event.ActionEvent evt)
+    private void startFromModelNetCheckBoxActionPerformed (java.awt.event.ActionEvent evt)
     {
-        addLinkModelNet.setEnabled(true);
-        deleteLinksModelNet.setEnabled(true);
-        invertLinksModelNet.setEnabled(true);        
+    	if ( startFromModelNetCheckBox.isSelected() )
+    	{
+	        addLinkModelNet.setEnabled(true);
+	        addLinkModelNet.setSelected(true);
+	        deleteLinksModelNet.setEnabled(true);
+	        invertLinksModelNet.setEnabled(true);
+    	}
+    	else
+    	{
+    		addLinkModelNet.setEnabled(false);
+	        addLinkModelNet.setSelected(false);
+	        deleteLinksModelNet.setEnabled(false);
+	        invertLinksModelNet.setEnabled(false);
+    	}
     }       
         private void numIntervalsSpinnerStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_numIntervalsSpinnerStateChanged
             Integer selected = (Integer) numIntervalsSpinner.getValue();
@@ -1365,8 +1360,13 @@ public class LearningGUI extends javax.swing.JDialog {
             modelNet = null;
             modelNetTextPane.setText(null);
             loadModelNetButton.setEnabled(false);
-            justNodePositionsBtn.setEnabled(false);
-            startFromModelNetBtn.setEnabled(false);
+            useNodePositionsCheckBox.setSelected(false);
+            useNodePositionsCheckBox.setEnabled(false);
+            startFromModelNetCheckBox.setEnabled(false);
+            startFromModelNetCheckBox.setSelected(false);
+            addLinkModelNet.setSelected(false);
+            deleteLinksModelNet.setSelected(false);
+            invertLinksModelNet.setSelected(false);
             addLinkModelNet.setEnabled(false);
             deleteLinksModelNet.setEnabled(false);
             invertLinksModelNet.setEnabled(false); 
@@ -1393,18 +1393,10 @@ public class LearningGUI extends javax.swing.JDialog {
 
         private void modelNetSelected()
         {
-            addLinkModelNet.setEnabled(true);
-            deleteLinksModelNet.setEnabled(true);
-            invertLinksModelNet.setEnabled(true);
             modelNetVariablesRadioButton.setSelected(true);
-            justNodePositionsBtn.setEnabled(true);
-            startFromModelNetBtn.setEnabled(true);
-            addLinkModelNet.setEnabled(true);
-            deleteLinksModelNet.setEnabled(true);
-            invertLinksModelNet.setEnabled(true);
-            addLinkModelNet.setSelected(true);
-            deleteLinksModelNet.setSelected(true);
-            invertLinksModelNet.setSelected(true);
+            useNodePositionsCheckBox.setEnabled(true);
+            useNodePositionsCheckBox.setSelected(true);
+            startFromModelNetCheckBox.setEnabled(true);
             
             updateVariableSelectionPanel ();
             
@@ -1415,6 +1407,20 @@ public class LearningGUI extends javax.swing.JDialog {
         
         private void fromFileRadioButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fromFileRadioButtonActionPerformed
             loadModelNetButton.setEnabled(true);
+            modelNet = null;
+            modelNetTextPane.setText(null);
+            useNodePositionsCheckBox.setSelected(false);
+            useNodePositionsCheckBox.setEnabled(false);
+            startFromModelNetCheckBox.setEnabled(false);
+            startFromModelNetCheckBox.setSelected(false);
+            addLinkModelNet.setSelected(false);
+            deleteLinksModelNet.setSelected(false);
+            invertLinksModelNet.setSelected(false);
+            addLinkModelNet.setEnabled(false);
+            deleteLinksModelNet.setEnabled(false);
+            invertLinksModelNet.setEnabled(false); 
+            allVariablesRadioButton.setSelected(true);
+            
         }//GEN-LAST:event_fromFileRadioButtonActionPerformed
 
         private void allVariablesRadioButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_allVariablesRadioButtonActionPerformed
@@ -1730,7 +1736,7 @@ public class LearningGUI extends javax.swing.JDialog {
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JScrollPane jScrollPane4;
-    private javax.swing.JRadioButton justNodePositionsBtn;
+    private javax.swing.JCheckBox useNodePositionsCheckBox;
     private static javax.swing.JButton learnButton;
     private javax.swing.JButton loadCaseFileButton;
     private static javax.swing.JButton loadModelNetButton;
@@ -1740,7 +1746,6 @@ public class LearningGUI extends javax.swing.JDialog {
     private static NetworkFileChooser modelNetFileChooser;
     private javax.swing.JPanel modelNetPanel;
     private static javax.swing.JTextPane modelNetTextPane;
-    private javax.swing.ButtonGroup modelNetUseBG;
     private static javax.swing.JRadioButton modelNetVariablesRadioButton;
     private static javax.swing.JRadioButton noModelNetRadioButton;
     private static javax.swing.JCheckBox numIntervalsCheckBox;
@@ -1754,7 +1759,7 @@ public class LearningGUI extends javax.swing.JDialog {
     private static javax.swing.JCheckBox selectDeselectCheckBox;
     private static javax.swing.JRadioButton selectedVariablesRadioButton;
     private javax.swing.JPanel showVariablesPanel;
-    private javax.swing.JRadioButton startFromModelNetBtn;
+    private javax.swing.JCheckBox startFromModelNetCheckBox;
     private static javax.swing.JPanel varSelectionPanel;
     private javax.swing.ButtonGroup variablesButtonGroup;
     private javax.swing.JPanel variablesPanel;
