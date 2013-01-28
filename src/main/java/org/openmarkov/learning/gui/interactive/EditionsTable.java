@@ -36,8 +36,7 @@ import javax.swing.table.JTableHeader;
 import javax.swing.table.TableColumnModel;
 
 import org.openmarkov.core.action.PNEdit;
-import org.openmarkov.core.gui.localize.StringResource;
-import org.openmarkov.core.gui.localize.StringResourceLoader;
+import org.openmarkov.core.gui.localize.StringDatabase;
 import org.openmarkov.learning.core.editionsgenerator.LearningEditMotivation;
 import org.openmarkov.learning.core.editionsgenerator.LearningEditProposal;
 
@@ -56,19 +55,16 @@ public class EditionsTable extends javax.swing.JTable {
 	private List<EditionsTableRow> rows;
 	private List<EditSelectionListener> listeners;	
 	private EditionsTableModel tableModel;
-    private StringResource learningStringResource;
 	
 
 	/** Creates new EditionsTable */
 	public EditionsTable() {
 		super();
 		listeners = new ArrayList<EditSelectionListener>();
-        learningStringResource = 
-                StringResourceLoader.getUniqueInstance().getBundle("Learning");
 		
 
-		tableModel = new EditionsTableModel(new String[] { learningStringResource.getString ("Learning.Interactive.EditDescription"), 
-		                                                   learningStringResource.getString ("Learning.Interactive.Motivation"),});
+		tableModel = new EditionsTableModel(new String[] { StringDatabase.getUniqueInstance ().getString ("Learning.Interactive.EditDescription"), 
+		                                                   StringDatabase.getUniqueInstance ().getString ("Learning.Interactive.Motivation"),});
 
 		this.getSelectionModel().setSelectionMode(
 				ListSelectionModel.SINGLE_SELECTION);

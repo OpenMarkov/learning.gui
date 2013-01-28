@@ -37,8 +37,7 @@ import org.openmarkov.core.exception.NonProjectablePotentialException;
 import org.openmarkov.core.exception.NormalizeNullVectorException;
 import org.openmarkov.core.exception.WrongCriterionException;
 import org.openmarkov.core.gui.action.MoveNodeEdit;
-import org.openmarkov.core.gui.localize.StringResource;
-import org.openmarkov.core.gui.localize.StringResourceLoader;
+import org.openmarkov.core.gui.localize.StringDatabase;
 import org.openmarkov.core.model.network.type.BayesianNetworkType;
 import org.openmarkov.learning.core.LearningManager;
 import org.openmarkov.learning.core.editionsgenerator.LearningEditProposal;
@@ -62,8 +61,6 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
         this.learningManager.getLearnedNet().getPNESupport().addUndoableEditListener(this);
         editionsTable = new EditionsTable();
         editionsTable.addEditSelectionListener(this);
-        stringResource = StringResourceLoader.getUniqueInstance ().getBundleMessages ();
-        learningStringResource = StringResourceLoader.getUniqueInstance ().getBundle ("Learning");
         initComponents();
         jScrollPane1.setViewportView(editionsTable);
 		updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());	
@@ -97,7 +94,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
         btnNextPhase = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setTitle(learningStringResource.getString ("Learning.Interactive.Title"));
+        setTitle(stringDatabase.getString ("Learning.Interactive.Title"));
         setResizable(true);
         setMinimumSize(new Dimension(650, 200));
         addWindowListener(new java.awt.event.WindowAdapter() {
@@ -106,14 +103,14 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
             }
         });
 
-        btnEdit.setText(learningStringResource.getString ("Learning.Interactive.ApplyEdit"));
+        btnEdit.setText(stringDatabase.getString ("Learning.Interactive.ApplyEdit"));
         btnEdit.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnEditActionPerformed(evt);
             }
         });
 
-        btnUndo.setText(learningStringResource.getString ("Learning.Interactive.Undo"));
+        btnUndo.setText(stringDatabase.getString ("Learning.Interactive.Undo"));
         btnUndo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnUndoActionPerformed(evt);
@@ -121,7 +118,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
         });
 
         chkOnlyAllowedEdits.setSelected(true);
-        chkOnlyAllowedEdits.setText(learningStringResource.getString ("Learning.Interactive.OnlyAllowedEdits"));
+        chkOnlyAllowedEdits.setText(stringDatabase.getString ("Learning.Interactive.OnlyAllowedEdits"));
         chkOnlyAllowedEdits.addChangeListener(new javax.swing.event.ChangeListener() {
             public void stateChanged(javax.swing.event.ChangeEvent evt) {
                 chkOnlyAllowedEditsStateChanged(evt);
@@ -129,7 +126,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
         });
 
         chkOnlyPositiveEdits.setSelected(true);
-        chkOnlyPositiveEdits.setText(learningStringResource.getString ("Learning.Interactive.OnlyPositiveEdits"));
+        chkOnlyPositiveEdits.setText(stringDatabase.getString ("Learning.Interactive.OnlyPositiveEdits"));
         chkOnlyPositiveEdits.addChangeListener(new javax.swing.event.ChangeListener() {
             public void stateChanged(javax.swing.event.ChangeEvent evt) {
                 chkOnlyPositiveEditsStateChanged(evt);
@@ -149,39 +146,39 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
         ));
         jScrollPane1.setViewportView(jTable1);
 
-        btnRedo.setText(learningStringResource.getString ("Learning.Interactive.Redo"));
+        btnRedo.setText(stringDatabase.getString ("Learning.Interactive.Redo"));
         btnRedo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnRedoActionPerformed(evt);
             }
         });
 
-        btnBlockEdit.setText(learningStringResource.getString ("Learning.Interactive.BlockEdit"));
+        btnBlockEdit.setText(stringDatabase.getString ("Learning.Interactive.BlockEdit"));
         btnBlockEdit.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnBlockEditActionPerformed(evt);
             }
         });
 
-        btnShowBlocked.setText(learningStringResource.getString ("Learning.Interactive.ShowBlocked"));
+        btnShowBlocked.setText(stringDatabase.getString ("Learning.Interactive.ShowBlocked"));
         btnShowBlocked.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnShowBlockedActionPerformed(evt);
             }
         });
 
-        lblScore.setText(learningStringResource.getString ("Learning.Interactive.Score") + ": ");
+        lblScore.setText(stringDatabase.getString ("Learning.Interactive.Score") + ": ");
         lblScore.setVisible (false);
 
-        btnRun.setText(learningStringResource.getString ("Learning.Interactive.Run"));
+        btnRun.setText(stringDatabase.getString ("Learning.Interactive.Run"));
         btnRun.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnRunActionPerformed(evt);
             }
         });
-        btnRun.setToolTipText (learningStringResource.getString ("Learning.Interactive.Run.ToolTip"));
+        btnRun.setToolTipText (stringDatabase.getString ("Learning.Interactive.Run.ToolTip"));
 
-        btnNextPhase.setText(learningStringResource.getString ("Learning.Interactive.NextPhase"));
+        btnNextPhase.setText(stringDatabase.getString ("Learning.Interactive.NextPhase"));
         btnNextPhase.setToolTipText("");
         btnNextPhase.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -189,7 +186,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
             }
         });
         
-        btnNextPhase.setToolTipText (learningStringResource.getString ("Learning.Interactive.NextPhase.ToolTip"));
+        btnNextPhase.setToolTipText (stringDatabase.getString ("Learning.Interactive.NextPhase.ToolTip"));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -303,9 +300,9 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
         catch (NormalizeNullVectorException e)
         {
             JOptionPane.showMessageDialog (null,
-                                           learningStringResource.getString ("Learning.Error")
+                                           stringDatabase.getString ("Learning.Error")
                                                    + ":" + e.getMessage (),
-                                           stringResource.getString ("ErrorWindow.Title.Label"),
+                                                   stringDatabase.getString ("ErrorWindow.Title.Label"),
                                            JOptionPane.ERROR_MESSAGE);
             e.printStackTrace();
         }
@@ -322,9 +319,9 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
         catch (NormalizeNullVectorException e)
         {
             JOptionPane.showMessageDialog (null,
-                                           learningStringResource.getString ("Learning.Error")
+                                           stringDatabase.getString ("Learning.Error")
                                                    + ":" + e.getMessage (),
-                                           stringResource.getString ("ErrorWindow.Title.Label"),
+                                                   stringDatabase.getString ("ErrorWindow.Title.Label"),
                                            JOptionPane.ERROR_MESSAGE);
             e.printStackTrace();
         }
@@ -352,9 +349,9 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
     		
 		} catch (Exception e) {
             JOptionPane.showMessageDialog (null,
-                                           learningStringResource.getString ("Learning.Error")
+                                           stringDatabase.getString ("Learning.Error")
                                                    + ":" + e.getMessage (),
-                                           stringResource.getString ("ErrorWindow.Title.Label"),
+                                                   stringDatabase.getString ("ErrorWindow.Title.Label"),
                                            JOptionPane.ERROR_MESSAGE);
 			e.printStackTrace();
 		} 
@@ -427,11 +424,12 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
     private javax.swing.JLabel lblScore;
     // End of variables declaration//GEN-END:variables
 
-    private StringResource stringResource;
-    private StringResource learningStringResource;
     private EditionsTable editionsTable;
 	private LearningManager learningManager;
 	private boolean onlyAllowed = true, onlyPositive = true;
     private BlockedEditsGUI blockedEditsGUI;
-	    
+    /**
+     * String database 
+     */
+    protected StringDatabase stringDatabase = StringDatabase.getUniqueInstance ();	    
 }

@@ -49,8 +49,7 @@ import org.openmarkov.core.gui.dialog.io.DBWriterFileChooser;
 import org.openmarkov.core.gui.dialog.io.NetsIO;
 import org.openmarkov.core.gui.dialog.io.NetworkFileChooser;
 import org.openmarkov.core.gui.loader.element.OpenMarkovLogoIcon;
-import org.openmarkov.core.gui.localize.StringResource;
-import org.openmarkov.core.gui.localize.StringResourceLoader;
+import org.openmarkov.core.gui.localize.StringDatabase;
 import org.openmarkov.core.gui.plugin.ToolPlugin;
 import org.openmarkov.core.gui.window.MainPanel;
 import org.openmarkov.core.gui.window.edition.NetworkPanel;
@@ -93,16 +92,6 @@ public class LearningGUI extends javax.swing.JDialog {
     private static String databaseName = null;
     private String fileName = null;
     
-    /**
-     * Directory where the dialog box searches the files.
-     */
-    private String databaseDirectory = System.getProperty("user.home"); 
-    
-    /**
-     * Messages string resource.
-     */
-    private StringResource stringResource;
-    private StringResource learningStringResource;
     
     private JFrame parent;
     
@@ -110,7 +99,11 @@ public class LearningGUI extends javax.swing.JDialog {
     private CaseDatabaseManager caseDbManager;
     
     private AlgorithmOptionsGUI optionsGUI;
-    
+
+    /**
+     * String database 
+     */
+    protected StringDatabase stringDatabase = StringDatabase.getUniqueInstance ();    
     /**
      * 
      * Constructor for LearningGUI.
@@ -120,10 +113,6 @@ public class LearningGUI extends javax.swing.JDialog {
     	
     	super(parent,true);
     	this.parent = parent;
-    	
-    	stringResource = 
-    		StringResourceLoader.getUniqueInstance().getBundleMessages();
-    	learningStringResource = StringResourceLoader.getUniqueInstance().getBundle("Learning");
     	
     	algorithmConfigurationManager = new AlgorithmConfigurationManager (parent);
     	caseDbManager = new CaseDatabaseManager ();
@@ -249,12 +238,12 @@ public class LearningGUI extends javax.swing.JDialog {
         resetButton = new javax.swing.JButton ();
         
         setDefaultCloseOperation (javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setTitle (learningStringResource.getString ("Learning.Title"));
-        jPanel1.setBorder (javax.swing.BorderFactory.createTitledBorder (learningStringResource.getString ("Learning.CaseFile")));
+        setTitle (stringDatabase.getString ("Learning.Title"));
+        jPanel1.setBorder (javax.swing.BorderFactory.createTitledBorder (stringDatabase.getString ("Learning.CaseFile")));
         caseFileTextPane.setEditable (false);
         caseFileTextPane.setEnabled (false);
         jScrollPane2.setViewportView (caseFileTextPane);
-        loadCaseFileButton.setText (learningStringResource.getString ("Learning.Open"));
+        loadCaseFileButton.setText (stringDatabase.getString ("Learning.Open"));
         loadCaseFileButton.addActionListener (new java.awt.event.ActionListener ()
             {
                 public void actionPerformed (java.awt.event.ActionEvent evt)
@@ -263,7 +252,7 @@ public class LearningGUI extends javax.swing.JDialog {
                 }
             });
 
-    jLabel1.setText(learningStringResource.getString ("Learning.CaseFile")); 
+    jLabel1.setText(stringDatabase.getString ("Learning.CaseFile")); 
 
     org.jdesktop.layout.GroupLayout jPanel1Layout = new org.jdesktop.layout.GroupLayout(jPanel1);
     jPanel1.setLayout(jPanel1Layout);
@@ -291,10 +280,10 @@ public class LearningGUI extends javax.swing.JDialog {
             .addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
     );
 
-    jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(learningStringResource.getString("Learning.Algorithm"))); 
+    jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(stringDatabase.getString("Learning.Algorithm"))); 
     jPanel3.setPreferredSize(new java.awt.Dimension(600, 203));
 
-    AlgorithmLabel.setText(learningStringResource.getString("Learning.Algorithm")); 
+    AlgorithmLabel.setText(stringDatabase.getString("Learning.Algorithm")); 
 
     algorithmComboBox.setModel(new javax.swing.DefaultComboBoxModel(LearningManager.getAlgorithmNames().toArray ()));
     algorithmComboBox.addActionListener(new java.awt.event.ActionListener() {
@@ -325,7 +314,7 @@ public class LearningGUI extends javax.swing.JDialog {
     //optionsTextArea.setText(HillClimbingOptionsGUI.getUniqueInstance(parent).getDescription());
     jScrollPane1.setViewportView(optionsTextArea);
 
-    optionsButton.setText(learningStringResource.getString("Learning.Options")); 
+    optionsButton.setText(stringDatabase.getString("Learning.Options")); 
     optionsButton.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
             optionsButtonActionPerformed(evt);
@@ -367,13 +356,13 @@ public class LearningGUI extends javax.swing.JDialog {
             .addContainerGap())
     );
 
-    jPanel7.setBorder(javax.swing.BorderFactory.createTitledBorder(learningStringResource.getString("Learning.LearningType"))); 
+    jPanel7.setBorder(javax.swing.BorderFactory.createTitledBorder(stringDatabase.getString("Learning.LearningType"))); 
 
     LearningTypeButtonGroup.add(InteractiveLearningRadioButton);
-    InteractiveLearningRadioButton.setText(learningStringResource.getString("Learning.Interactive")); 
+    InteractiveLearningRadioButton.setText(stringDatabase.getString("Learning.Interactive")); 
 
     LearningTypeButtonGroup.add(automaticLearningRadioButton);
-    automaticLearningRadioButton.setText(learningStringResource.getString("Learning.Automatic")); 
+    automaticLearningRadioButton.setText(stringDatabase.getString("Learning.Automatic")); 
     InteractiveLearningRadioButton.setSelected(true);
 
     org.jdesktop.layout.GroupLayout jPanel7Layout = new org.jdesktop.layout.GroupLayout(jPanel7);
@@ -420,26 +409,26 @@ public class LearningGUI extends javax.swing.JDialog {
             .add(50, 50, 50))
     );
 
-    generalTabbedPane.addTab(learningStringResource.getString("Learning.General"), generalPanel); 
+    generalTabbedPane.addTab(stringDatabase.getString("Learning.General"), generalPanel); 
 
-    jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(learningStringResource.getString("Learning.ChooseModelNet"))); 
+    jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(stringDatabase.getString("Learning.ChooseModelNet"))); 
 
     noModelNetRadioButton.setSelected(true);
-    noModelNetRadioButton.setText(learningStringResource.getString("Learning.DontUseModelNet")); 
+    noModelNetRadioButton.setText(stringDatabase.getString("Learning.DontUseModelNet")); 
     noModelNetRadioButton.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
             noModelNetRadioButtonActionPerformed(evt);
         }
     });
 
-    fromFileRadioButton.setText(learningStringResource.getString("Learning.LoadModelNetFromFile")); 
+    fromFileRadioButton.setText(stringDatabase.getString("Learning.LoadModelNetFromFile")); 
     fromFileRadioButton.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
             fromFileRadioButtonActionPerformed(evt);
         }
     });
 
-    fromOpenMarkovRadioButton.setText(learningStringResource.getString("Learning.TakeOpenModelNet")); 
+    fromOpenMarkovRadioButton.setText(stringDatabase.getString("Learning.TakeOpenModelNet")); 
     fromOpenMarkovRadioButton.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
             fromOpenMarkovRadioButtonActionPerformed(evt);
@@ -450,9 +439,9 @@ public class LearningGUI extends javax.swing.JDialog {
     modelNetTextPane.setEnabled(false);
     jScrollPane3.setViewportView(modelNetTextPane);
 
-    jLabel2.setText(learningStringResource.getString("Learning.ModelNet")+":"); 
+    jLabel2.setText(stringDatabase.getString("Learning.ModelNet")+":"); 
 
-    loadModelNetButton.setText(learningStringResource.getString("Learning.Open")); 
+    loadModelNetButton.setText(stringDatabase.getString("Learning.Open")); 
     loadModelNetButton.setEnabled(false);
     loadModelNetButton.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -500,21 +489,21 @@ public class LearningGUI extends javax.swing.JDialog {
             .addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
     );
 
-    jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder(learningStringResource.getString("Learning.ModelNetUse"))); 
+    jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder(stringDatabase.getString("Learning.ModelNetUse"))); 
 
-    addLinkModelNet.setText(learningStringResource.getString("Learning.AllowLinkAddition")); 
+    addLinkModelNet.setText(stringDatabase.getString("Learning.AllowLinkAddition")); 
     addLinkModelNet.setEnabled(false);
 
-    deleteLinksModelNet.setText(learningStringResource.getString("Learning.AllowLinkRemoval")); 
+    deleteLinksModelNet.setText(stringDatabase.getString("Learning.AllowLinkRemoval")); 
     deleteLinksModelNet.setEnabled(false);
 
-    invertLinksModelNet.setText(learningStringResource.getString("Learning.AllowLinkInversion")); 
+    invertLinksModelNet.setText(stringDatabase.getString("Learning.AllowLinkInversion")); 
     invertLinksModelNet.setEnabled(false);
 
-    useNodePositionsCheckBox.setText(learningStringResource.getString("Learning.ModelNetUseOnlyPositions"));
+    useNodePositionsCheckBox.setText(stringDatabase.getString("Learning.ModelNetUseOnlyPositions"));
     useNodePositionsCheckBox.setEnabled(false);  
 
-    startFromModelNetCheckBox.setText(learningStringResource.getString("Learning.StartFromModelNet"));
+    startFromModelNetCheckBox.setText(stringDatabase.getString("Learning.StartFromModelNet"));
     startFromModelNetCheckBox.setEnabled(false);
     startFromModelNetCheckBox.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -522,6 +511,7 @@ public class LearningGUI extends javax.swing.JDialog {
         }
     });    
     
+
     org.jdesktop.layout.GroupLayout jPanel4Layout = new org.jdesktop.layout.GroupLayout(jPanel4);
     jPanel4.setLayout(jPanel4Layout);
     jPanel4Layout.setHorizontalGroup(
@@ -579,7 +569,7 @@ public class LearningGUI extends javax.swing.JDialog {
             .add(16, 16, 16))
     );
 
-    generalTabbedPane.addTab(learningStringResource.getString("Learning.ModelNet"), modelNetPanel); 
+    generalTabbedPane.addTab(stringDatabase.getString("Learning.ModelNet"), modelNetPanel); 
 
     jScrollPane4.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
 
@@ -663,9 +653,9 @@ public class LearningGUI extends javax.swing.JDialog {
     jScrollPane4.setViewportView(showVariablesPanel);
 
     //ausentValuesComboBox.setModel(new javax.swing.DefaultComboBoxModel(AbsentValues.getOptions()));
-    missingValuesComboBox.addItem(learningStringResource.getString("Learning.DefaultOption"));
-    missingValuesComboBox.addItem(learningStringResource.getString("Learning.MissingValues.KeepMissing"));
-    missingValuesComboBox.addItem(learningStringResource.getString("Learning.MissingValues.Eliminate"));
+    missingValuesComboBox.addItem(stringDatabase.getString("Learning.DefaultOption"));
+    missingValuesComboBox.addItem(stringDatabase.getString("Learning.MissingValues.KeepMissing"));
+    missingValuesComboBox.addItem(stringDatabase.getString("Learning.MissingValues.Eliminate"));
     //ausentValuesComboBox.insertItemAt(AbsentValues.defaultOption, 0);
     missingValuesComboBox.setSelectedItem(0);
     missingValuesComboBox.setPreferredSize(new java.awt.Dimension(27, 20));
@@ -675,15 +665,15 @@ public class LearningGUI extends javax.swing.JDialog {
         }
     });
 
-    jLabel6.setText(learningStringResource.getString("Learning.TreatAbsentValues")); 
+    jLabel6.setText(stringDatabase.getString("Learning.TreatAbsentValues")); 
 
-    jLabel8.setText(learningStringResource.getString("Learning.Discretize")); 
+    jLabel8.setText(stringDatabase.getString("Learning.Discretize")); 
 
     //discretizeComboBox.setModel(new javax.swing.DefaultComboBoxModel(Discretization.getOptions()));
-    discretizeComboBox.addItem(learningStringResource.getString("Learning.DefaultOption"));
-    discretizeComboBox.addItem(learningStringResource.getString("Learning.Discretize.NoDiscretize"));
-    discretizeComboBox.addItem(learningStringResource.getString("Learning.Discretize.SameFreq"));
-    discretizeComboBox.addItem(learningStringResource.getString("Learning.Discretize.SameWidth"));
+    discretizeComboBox.addItem(stringDatabase.getString("Learning.DefaultOption"));
+    discretizeComboBox.addItem(stringDatabase.getString("Learning.Discretize.NoDiscretize"));
+    discretizeComboBox.addItem(stringDatabase.getString("Learning.Discretize.SameFreq"));
+    discretizeComboBox.addItem(stringDatabase.getString("Learning.Discretize.SameWidth"));
     discretizeComboBox.setPreferredSize(new java.awt.Dimension(27, 20));
     discretizeComboBox.setSelectedItem(0);
     discretizeComboBox.addActionListener(new java.awt.event.ActionListener() {
@@ -692,15 +682,15 @@ public class LearningGUI extends javax.swing.JDialog {
         }
     });
 
-    jLabel3.setText(learningStringResource.getString("Learning.Preprocessing")); 
+    jLabel3.setText(stringDatabase.getString("Learning.Preprocessing")); 
 
-    jLabel4.setText(learningStringResource.getString("Learning.AbsentValues"));   
+    jLabel4.setText(stringDatabase.getString("Learning.AbsentValues"));   
     jLabel4.setHorizontalAlignment(JLabel.CENTER);
 
-    jLabel5.setText(learningStringResource.getString("Learning.Discretization")); 
+    jLabel5.setText(stringDatabase.getString("Learning.Discretization")); 
     jLabel5.setHorizontalAlignment(JLabel.CENTER);
 
-    jLabel9.setText(learningStringResource.getString("Learning.IntervalCount"));
+    jLabel9.setText(stringDatabase.getString("Learning.IntervalCount"));
     jLabel9.setHorizontalAlignment(JLabel.CENTER);
 
     numIntervalsSpinner.setEnabled(false);
@@ -710,9 +700,9 @@ public class LearningGUI extends javax.swing.JDialog {
         }
     });
 
-    jLabel10.setText(learningStringResource.getString("Learning.Intervals")); 
+    jLabel10.setText(stringDatabase.getString("Learning.Intervals")); 
 
-    numIntervalsCheckBox.setText(learningStringResource.getString("Learning.SameIntervalNumber")); 
+    numIntervalsCheckBox.setText(stringDatabase.getString("Learning.SameIntervalNumber")); 
     numIntervalsCheckBox.setContentAreaFilled(false);
     numIntervalsCheckBox.setMargin(new java.awt.Insets(2, 2, 2, 0));
     numIntervalsCheckBox.addActionListener(new java.awt.event.ActionListener() {
@@ -722,7 +712,7 @@ public class LearningGUI extends javax.swing.JDialog {
     });
 
     allVariablesRadioButton.setSelected(true);
-    allVariablesRadioButton.setText(learningStringResource.getString("Learning.UseAllVariables")); 
+    allVariablesRadioButton.setText(stringDatabase.getString("Learning.UseAllVariables")); 
     allVariablesRadioButton.setEnabled(false);
     allVariablesRadioButton.setPreferredSize(new java.awt.Dimension(93, 20));
     allVariablesRadioButton.addActionListener(new java.awt.event.ActionListener() {
@@ -731,7 +721,7 @@ public class LearningGUI extends javax.swing.JDialog {
         }
     });
 
-    selectedVariablesRadioButton.setText(learningStringResource.getString("Learning.UseSelectedVariables")); 
+    selectedVariablesRadioButton.setText(stringDatabase.getString("Learning.UseSelectedVariables")); 
     selectedVariablesRadioButton.setEnabled(false);
     selectedVariablesRadioButton.setPreferredSize(new java.awt.Dimension(93, 20));
     selectedVariablesRadioButton.addActionListener(new java.awt.event.ActionListener() {
@@ -740,7 +730,7 @@ public class LearningGUI extends javax.swing.JDialog {
         }
     });
 
-    modelNetVariablesRadioButton.setText(learningStringResource.getString("Learning.UseModelNetVariables")); 
+    modelNetVariablesRadioButton.setText(stringDatabase.getString("Learning.UseModelNetVariables")); 
     modelNetVariablesRadioButton.setEnabled(false);
     modelNetVariablesRadioButton.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -748,7 +738,7 @@ public class LearningGUI extends javax.swing.JDialog {
         }
     });
 
-    selectDeselectCheckBox.setText(learningStringResource.getString("Learning.SelectAllVariables")); 
+    selectDeselectCheckBox.setText(stringDatabase.getString("Learning.SelectAllVariables")); 
     selectDeselectCheckBox.setEnabled(false);
     selectDeselectCheckBox.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -843,9 +833,9 @@ public class LearningGUI extends javax.swing.JDialog {
             .add(52, 52, 52))
     );
 
-    generalTabbedPane.addTab("   "+learningStringResource.getString("Learning.Preprocessing")+ "   ", variablesPanel); 
+    generalTabbedPane.addTab("   "+stringDatabase.getString("Learning.Preprocessing")+ "   ", variablesPanel); 
 
-    learnButton.setText(learningStringResource.getString("Learning.LearnNet")); 
+    learnButton.setText(stringDatabase.getString("Learning.LearnNet")); 
     learnButton.setEnabled(false);
     learnButton.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -853,7 +843,7 @@ public class LearningGUI extends javax.swing.JDialog {
         }
     });
 
-    cancelButton.setText(learningStringResource.getString("Learning.Cancel")); 
+    cancelButton.setText(stringDatabase.getString("Learning.Cancel")); 
     cancelButton.setPreferredSize(new java.awt.Dimension(99, 23));
     cancelButton.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -861,7 +851,7 @@ public class LearningGUI extends javax.swing.JDialog {
         }
     });
 
-    savePreprocessButton.setText(learningStringResource.getString("Learning.SaveDatabase")); 
+    savePreprocessButton.setText(stringDatabase.getString("Learning.SaveDatabase")); 
     savePreprocessButton.setEnabled(false);
     savePreprocessButton.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -869,7 +859,7 @@ public class LearningGUI extends javax.swing.JDialog {
         }
     });
 
-    resetButton.setText(learningStringResource.getString("Learning.InitialValues")); 
+    resetButton.setText(stringDatabase.getString("Learning.InitialValues")); 
     resetButton.addActionListener(new java.awt.event.ActionListener() {
         public void actionPerformed(java.awt.event.ActionEvent evt) {
             resetButtonActionPerformed(evt);
@@ -946,10 +936,9 @@ public class LearningGUI extends javax.swing.JDialog {
     private void loadCaseFileButtonActionPerformed(
     		java.awt.event.ActionEvent evt) {
     	//GEN-FIRST:event_loadCaseFileButtonActionPerformed
-        databaseFileChooser.setDialogTitle( learningStringResource
+        databaseFileChooser.setDialogTitle( stringDatabase
                                             .getString( "Learning.OpenDatabase" ) );         
         if(databaseFileChooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION){
-            databaseDirectory = databaseFileChooser.getSelectedFile ().getParent ();
             databasePath = databaseFileChooser.getSelectedFile ().getAbsolutePath (); 
             databaseName = databaseFileChooser.getSelectedFile().getName();
             caseFileTextPane.setText(databaseName);
@@ -965,8 +954,8 @@ public class LearningGUI extends javax.swing.JDialog {
             if (reader == null)
             {
                 JOptionPane.showMessageDialog (null,
-                                               learningStringResource.getString ("Learning.IncorrectCaseDatabaseFileFormat"),
-                                               stringResource.getString ("ErrorWindow.Title.Label"),
+                                               stringDatabase.getString ("Learning.IncorrectCaseDatabaseFileFormat"),
+                                               stringDatabase.getString ("ErrorWindow.Title.Label"),
                                                JOptionPane.ERROR_MESSAGE);
                 databaseFileChooser.setSelectedFile (null);
                 caseFileTextPane.setText (null);
@@ -1015,8 +1004,8 @@ public class LearningGUI extends javax.swing.JDialog {
             if(fileName != null){
                 if(!isSupportedNetFormat(fileName)){
                     JOptionPane.showMessageDialog (null,
-                                                   learningStringResource.getString ("Learning.IncorrectFileFormat"),
-                                                   stringResource.getString ("ErrorWindow.Title.Label"),
+                                                   stringDatabase.getString ("Learning.IncorrectFileFormat"),
+                                                   stringDatabase.getString ("ErrorWindow.Title.Label"),
                                                    JOptionPane.ERROR_MESSAGE);
                     modelNetFileChooser.setSelectedFile(null);
                     modelNetTextPane.setText(null);
@@ -1027,13 +1016,13 @@ public class LearningGUI extends javax.swing.JDialog {
                 }
                 else{
                 	try{
-                		modelNet = NetsIO.openNetworkFile(modelNetFilePath).getProbNet ();
                 		modelNetTextPane.setText(fileName);
+                		modelNet = NetsIO.openNetworkFile(modelNetFilePath).getProbNet ();
                 		modelNetSelected ();
                 	} catch (Exception e){
                         JOptionPane.showMessageDialog (null,
-                                                       learningStringResource.getString ("Learning.UnableToLoadModelNet"),
-                                                       stringResource.getString ("ErrorWindow.Title.Label"),
+                                                       stringDatabase.getString ("Learning.UnableToLoadModelNet"),
+                                                       stringDatabase.getString ("ErrorWindow.Title.Label"),
     							JOptionPane.ERROR_MESSAGE);
                 		e.printStackTrace();
                 	}
@@ -1050,7 +1039,7 @@ public class LearningGUI extends javax.swing.JDialog {
 	private String requestNetworkFileToOpen() {
 
 	    String filePath = null;
-		modelNetFileChooser.setDialogTitle( stringResource.getString( "OpenNetwork.Title.Label" ) ); 
+		modelNetFileChooser.setDialogTitle( stringDatabase.getString( "OpenNetwork.Title.Label" ) ); 
 		if(modelNetFileChooser.showOpenDialog(this.parent) == JFileChooser.APPROVE_OPTION)
 		{
 		    filePath = modelNetFileChooser.getSelectedFile().getAbsolutePath();
@@ -1088,7 +1077,7 @@ public class LearningGUI extends javax.swing.JDialog {
     private void savePreprocessButtonActionPerformed (java.awt.event.ActionEvent evt)
     {
         // GEN-FIRST:event_savePreprocessButtonActionPerformed
-        savePreprocessFileChooser.setDialogTitle (learningStringResource.getString( "Learning.SaveDatabase" ));
+        savePreprocessFileChooser.setDialogTitle (stringDatabase.getString( "Learning.SaveDatabase" ));
         if (savePreprocessFileChooser.showSaveDialog (this) == JFileChooser.APPROVE_OPTION)
         {
             String path = savePreprocessFileChooser.getSelectedFile ().getAbsolutePath ();
@@ -1098,13 +1087,12 @@ public class LearningGUI extends javax.swing.JDialog {
                 if (writer == null)
                 {
                     JOptionPane.showMessageDialog (null,
-                                                   learningStringResource.getString ("Learning.IncorrectCaseDatabaseFileFormat"),
-                                                   stringResource.getString ("ErrorWindow.Title.Label"),
+                                                   stringDatabase.getString ("Learning.IncorrectCaseDatabaseFileFormat"),
+                                                   stringDatabase.getString ("ErrorWindow.Title.Label"),
                                                    JOptionPane.ERROR_MESSAGE);
                 }
                 else
                 {
-                    databaseDirectory = savePreprocessFileChooser.getSelectedFile ().getParent ();
                     try
                     {
                         CaseDatabase preprocessedDb = MissingValues.process (database,
@@ -1185,8 +1173,8 @@ public class LearningGUI extends javax.swing.JDialog {
         if ((databasePath == null) || (databasePath.equals ("")))
         {
             JOptionPane.showMessageDialog (null,
-                                           learningStringResource.getString ("Learning.MustLoadACaseDatabase"),
-                                           stringResource.getString ("ErrorWindow.Title.Label"),
+                                           stringDatabase.getString ("Learning.MustLoadACaseDatabase"),
+                                           stringDatabase.getString ("ErrorWindow.Title.Label"),
                                            JOptionPane.ERROR_MESSAGE);
             return;
         }
@@ -1194,8 +1182,8 @@ public class LearningGUI extends javax.swing.JDialog {
         if (selectedVariables.isEmpty ())
         {
             JOptionPane.showMessageDialog (null,
-                                           learningStringResource.getString ("Learning.MustChooseVariables"),
-                                           stringResource.getString ("ErrorWindow.Title.Label"),
+                                           stringDatabase.getString ("Learning.MustChooseVariables"),
+                                           stringDatabase.getString ("ErrorWindow.Title.Label"),
                                            JOptionPane.ERROR_MESSAGE);
             return;
         }
@@ -1213,8 +1201,8 @@ public class LearningGUI extends javax.swing.JDialog {
         catch (Exception e)
         {
             JOptionPane.showMessageDialog (null,
-                                           learningStringResource.getString ("Learning.ErrorPreprocessing"),
-                                           stringResource.getString ("ErrorWindow.Title.Label"),
+                                           stringDatabase.getString ("Learning.ErrorPreprocessing"),
+                                           stringDatabase.getString ("ErrorWindow.Title.Label"),
                                            JOptionPane.ERROR_MESSAGE);
             e.printStackTrace ();
             discretizedDB = null;
@@ -1249,7 +1237,7 @@ public class LearningGUI extends javax.swing.JDialog {
                     }                      
                     /* Get elapsed time in milliseconds */
                     long elapsedTimeMillis = System.currentTimeMillis () - start;
-                    System.out.print (learningStringResource.getString ("Learning.LearningFinished")
+                    System.out.print (stringDatabase.getString ("Learning.LearningFinished")
                                       + calculateTime (elapsedTimeMillis) + "\n");
                 }
                 else
@@ -1275,15 +1263,15 @@ public class LearningGUI extends javax.swing.JDialog {
             catch (LatentVariablesException e1)
             {
                 JOptionPane.showMessageDialog (null,
-                                               learningStringResource.getString ("Learning.Error.LatentVariables") + " :" + e1.getLatentVariables (),
-                                               stringResource.getString ("ErrorWindow.Title.Label"),
+                                               stringDatabase.getString ("Learning.Error.LatentVariables") + " :" + e1.getLatentVariables (),
+                                               stringDatabase.getString ("ErrorWindow.Title.Label"),
                                                JOptionPane.ERROR_MESSAGE);
             }
             catch (Exception e)
             {
                 JOptionPane.showMessageDialog (null,
-                                               learningStringResource.getString ("Learning.Error"),
-                                               stringResource.getString ("ErrorWindow.Title.Label"),
+                                               stringDatabase.getString ("Learning.Error"),
+                                               stringDatabase.getString ("ErrorWindow.Title.Label"),
                                                JOptionPane.ERROR_MESSAGE);
                 e.printStackTrace ();
             }
@@ -1295,7 +1283,7 @@ public class LearningGUI extends javax.swing.JDialog {
      */
     private void setProperName(ProbNet probNet){
     	String name = databasePath.substring(databasePath.lastIndexOf('\\') + 1,
-                databasePath.lastIndexOf('.')) + learningStringResource.getString("Learning.NetSuffix"); 
+                databasePath.lastIndexOf('.')) + stringDatabase.getString("Learning.NetSuffix"); 
     	probNet.setName(name);
     }
     
@@ -1384,8 +1372,8 @@ public class LearningGUI extends javax.swing.JDialog {
             } catch (Exception e){
                 noModelNetRadioButton.setSelected(true);
                 JOptionPane.showMessageDialog(
-    					null, learningStringResource.getString("Learning.NoOpenNet"), 
-    					stringResource.getString("ErrorWindow.Title.Label"), 
+    					null, stringDatabase.getString("Learning.NoOpenNet"), 
+    					stringDatabase.getString("ErrorWindow.Title.Label"), 
     					JOptionPane.ERROR_MESSAGE);
             }
 
@@ -1400,27 +1388,13 @@ public class LearningGUI extends javax.swing.JDialog {
             
             updateVariableSelectionPanel ();
             
-            discretizeComboBox.addItem(learningStringResource.getString("Learning.Discretize.ModelNet"));
-            discretizeComboBox.setSelectedItem (learningStringResource.getString("Learning.Discretize.ModelNet"));
+            discretizeComboBox.addItem(stringDatabase.getString("Learning.Discretize.ModelNet"));
+            discretizeComboBox.setSelectedItem (stringDatabase.getString("Learning.Discretize.ModelNet"));
         }
 
         
         private void fromFileRadioButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fromFileRadioButtonActionPerformed
             loadModelNetButton.setEnabled(true);
-            modelNet = null;
-            modelNetTextPane.setText(null);
-            useNodePositionsCheckBox.setSelected(false);
-            useNodePositionsCheckBox.setEnabled(false);
-            startFromModelNetCheckBox.setEnabled(false);
-            startFromModelNetCheckBox.setSelected(false);
-            addLinkModelNet.setSelected(false);
-            deleteLinksModelNet.setSelected(false);
-            invertLinksModelNet.setSelected(false);
-            addLinkModelNet.setEnabled(false);
-            deleteLinksModelNet.setEnabled(false);
-            invertLinksModelNet.setEnabled(false); 
-            allVariablesRadioButton.setSelected(true);
-            
         }//GEN-LAST:event_fromFileRadioButtonActionPerformed
 
         private void allVariablesRadioButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_allVariablesRadioButtonActionPerformed
@@ -1442,8 +1416,8 @@ public class LearningGUI extends javax.swing.JDialog {
         private void modelNetVariablesRadioButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_modelNetVariablesRadioButtonActionPerformed
             if (modelNet == null){
             	JOptionPane.showMessageDialog(
-						null, learningStringResource.getString("Learning.NoModelNet"), 
-						stringResource.
+						null, stringDatabase.getString("Learning.NoModelNet"), 
+						stringDatabase.
 							getString("ErrorWindow.Title.Label"), 
 						JOptionPane.ERROR_MESSAGE);
                 allVariablesRadioButton.setSelected(true);
@@ -1507,8 +1481,8 @@ public class LearningGUI extends javax.swing.JDialog {
                 /*JComboBox preprocessOptions = new JComboBox(new javax.swing.
                         DefaultComboBoxModel(AbsentValues.getOptions()));*/
             	JComboBox<String> preprocessOptions = new JComboBox<String>();
-            	preprocessOptions.addItem(learningStringResource.getString("Learning.MissingValues.KeepMissing"));
-            	preprocessOptions.addItem(learningStringResource.getString("Learning.MissingValues.Eliminate"));
+            	preprocessOptions.addItem(stringDatabase.getString("Learning.MissingValues.KeepMissing"));
+            	preprocessOptions.addItem(stringDatabase.getString("Learning.MissingValues.Eliminate"));
             	preprocessOptions.setSelectedItem(0);
             	preprocessOptions.setPreferredSize(new Dimension(225,18));
                 JCheckBox varSelect = new JCheckBox(var.getName());
@@ -1523,13 +1497,13 @@ public class LearningGUI extends javax.swing.JDialog {
                 /*JComboBox discretizeOptions = new JComboBox(new javax.swing.
                         DefaultComboBoxModel(Discretization.getOptions()));*/
                 JComboBox<String> discretizeOptions = new JComboBox<String>(new javax.swing.DefaultComboBoxModel<String>());
-                discretizeOptions.addItem(learningStringResource.getString("Learning.Discretize.NoDiscretize"));
+                discretizeOptions.addItem(stringDatabase.getString("Learning.Discretize.NoDiscretize"));
                 if(modelNet != null)
                 {
-                    discretizeOptions.addItem(learningStringResource.getString("Learning.Discretize.ModelNet"));
+                    discretizeOptions.addItem(stringDatabase.getString("Learning.Discretize.ModelNet"));
                 }
-                discretizeOptions.addItem(learningStringResource.getString("Learning.Discretize.SameFreq"));
-                discretizeOptions.addItem(learningStringResource.getString("Learning.Discretize.SameWidth"));
+                discretizeOptions.addItem(stringDatabase.getString("Learning.Discretize.SameFreq"));
+                discretizeOptions.addItem(stringDatabase.getString("Learning.Discretize.SameWidth"));
                 discretizeOptions.setSelectedItem(0);
                 discretizeOptions.setPreferredSize(new Dimension(175,18));
                 discretizeOptions.addItemListener (new ItemListener()
@@ -1561,7 +1535,7 @@ public class LearningGUI extends javax.swing.JDialog {
     					VariableType variableTypeInModel = modelNet.getProbNode(
     							var.getName()).getVariable().getVariableType();
     					if (variableTypeInModel == VariableType.DISCRETIZED) {
-    						discretizeOptions.setSelectedItem(learningStringResource.getString("Learning.Discretize.ModelNet"));
+    						discretizeOptions.setSelectedItem(stringDatabase.getString("Learning.Discretize.ModelNet"));
     					}
     				} catch (ProbNodeNotFoundException e) {
     				}

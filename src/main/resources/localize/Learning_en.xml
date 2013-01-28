@@ -76,7 +76,7 @@
     <DefaultOption value="Specify for each variable " />
     <InitialValues value="Reset values" />
     <Discretization value="Discretization" />
-    <TakeOpenModelNet value="Use the already opened network" />
+    <TakeOpenModelNet value="Use the already open network" />
     <Automatic value="Automatic learning" />
     <IntervalCount value="Number of intervals" />
     <Preprocessing value="Preprocessing" />
@@ -106,6 +106,8 @@
     <Options value="Options" />
     <StartFromModelNet value="Start learning from model network"/>
     <OpenDatabase value="Open dataset" />
+    <Label value="Learning" />
+    <Mnemonic value="l" />
   </Learning>
 </properties>
 

@@ -106,6 +106,8 @@
     <Options value="Opciones" />
     <StartFromModelNet value="Arrancar aprendizaje a partir de red modelo"/>
     <OpenDatabase value="Abrir conjunto de datos" />
+    <Label value="Aprendizaje" />
+    <Mnemonic value="a" />
   </Learning>
 </properties>
 

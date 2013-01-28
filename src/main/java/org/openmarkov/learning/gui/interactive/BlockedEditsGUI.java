@@ -23,8 +23,7 @@ package org.openmarkov.learning.gui.interactive;
 import java.awt.Dimension;
 import java.util.List;
 
-import org.openmarkov.core.gui.localize.StringResource;
-import org.openmarkov.core.gui.localize.StringResourceLoader;
+import org.openmarkov.core.gui.localize.StringDatabase;
 import org.openmarkov.learning.core.editionsgenerator.LearningEditProposal;
 
 /**
@@ -39,8 +38,6 @@ public class BlockedEditsGUI extends javax.swing.JDialog {
         super(parent, modal);
         this.parent = parent;
         editionsTable = new EditionsTable();
-        learningStringResource = 
-                StringResourceLoader.getUniqueInstance().getBundle("Learning");
         initComponents();
         jScrollPane1.setViewportView(editionsTable);
     }
@@ -61,14 +58,14 @@ public class BlockedEditsGUI extends javax.swing.JDialog {
         setMinimumSize(new Dimension(400, 200));
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setTitle(learningStringResource.getString ("Learning.Interactive.BlockedEdits"));
+        setTitle(StringDatabase.getUniqueInstance ().getString ("Learning.Interactive.BlockedEdits"));
         addWindowListener(new java.awt.event.WindowAdapter() {
             public void windowClosing(java.awt.event.WindowEvent evt) {
                 formWindowClosing(evt);
             }
         });
 
-        btnUnblockEdit.setText(learningStringResource.getString ("Learning.Interactive.UnblockEdit"));
+        btnUnblockEdit.setText(StringDatabase.getUniqueInstance ().getString ("Learning.Interactive.UnblockEdit"));
         btnUnblockEdit.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnUnblockEditActionPerformed(evt);
@@ -134,10 +131,6 @@ public class BlockedEditsGUI extends javax.swing.JDialog {
     private javax.swing.JTable jTable1;
     // End of variables declaration//GEN-END:variables
 
-    /**
-     * Messages string resource.
-     */
-    private StringResource learningStringResource;
     private EditionsTable editionsTable;
     private InteractiveLearningGUI parent;
 }

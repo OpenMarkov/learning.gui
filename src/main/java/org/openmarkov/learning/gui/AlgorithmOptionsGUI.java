@@ -15,8 +15,7 @@ package org.openmarkov.learning.gui;
 
 import java.util.List;
 
-import org.openmarkov.core.gui.localize.StringResource;
-import org.openmarkov.core.gui.localize.StringResourceLoader;
+import org.openmarkov.core.gui.localize.StringDatabase;
 
 
 /**
@@ -28,13 +27,10 @@ import org.openmarkov.core.gui.localize.StringResourceLoader;
 @SuppressWarnings("serial")
 public abstract class AlgorithmOptionsGUI extends javax.swing.JDialog{
     
-	/**
-     * Messages string resource.
+    /**
+     * String database 
      */
-    static StringResource stringResource = 
-    		StringResourceLoader.getUniqueInstance().getBundleMessages();
-    static StringResource learningStringResource = 
-            StringResourceLoader.getUniqueInstance().getBundle("Learning");
+    protected StringDatabase stringDatabase = StringDatabase.getUniqueInstance ();
     
     /**
      * Dialog that shows the user the options and parameters of each learning 
