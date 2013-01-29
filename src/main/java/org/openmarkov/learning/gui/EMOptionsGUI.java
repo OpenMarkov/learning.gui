@@ -6,13 +6,13 @@
 
 package org.openmarkov.learning.gui;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
+import org.openmarkov.core.io.database.CaseDatabase;
+import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.learning.algorithm.em.EMAlgorithm;
+import org.openmarkov.learning.core.algorithm.LearningAlgorithm;
 
 /**
  * This abstract class represents the dialog that shows the user the options and
@@ -136,11 +136,10 @@ public class EMOptionsGUI extends AlgorithmOptionsGUI
     private javax.swing.JPanel     jPanel1;
 
     // End of variables declaration//GEN-END:variables
+
     @Override
-    public List<Object> getParameters ()
+    public LearningAlgorithm getInstance (ProbNet probNet, CaseDatabase database)
     {
-        List<Object> params = new ArrayList<Object> ();
-        params.add (Double.parseDouble (alphaParameter));
-        return params;
+        return new EMAlgorithm (probNet, database, Double.parseDouble (alphaParameter));
     }
 }

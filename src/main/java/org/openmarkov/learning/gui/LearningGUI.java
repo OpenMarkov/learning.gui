@@ -23,6 +23,7 @@ import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
 import java.awt.geom.Point2D;
 import java.io.IOException;
+import java.security.InvalidParameterException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -64,6 +65,7 @@ import org.openmarkov.core.model.network.ProbNode;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.VariableType;
 import org.openmarkov.learning.core.LearningManager;
+import org.openmarkov.learning.core.algorithm.LearningAlgorithm;
 import org.openmarkov.learning.core.exception.LatentVariablesException;
 import org.openmarkov.learning.core.preprocess.Discretization;
 import org.openmarkov.learning.core.preprocess.FilterDatabase;
@@ -294,8 +296,8 @@ public class LearningGUI extends javax.swing.JDialog {
     
     String selectedAlgorithm = (String) algorithmComboBox.getSelectedItem ();
     optionsGUI = algorithmConfigurationManager.getByName (selectedAlgorithm);
-    optionsTextArea.setText (optionsGUI.getDescription ());
-    
+    optionsButton.setEnabled (optionsGUI != null);
+    optionsTextArea.setText ((optionsGUI != null)? optionsGUI.getDescription () : "");
 
     org.jdesktop.layout.GroupLayout jPanel6Layout = new org.jdesktop.layout.GroupLayout(jPanel6);
     jPanel6.setLayout(jPanel6Layout);
@@ -1222,8 +1224,23 @@ public class LearningGUI extends javax.swing.JDialog {
                 // Initialize learningManager
                 LearningManager learningManager = new LearningManager (discretizedDB,
                                                                        algorithmComboBox.getSelectedItem ().toString (),
-                                                                       optionsGUI.getParameters (),
                                                                        modelNet, modelNetUse);
+                LearningAlgorithm learningAlgorithm = null;
+                
+                if(optionsGUI != null)
+                {
+                    learningAlgorithm = optionsGUI.getInstance (learningManager.getLearnedNet (), discretizedDB);
+                }else
+                {
+                    learningAlgorithm = learningManager.getAlgorithmInstance (algorithmComboBox.getSelectedItem ().toString ());
+                }
+                
+                if(learningAlgorithm == null)
+                {
+                    throw new InvalidParameterException("Unable to instance learning algorithm " + algorithmComboBox.getSelectedItem ().toString ());
+                }
+                
+                learningManager.init (learningAlgorithm);
                 
                 if (automaticLearningRadioButton.isSelected ())
                 {
@@ -1243,7 +1260,6 @@ public class LearningGUI extends javax.swing.JDialog {
                 else
                 {
                     // INTERACTIVE LEARNING
-                    learningManager.init ();
                     InteractiveLearningGUI interactiveLearningGUI = new InteractiveLearningGUI (
                                                                                                 this.parent,
                                                                                                 false,
@@ -1270,7 +1286,7 @@ public class LearningGUI extends javax.swing.JDialog {
             catch (Exception e)
             {
                 JOptionPane.showMessageDialog (null,
-                                               stringDatabase.getString ("Learning.Error"),
+                                               stringDatabase.getString ("Learning.Error") + ":" + e.getMessage (),
                                                stringDatabase.getString ("ErrorWindow.Title.Label"),
                                                JOptionPane.ERROR_MESSAGE);
                 e.printStackTrace ();
@@ -1446,7 +1462,8 @@ public class LearningGUI extends javax.swing.JDialog {
     private void algorithmComboBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_algorithmComboBoxActionPerformed
         String selectedAlgorithm = (String) algorithmComboBox.getSelectedItem();
         optionsGUI = algorithmConfigurationManager.getByName (selectedAlgorithm);
-        optionsTextArea.setText (optionsGUI.getDescription ());
+        optionsButton.setEnabled (optionsGUI != null);
+        optionsTextArea.setText ((optionsGUI != null)? optionsGUI.getDescription () : "");
     }//GEN-LAST:event_algorithmComboBoxActionPerformed
     
     private void resetVariablePanel(){

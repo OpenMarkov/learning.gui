@@ -8,15 +8,17 @@ package org.openmarkov.learning.gui;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
-import java.util.ArrayList;
-import java.util.List;
 
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
+import org.openmarkov.core.io.database.CaseDatabase;
+import org.openmarkov.core.model.network.ProbNet;
+import org.openmarkov.learning.algorithm.em.EMAlgorithm;
 import org.openmarkov.learning.algorithm.hillclimbing.HillClimbingAlgorithm;
 import org.openmarkov.learning.algorithm.scoreAndSearch.metric.Metric;
 import org.openmarkov.learning.algorithm.scoreAndSearch.metric.annotation.MetricManager;
+import org.openmarkov.learning.core.algorithm.LearningAlgorithm;
 
 /**
  * This abstract class represents the dialog that shows the user the options and
@@ -24,7 +26,7 @@ import org.openmarkov.learning.algorithm.scoreAndSearch.metric.annotation.Metric
  * @author joliva
  */
 @SuppressWarnings("serial")
-@AlgorithmConfiguration(algorithm = HillClimbingAlgorithm.class)
+@AlgorithmConfiguration(algorithm = EMAlgorithm.class)
 public class HillClimbingOptionsGUI extends AlgorithmOptionsGUI
 {
     // Default values for Metric and alpha parameter
@@ -166,11 +168,11 @@ public class HillClimbingOptionsGUI extends AlgorithmOptionsGUI
     private javax.swing.JComboBox<String> metricComboBox;
 
     // End of variables declaration//GEN-END:variables
+
     @Override
-    public List<Object> getParameters ()
+    public LearningAlgorithm getInstance (ProbNet probNet, CaseDatabase database)
     {
-        List<Object> params = new ArrayList<Object> ();
-        params.add (Double.parseDouble (alphaParameter));
+        // TODO Auto-generated method stub
         Metric metricInstance = null;
         try
         {
@@ -187,8 +189,7 @@ public class HillClimbingOptionsGUI extends AlgorithmOptionsGUI
         {
             // TODO Auto-generated catch block
             e.printStackTrace ();
-        }
-        params.add (metricInstance);
-        return params;
+        }        
+        return new HillClimbingAlgorithm (probNet, database, Double.parseDouble (alphaParameter), metricInstance);
     }
 }

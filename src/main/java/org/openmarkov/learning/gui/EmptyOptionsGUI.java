@@ -8,10 +8,11 @@ package org.openmarkov.learning.gui;
 * on an "AS IS" basis, WITHOUT WARRANTIES OF ANY KIND.
 */
 
-import java.util.ArrayList;
-import java.util.List;
-
 import javax.swing.JFrame;
+
+import org.openmarkov.core.io.database.CaseDatabase;
+import org.openmarkov.core.model.network.ProbNet;
+import org.openmarkov.learning.core.algorithm.LearningAlgorithm;
 
 
 
@@ -31,8 +32,8 @@ public class EmptyOptionsGUI extends AlgorithmOptionsGUI
     }
 
     @Override
-    public List<Object> getParameters ()
+    public LearningAlgorithm getInstance (ProbNet probNet, CaseDatabase database)
     {
-        return new ArrayList<> ();
+        return null;
     }
 }

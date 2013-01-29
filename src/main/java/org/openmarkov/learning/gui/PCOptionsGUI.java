@@ -13,15 +13,14 @@
 
 package org.openmarkov.learning.gui;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
-import org.openmarkov.core.gui.localize.StringDatabase;
+import org.openmarkov.core.io.database.CaseDatabase;
+import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.learning.algorithm.pc.PCAlgorithm;
 import org.openmarkov.learning.algorithm.pc.independencetester.CrossEntropyIndependenceTester;
+import org.openmarkov.learning.core.algorithm.LearningAlgorithm;
 
 /**
  * This abstract class represents the dialog that shows the user the options and
@@ -194,13 +193,12 @@ public class PCOptionsGUI extends AlgorithmOptionsGUI
     private javax.swing.JComboBox<String> independenceTesterComboBox;
 
     // End of variables declaration//GEN-END:variables
+
     @Override
-    public List<Object> getParameters ()
+    public LearningAlgorithm getInstance (ProbNet probNet, CaseDatabase database)
     {
-        List<Object> params = new ArrayList<Object> ();
-        params.add (Double.parseDouble (alphaParameter));
-        params.add (new CrossEntropyIndependenceTester ());
-        params.add (Double.parseDouble (significanceLevel));
-        return params;
+        return new PCAlgorithm (probNet, database, Double.parseDouble (alphaParameter),
+                                new CrossEntropyIndependenceTester (),
+                                Double.parseDouble (significanceLevel));
     }
 }

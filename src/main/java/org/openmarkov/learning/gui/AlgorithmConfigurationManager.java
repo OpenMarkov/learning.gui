@@ -62,11 +62,10 @@ public class AlgorithmConfigurationManager
         try
         {
             Class<? extends AlgorithmOptionsGUI> algorithmOptionsGUIClass = algorithmConfigurations.get (algorithmName);
-            if(algorithmOptionsGUIClass == null)
+            if(algorithmOptionsGUIClass != null)
             {
-                algorithmOptionsGUIClass = EmptyOptionsGUI.class;
+                instance = algorithmOptionsGUIClass.getConstructor (JFrame.class, boolean.class).newInstance (parent, true);
             }
-            instance = algorithmOptionsGUIClass.getConstructor (JFrame.class, boolean.class).newInstance (parent, true);
         }
         catch (Exception e)
         {

@@ -13,9 +13,10 @@
  */
 package org.openmarkov.learning.gui;
 
-import java.util.List;
-
 import org.openmarkov.core.gui.localize.StringDatabase;
+import org.openmarkov.core.io.database.CaseDatabase;
+import org.openmarkov.core.model.network.ProbNet;
+import org.openmarkov.learning.core.algorithm.LearningAlgorithm;
 
 
 /**
@@ -44,6 +45,6 @@ public abstract class AlgorithmOptionsGUI extends javax.swing.JDialog{
     
     public abstract String getDescription();
     
-    public abstract List<Object> getParameters();    
+    public abstract LearningAlgorithm getInstance(ProbNet probNet, CaseDatabase database);    
     
 }
