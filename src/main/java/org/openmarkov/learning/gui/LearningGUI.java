@@ -1515,12 +1515,12 @@ public class LearningGUI extends javax.swing.JDialog {
                         DefaultComboBoxModel(Discretization.getOptions()));*/
                 JComboBox<String> discretizeOptions = new JComboBox<String>(new javax.swing.DefaultComboBoxModel<String>());
                 discretizeOptions.addItem(stringDatabase.getString("Learning.Discretize.NoDiscretize"));
+                discretizeOptions.addItem(stringDatabase.getString("Learning.Discretize.SameFreq"));
+                discretizeOptions.addItem(stringDatabase.getString("Learning.Discretize.SameWidth"));
                 if(modelNet != null)
                 {
                     discretizeOptions.addItem(stringDatabase.getString("Learning.Discretize.ModelNet"));
                 }
-                discretizeOptions.addItem(stringDatabase.getString("Learning.Discretize.SameFreq"));
-                discretizeOptions.addItem(stringDatabase.getString("Learning.Discretize.SameWidth"));
                 discretizeOptions.setSelectedItem(0);
                 discretizeOptions.setPreferredSize(new Dimension(175,18));
                 discretizeOptions.addItemListener (new ItemListener()
