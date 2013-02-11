@@ -23,7 +23,7 @@ import org.openmarkov.plugin.service.PluginLoaderIF;
 public class AlgorithmConfigurationManager
 {
     private PluginLoaderIF pluginsLoader;
-    private HashMap<String, Class<? extends AlgorithmOptionsGUI>> algorithmConfigurations;
+    private HashMap<String, Class<? extends AlgorithmParametersDialog>> algorithmConfigurations;
     private JFrame parent = null;
     
     /**
@@ -35,15 +35,15 @@ public class AlgorithmConfigurationManager
         super ();
         this.parent = parent;
         this.pluginsLoader = new PluginLoader ();
-        algorithmConfigurations = new HashMap<String, Class<? extends AlgorithmOptionsGUI>> ();
+        algorithmConfigurations = new HashMap<String, Class<? extends AlgorithmParametersDialog>> ();
         
         for (Class<?> plugin : findAllAlgorithmsConfigurations ())
         {
             AlgorithmConfiguration lAnnotation = plugin.getAnnotation (AlgorithmConfiguration.class);
-            if (AlgorithmOptionsGUI.class.isAssignableFrom (plugin))
+            if (AlgorithmParametersDialog.class.isAssignableFrom (plugin))
             {
                 LearningAlgorithmType learningAlgorithmType = lAnnotation.algorithm ().getAnnotation (LearningAlgorithmType.class);
-                algorithmConfigurations.put (learningAlgorithmType.name (), (Class<? extends AlgorithmOptionsGUI>)plugin);
+                algorithmConfigurations.put (learningAlgorithmType.name (), (Class<? extends AlgorithmParametersDialog>)plugin);
             }
             else
             {
@@ -56,12 +56,12 @@ public class AlgorithmConfigurationManager
      * @param name the algorithm name.
      * @return a learning algorithm.
      */
-    public final AlgorithmOptionsGUI getByName (String algorithmName)
+    public final AlgorithmParametersDialog getByName (String algorithmName)
     {
-        AlgorithmOptionsGUI instance = null;
+        AlgorithmParametersDialog instance = null;
         try
         {
-            Class<? extends AlgorithmOptionsGUI> algorithmOptionsGUIClass = algorithmConfigurations.get (algorithmName);
+            Class<? extends AlgorithmParametersDialog> algorithmOptionsGUIClass = algorithmConfigurations.get (algorithmName);
             if(algorithmOptionsGUIClass != null)
             {
                 instance = algorithmOptionsGUIClass.getConstructor (JFrame.class, boolean.class).newInstance (parent, true);

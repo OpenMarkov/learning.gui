@@ -82,7 +82,7 @@ import org.openmarkov.learning.gui.interactive.InteractiveLearningGUI;
  * @since OpenMarkov 1.0 */
 @SuppressWarnings("serial")
 @ToolPlugin( name="Learning", command="Tools.Learning")
-public class LearningGUI extends javax.swing.JDialog {
+public class LearningDialog extends javax.swing.JDialog {
     
     private CaseDatabase database;
     
@@ -100,7 +100,7 @@ public class LearningGUI extends javax.swing.JDialog {
     private AlgorithmConfigurationManager algorithmConfigurationManager;
     private CaseDatabaseManager caseDbManager;
     
-    private AlgorithmOptionsGUI optionsGUI;
+    private AlgorithmParametersDialog optionsGUI;
 
     /**
      * String database 
@@ -111,7 +111,7 @@ public class LearningGUI extends javax.swing.JDialog {
      * Constructor for LearningGUI.
      * @param parent
      */
-    public LearningGUI(JFrame parent) {
+    public LearningDialog(JFrame parent) {
     	
     	super(parent,true);
     	this.parent = parent;
@@ -989,7 +989,7 @@ public class LearningGUI extends javax.swing.JDialog {
                 }
                 catch (IOException ex)
                 {
-                    Logger.getLogger (LearningGUI.class.getName ()).log (Level.SEVERE, null, ex);
+                    Logger.getLogger (LearningDialog.class.getName ()).log (Level.SEVERE, null, ex);
                 }
             }
         }
@@ -1108,7 +1108,7 @@ public class LearningGUI extends javax.swing.JDialog {
                     }
                     catch (Exception ex)
                     {
-                        Logger.getLogger (LearningGUI.class.getName ()).log (Level.SEVERE, null, ex);
+                        Logger.getLogger (LearningDialog.class.getName ()).log (Level.SEVERE, null, ex);
                     }
                 }
             }

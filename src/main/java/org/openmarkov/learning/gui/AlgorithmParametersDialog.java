@@ -26,7 +26,7 @@ import org.openmarkov.learning.core.algorithm.LearningAlgorithm;
  * @author ibermejo
  */
 @SuppressWarnings("serial")
-public abstract class AlgorithmOptionsGUI extends javax.swing.JDialog{
+public abstract class AlgorithmParametersDialog extends javax.swing.JDialog{
     
     /**
      * String database 
@@ -39,7 +39,7 @@ public abstract class AlgorithmOptionsGUI extends javax.swing.JDialog{
      * @param parent
      * @param modal
      */
-    public AlgorithmOptionsGUI(java.awt.Frame parent, boolean modal){
+    public AlgorithmParametersDialog(java.awt.Frame parent, boolean modal){
         super(parent, modal);
     }
     
