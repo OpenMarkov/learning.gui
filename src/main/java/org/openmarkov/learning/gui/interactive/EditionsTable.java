@@ -37,8 +37,8 @@ import javax.swing.table.TableColumnModel;
 
 import org.openmarkov.core.action.PNEdit;
 import org.openmarkov.core.gui.localize.StringDatabase;
-import org.openmarkov.learning.core.editionsgenerator.LearningEditMotivation;
-import org.openmarkov.learning.core.editionsgenerator.LearningEditProposal;
+import org.openmarkov.learning.core.util.LearningEditMotivation;
+import org.openmarkov.learning.core.util.LearningEditProposal;
 
 /**
  * 
@@ -169,7 +169,7 @@ public class EditionsTable extends javax.swing.JTable {
 		private LearningEditMotivation motivation;
 		public EditionsTableRow(LearningEditProposal editAndScore)
 		{
-			this.edit = editAndScore.getEdition();
+			this.edit = editAndScore.getEdit();
 		    this.description = this.edit.toString ();
 			this.isAllowed = editAndScore.isAllowed();
 			this.motivation = editAndScore.getMotivation ();

@@ -40,7 +40,7 @@ import org.openmarkov.core.gui.action.MoveNodeEdit;
 import org.openmarkov.core.gui.localize.StringDatabase;
 import org.openmarkov.core.model.network.type.BayesianNetworkType;
 import org.openmarkov.learning.core.LearningManager;
-import org.openmarkov.learning.core.editionsgenerator.LearningEditProposal;
+import org.openmarkov.learning.core.util.LearningEditProposal;
 import org.openmarkov.learning.gui.interactive.EditionsTable.EditSelectionListener;
 import org.openmarkov.learning.gui.interactive.EditionsTable.EditionEvent;
 
@@ -380,11 +380,11 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
 		List<LearningEditProposal> showableEditions = new ArrayList<LearningEditProposal>();
 		List<LearningEditProposal> blockedEditions = new ArrayList<LearningEditProposal>();
 		
-		LearningEditProposal bestEdition = learningManager.getBestEdition(onlyAllowed, onlyPositive);
+		LearningEditProposal bestEdition = learningManager.getBestEdit(onlyAllowed, onlyPositive);
 		while(showableEditions.size() < SHOWING_EDIT_NUM && bestEdition!=null)
 		{
 			showableEditions.add(bestEdition);
-			bestEdition = learningManager.getNextEdition(onlyAllowed, onlyPositive);
+			bestEdition = learningManager.getNextEdit(onlyAllowed, onlyPositive);
 		}
 		editionsTable.fill(showableEditions);
 		try {

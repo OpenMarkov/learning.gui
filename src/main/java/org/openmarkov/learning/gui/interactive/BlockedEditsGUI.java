@@ -24,7 +24,7 @@ import java.awt.Dimension;
 import java.util.List;
 
 import org.openmarkov.core.gui.localize.StringDatabase;
-import org.openmarkov.learning.core.editionsgenerator.LearningEditProposal;
+import org.openmarkov.learning.core.util.LearningEditProposal;
 
 /**
  *
