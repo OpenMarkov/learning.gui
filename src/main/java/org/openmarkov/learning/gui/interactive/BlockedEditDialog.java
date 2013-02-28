@@ -31,13 +31,13 @@ import org.openmarkov.learning.core.util.LearningEditProposal;
  * @author Inigo
  */
 @SuppressWarnings("serial")
-public class BlockedEditsGUI extends javax.swing.JDialog {
+public class BlockedEditDialog extends javax.swing.JDialog {
 
     /** Creates new form InteractiveLearningGUI */
-    public BlockedEditsGUI(InteractiveLearningGUI parent, boolean modal) {
+    public BlockedEditDialog(InteractiveLearningDialog parent, boolean modal) {
         super(parent, modal);
         this.parent = parent;
-        editionsTable = new EditionsTable();
+        editionsTable = new EditProposalTable();
         initComponents();
         jScrollPane1.setViewportView(editionsTable);
     }
@@ -131,6 +131,6 @@ public class BlockedEditsGUI extends javax.swing.JDialog {
     private javax.swing.JTable jTable1;
     // End of variables declaration//GEN-END:variables
 
-    private EditionsTable editionsTable;
-    private InteractiveLearningGUI parent;
+    private EditProposalTable editionsTable;
+    private InteractiveLearningDialog parent;
 }

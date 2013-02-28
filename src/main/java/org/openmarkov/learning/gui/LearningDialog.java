@@ -71,7 +71,7 @@ import org.openmarkov.learning.core.preprocess.Discretization;
 import org.openmarkov.learning.core.preprocess.FilterDatabase;
 import org.openmarkov.learning.core.preprocess.MissingValues;
 import org.openmarkov.learning.core.util.ModelNetUse;
-import org.openmarkov.learning.gui.interactive.InteractiveLearningGUI;
+import org.openmarkov.learning.gui.interactive.InteractiveLearningDialog;
 
 /** GUI to the learning option
  * @author joliva
@@ -1260,7 +1260,7 @@ public class LearningDialog extends javax.swing.JDialog {
                 else
                 {
                     // INTERACTIVE LEARNING
-                    InteractiveLearningGUI interactiveLearningGUI = new InteractiveLearningGUI (
+                    InteractiveLearningDialog interactiveLearningGUI = new InteractiveLearningDialog (
                                                                                                 this.parent,
                                                                                                 false,
                                                                                                 learningManager);

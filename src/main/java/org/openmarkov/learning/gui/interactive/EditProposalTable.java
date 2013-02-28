@@ -45,7 +45,7 @@ import org.openmarkov.learning.core.util.LearningEditProposal;
  * @author Inigo
  */
 @SuppressWarnings("serial")
-public class EditionsTable extends javax.swing.JTable {
+public class EditProposalTable extends javax.swing.JTable {
 
 	public static final boolean ASCENDING = false;
 	public static final boolean DESCENDING = true;
@@ -58,7 +58,7 @@ public class EditionsTable extends javax.swing.JTable {
 	
 
 	/** Creates new EditionsTable */
-	public EditionsTable() {
+	public EditProposalTable() {
 		super();
 		listeners = new ArrayList<EditSelectionListener>();
 		
@@ -80,7 +80,7 @@ public class EditionsTable extends javax.swing.JTable {
 
 	public void fill(List<LearningEditProposal> edits)
 	{
-		rows = new ArrayList<EditionsTable.EditionsTableRow>();
+		rows = new ArrayList<EditProposalTable.EditionsTableRow>();
 		
 		for (LearningEditProposal edit : edits) {
 			rows.add(new EditionsTableRow(edit));
@@ -199,7 +199,7 @@ public class EditionsTable extends javax.swing.JTable {
 	                	comparison = description.compareTo(row.description);
 	                	break;
 	            	case 1:
-	            	    comparison = motivation.compareTo (row.motivation);
+	            	    comparison = (motivation!=null)? motivation.compareTo (row.motivation): -1;
 	                	break;
             	}
             }
@@ -241,7 +241,7 @@ public class EditionsTable extends javax.swing.JTable {
 		@Override
 		public void mouseClicked(MouseEvent e) {
 			super.mouseClicked(e);
-			EditionsTable table = (EditionsTable)e.getSource();
+			EditProposalTable table = (EditProposalTable)e.getSource();
 			if(e.getClickCount()>1)
 			{
 				table.notifyListeners();

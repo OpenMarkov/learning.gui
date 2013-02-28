@@ -41,25 +41,25 @@ import org.openmarkov.core.gui.localize.StringDatabase;
 import org.openmarkov.core.model.network.type.BayesianNetworkType;
 import org.openmarkov.learning.core.LearningManager;
 import org.openmarkov.learning.core.util.LearningEditProposal;
-import org.openmarkov.learning.gui.interactive.EditionsTable.EditSelectionListener;
-import org.openmarkov.learning.gui.interactive.EditionsTable.EditionEvent;
+import org.openmarkov.learning.gui.interactive.EditProposalTable.EditSelectionListener;
+import org.openmarkov.learning.gui.interactive.EditProposalTable.EditionEvent;
 
 /**
  *
  * @author Inigo
  */
 @SuppressWarnings("serial")
-public class InteractiveLearningGUI extends javax.swing.JDialog implements EditSelectionListener, PNUndoableEditListener {
+public class InteractiveLearningDialog extends javax.swing.JDialog implements EditSelectionListener, PNUndoableEditListener {
 	
     public static int SHOWING_EDIT_NUM = 8;
 
     /** Creates new form InteractiveLearningGUI */
-    public InteractiveLearningGUI(JFrame parent, boolean modal, LearningManager learningManager) {
+    public InteractiveLearningDialog(JFrame parent, boolean modal, LearningManager learningManager) {
         super(parent, modal);
         this.learningManager = learningManager;
         this.learningManager.getLearnedNet().getPNESupport().setWithUndo(true);
         this.learningManager.getLearnedNet().getPNESupport().addUndoableEditListener(this);
-        editionsTable = new EditionsTable();
+        editionsTable = new EditProposalTable();
         editionsTable.addEditSelectionListener(this);
         initComponents();
         jScrollPane1.setViewportView(editionsTable);
@@ -68,7 +68,7 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
                                   + parent.getSize ().width
                                   - this.getSize ().width,
                           140 + parent.getLocationOnScreen ().y);
-        this.blockedEditsGUI = new BlockedEditsGUI(this, false);
+        this.blockedEditDialog = new BlockedEditDialog(this, false);
     	
     }
 
@@ -287,8 +287,8 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
     }//GEN-LAST:event_btnBlockEditActionPerformed
 
 	private void btnShowBlockedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnShowBlockedActionPerformed
-       	blockedEditsGUI.setLocation(this.getX()+this.getWidth()-blockedEditsGUI.getWidth(), this.getY()+this.getHeight());
-        blockedEditsGUI.setVisible(true);
+       	blockedEditDialog.setLocation(this.getX()+this.getWidth()-blockedEditDialog.getWidth(), this.getY()+this.getHeight());
+        blockedEditDialog.setVisible(true);
     }//GEN-LAST:event_btnShowBlockedActionPerformed
 
     private void btnRunActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRunActionPerformed
@@ -377,36 +377,36 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
 	
 	private void updateEditionsTable(boolean onlyAllowed, boolean onlyPositive, List<PNEdit> blockedEdits) 
 	{
-		List<LearningEditProposal> showableEditions = new ArrayList<LearningEditProposal>();
-		List<LearningEditProposal> blockedEditions = new ArrayList<LearningEditProposal>();
+		List<LearningEditProposal> showableEditProposals = new ArrayList<LearningEditProposal>();
+		List<LearningEditProposal> blockedEditProposals = new ArrayList<LearningEditProposal>();
 		
 		LearningEditProposal bestEdition = learningManager.getBestEdit(onlyAllowed, onlyPositive);
-		while(showableEditions.size() < SHOWING_EDIT_NUM && bestEdition!=null)
+		while(showableEditProposals.size() < SHOWING_EDIT_NUM && bestEdition!=null)
 		{
-			showableEditions.add(bestEdition);
+			showableEditProposals.add(bestEdition);
 			bestEdition = learningManager.getNextEdit(onlyAllowed, onlyPositive);
 		}
-		editionsTable.fill(showableEditions);
+		editionsTable.fill(showableEditProposals);
 		try {
-			if (showableEditions.isEmpty ())
+			if (showableEditProposals.isEmpty ())
 				learningManager.getLearnedNet ().setNetworkType (BayesianNetworkType.getUniqueInstance ());
 		} catch (ConstraintViolationException e) {
 				e.printStackTrace ();
 		}
 		
-        if(blockedEditsGUI != null)
+        if(blockedEditDialog != null)
         {
 			for(PNEdit blockedEdit : blockedEdits)
-				blockedEditions.add(new LearningEditProposal(blockedEdit, learningManager.getMotivation(blockedEdit)));
+				blockedEditProposals.add(new LearningEditProposal(blockedEdit, learningManager.getMotivation(blockedEdit)));
 
-			blockedEditsGUI.fill(blockedEditions);
+			blockedEditDialog.fill(blockedEditProposals);
         }
         
         DecimalFormat twoPlaces = new DecimalFormat("0.00");
         lblScore.setText("Score: " + twoPlaces.format(learningManager.getScore()));
-        btnNextPhase.setEnabled (!showableEditions.isEmpty ());
-        btnRun.setEnabled (!showableEditions.isEmpty ());
-        btnEdit.setEnabled (!showableEditions.isEmpty ());
+        btnNextPhase.setEnabled (!showableEditProposals.isEmpty ());
+        btnRun.setEnabled (!showableEditProposals.isEmpty ());
+        btnEdit.setEnabled (!showableEditProposals.isEmpty ());
 	}
 	
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -424,10 +424,10 @@ public class InteractiveLearningGUI extends javax.swing.JDialog implements EditS
     private javax.swing.JLabel lblScore;
     // End of variables declaration//GEN-END:variables
 
-    private EditionsTable editionsTable;
+    private EditProposalTable editionsTable;
 	private LearningManager learningManager;
 	private boolean onlyAllowed = true, onlyPositive = true;
-    private BlockedEditsGUI blockedEditsGUI;
+    private BlockedEditDialog blockedEditDialog;
     /**
      * String database 
      */

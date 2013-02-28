@@ -15,7 +15,7 @@ import java.util.List;
 
 import javax.swing.JFrame;
 
-import org.openmarkov.learning.core.algorithm.annotation.LearningAlgorithmType;
+import org.openmarkov.learning.core.algorithm.LearningAlgorithmType;
 import org.openmarkov.plugin.PluginLoader;
 import org.openmarkov.plugin.service.FilterIF;
 import org.openmarkov.plugin.service.PluginLoaderIF;
@@ -47,7 +47,7 @@ public class AlgorithmConfigurationManager
             }
             else
             {
-                throw new AnnotationFormatError ("AlgorithmConfiguration annotation must be in a class that extends AlgorithmOptionsGUI");
+                throw new AnnotationFormatError ("AlgorithmConfiguration annotation must be in a class that extends AlgorithmParametersDialog");
             }
         }  
     }
