@@ -21,7 +21,6 @@
 package org.openmarkov.learning.gui.interactive;
 
 import java.awt.Dimension;
-import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -402,8 +401,6 @@ public class InteractiveLearningDialog extends javax.swing.JDialog implements Ed
 			blockedEditDialog.fill(blockedEditProposals);
         }
         
-        DecimalFormat twoPlaces = new DecimalFormat("0.00");
-        lblScore.setText("Score: " + twoPlaces.format(learningManager.getScore()));
         btnNextPhase.setEnabled (!showableEditProposals.isEmpty ());
         btnRun.setEnabled (!showableEditProposals.isEmpty ());
         btnEdit.setEnabled (!showableEditProposals.isEmpty ());
