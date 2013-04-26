@@ -1240,22 +1240,23 @@ public class LearningDialog extends javax.swing.JDialog {
                     throw new InvalidParameterException("Unable to instance learning algorithm " + algorithmComboBox.getSelectedItem ().toString ());
                 }
                 
+                /* Get current time */
+                long start = System.currentTimeMillis ();
+                
                 learningManager.init (learningAlgorithm);
                 
                 if (automaticLearningRadioButton.isSelected ())
                 {
-                    /* Get current time */
-                    long start = System.currentTimeMillis ();
                     learningManager.learn ();
-                    if(modelNetUse == null || !modelNetUse.isUseModelNet ())
-                    {
-                        // Place nodes in a sensible way
-                        placeNodesInLearnedNet(learningManager.getLearnedNet ());
-                    }                      
                     /* Get elapsed time in milliseconds */
                     long elapsedTimeMillis = System.currentTimeMillis () - start;
                     System.out.print (stringDatabase.getString ("Learning.LearningFinished")
                                       + calculateTime (elapsedTimeMillis) + "\n");
+                    if(modelNetUse == null || !modelNetUse.isUseModelNet ())
+                    {
+                        // Place nodes in a sensible way
+                        placeNodesInLearnedNet(learningManager.getLearnedNet ());
+                    }                     
                 }
                 else
                 {
