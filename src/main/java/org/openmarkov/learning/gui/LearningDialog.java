@@ -1247,16 +1247,16 @@ public class LearningDialog extends javax.swing.JDialog {
                 
                 if (automaticLearningRadioButton.isSelected ())
                 {
-                    learningManager.learn ();
+                    learningManager.learn();
                     /* Get elapsed time in milliseconds */
-                    long elapsedTimeMillis = System.currentTimeMillis () - start;
-                    System.out.print (stringDatabase.getString ("Learning.LearningFinished")
-                                      + calculateTime (elapsedTimeMillis) + "\n");
-                    if(modelNetUse == null || !modelNetUse.isUseModelNet ())
-                    {
+                    long elapsedTimeMillis = System.currentTimeMillis() - start;
+                    System.out.print(stringDatabase.getString("Learning.LearningFinished")
+                            + calculateTime(elapsedTimeMillis)
+                            + "\n");
+                    if (modelNetUse == null || !modelNetUse.isUseModelNet()) {
                         // Place nodes in a sensible way
-                        placeNodesInLearnedNet(learningManager.getLearnedNet ());
-                    }                     
+                        placeNodesInLearnedNet(learningManager.getLearnedNet());
+                    }
                 }
                 else
                 {
@@ -1291,6 +1291,11 @@ public class LearningDialog extends javax.swing.JDialog {
                                                stringDatabase.getString ("ErrorWindow.Title.Label"),
                                                JOptionPane.ERROR_MESSAGE);
                 e.printStackTrace ();
+            }catch (OutOfMemoryError e1) {
+                JOptionPane.showMessageDialog (null,
+                        stringDatabase.getString ("Learning.Error.OutOfMemory"),
+                        stringDatabase.getString ("ErrorWindow.Title.Label"),
+                        JOptionPane.ERROR_MESSAGE);
             }
         }
     }// GEN-LAST:event_learnButtonActionPerformed
