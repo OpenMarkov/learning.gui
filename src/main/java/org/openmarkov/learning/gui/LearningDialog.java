@@ -1531,7 +1531,8 @@ public class LearningDialog extends javax.swing.JDialog {
                 discretizeOptions.setPreferredSize(new Dimension(175,18));
                 discretizeOptions.addItemListener (new ItemListener()
                     {
-                        @Override
+                        @SuppressWarnings("unchecked")
+						@Override
                         public void itemStateChanged (ItemEvent arg0)
                         {
                             int i = 0;
