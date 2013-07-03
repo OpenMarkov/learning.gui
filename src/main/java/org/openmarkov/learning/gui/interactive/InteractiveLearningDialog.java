@@ -110,6 +110,7 @@ public class InteractiveLearningDialog extends javax.swing.JDialog implements Ed
         });
 
         btnUndo.setText(stringDatabase.getString ("Learning.Interactive.Undo"));
+        btnUndo.setEnabled(false);
         btnUndo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnUndoActionPerformed(evt);
@@ -146,6 +147,7 @@ public class InteractiveLearningDialog extends javax.swing.JDialog implements Ed
         jScrollPane1.setViewportView(jTable1);
 
         btnRedo.setText(stringDatabase.getString ("Learning.Interactive.Redo"));
+        btnRedo.setEnabled(false);
         btnRedo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnRedoActionPerformed(evt);
@@ -362,10 +364,16 @@ public class InteractiveLearningDialog extends javax.swing.JDialog implements Ed
         {
 			updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
         }
+        if (!learningManager.getLearnedNet().getPNESupport().getUndoManager().canRedo())
+        	btnRedo.setEnabled(false);
+        btnUndo.setEnabled(true);
 	}
 
 	public void undoEditHappened(UndoableEditEvent event) {
-			updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());	
+			updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
+			btnRedo.setEnabled(true);
+			if (!learningManager.getLearnedNet().getPNESupport().getUndoManager().canUndo())
+				btnUndo.setEnabled(false);
 	}
 	
 	public void undoableEditWillHappen(UndoableEditEvent event)
