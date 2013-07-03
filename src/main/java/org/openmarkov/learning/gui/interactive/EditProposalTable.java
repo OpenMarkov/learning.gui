@@ -74,7 +74,7 @@ public class EditProposalTable extends javax.swing.JTable {
 		this.addMouseListener(rowListener);
 		this.setModel(tableModel);
 		this.setDefaultRenderer(Object.class, new EditionsTableRenderer());
-		this.getColumnModel ().getColumn (0).setPreferredWidth (250);
+		this.getColumnModel ().getColumn (0).setPreferredWidth (90);
         setAutoResizeMode (AUTO_RESIZE_LAST_COLUMN);
 	}
 
