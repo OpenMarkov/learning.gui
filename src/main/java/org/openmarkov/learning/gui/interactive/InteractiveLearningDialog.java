@@ -388,12 +388,12 @@ public class InteractiveLearningDialog extends javax.swing.JDialog implements Ed
 		List<LearningEditProposal> blockedEditProposals = new ArrayList<LearningEditProposal>();
 		
 		LearningEditProposal bestEdition = learningManager.getBestEdit(onlyAllowed, onlyPositive);
-		while(showableEditProposals.size() < SHOWING_EDIT_NUM && bestEdition!=null)
+		while(showableEditProposals.size() < 30 /*SHOWING_EDIT_NUM*/ && bestEdition!=null)
 		{
 			showableEditProposals.add(bestEdition);
 			bestEdition = learningManager.getNextEdit(onlyAllowed, onlyPositive);
 		}
-		editionsTable.fill(showableEditProposals);
+		editionsTable.fill(showableEditProposals); 
 		try {
 			if (showableEditProposals.isEmpty ())
 				learningManager.getLearnedNet ().setNetworkType (BayesianNetworkType.getUniqueInstance ());
