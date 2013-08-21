@@ -127,8 +127,7 @@ public class EditProposalTable extends javax.swing.JTable {
     private void sortTable(boolean sortMode) {
 		
 		Collections.sort(rows);
-		//populateTable(rows);
-		populateTable(rows.subList(0, 8));
+		populateTable(rows);
 	}
 	
 	private class EditionsTableRenderer extends DefaultTableCellRenderer{

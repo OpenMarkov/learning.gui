@@ -22,6 +22,7 @@ package org.openmarkov.learning.gui.interactive;
 
 import java.awt.Dimension;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import javax.swing.JFrame;
@@ -388,11 +389,12 @@ public class InteractiveLearningDialog extends javax.swing.JDialog implements Ed
 		List<LearningEditProposal> blockedEditProposals = new ArrayList<LearningEditProposal>();
 		
 		LearningEditProposal bestEdition = learningManager.getBestEdit(onlyAllowed, onlyPositive);
-		while(showableEditProposals.size() < 30 /*SHOWING_EDIT_NUM*/ && bestEdition!=null)
+		while(showableEditProposals.size() < SHOWING_EDIT_NUM && bestEdition!=null)
 		{
 			showableEditProposals.add(bestEdition);
 			bestEdition = learningManager.getNextEdit(onlyAllowed, onlyPositive);
 		}
+		
 		editionsTable.fill(showableEditProposals); 
 		try {
 			if (showableEditProposals.isEmpty ())
