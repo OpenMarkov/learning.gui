@@ -317,6 +317,8 @@ public class InteractiveLearningDialog extends javax.swing.JDialog implements Ed
 	    	learningManager.goToNextPhase ();
 	        updateEditionsTable (onlyAllowed, onlyPositive, learningManager.getBlockedEdits ());
 	        learningManager.getLearnedNet ().getPNESupport ().addUndoableEditListener (this);
+	        btnRedo.setEnabled(false);
+	        btnUndo.setEnabled(true);
         }
         catch (NormalizeNullVectorException e)
         {
