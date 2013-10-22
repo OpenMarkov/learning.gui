@@ -990,6 +990,11 @@ public class LearningDialog extends javax.swing.JDialog {
                 catch (IOException ex)
                 {
                     Logger.getLogger (LearningDialog.class.getName ()).log (Level.SEVERE, null, ex);
+                    JOptionPane.showMessageDialog (null,
+                            stringDatabase.getString ("Learning.LoadError"),
+                            stringDatabase.getString ("ErrorWindow.Title.Label"),
+                            JOptionPane.ERROR_MESSAGE);
+                    ex.printStackTrace();
                 }
             }
         }

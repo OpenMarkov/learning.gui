@@ -82,6 +82,7 @@
     <Preprocessing value="Preprocessing" />
     <MustLoadACaseDatabase value="A database must be loaded." />
     <UnableToLoadModelNet value="Unable to load model network." />
+    <LoadError value ="Error loading file. Check message window for further information"/>
     <Cancel value="Cancel" />
     <General value="General   " />
     <AbsentValues value="Missing values" />

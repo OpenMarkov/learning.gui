@@ -82,6 +82,7 @@
     <Preprocessing value="Preprocesado" />
     <MustLoadACaseDatabase value="Ha de cargar una  base de datos." />
     <UnableToLoadModelNet value="No fue posible cargar la red modelo." />
+    <LoadError value ="Error al cargar el fichero. Más información en la ventana de mensajes"/>
     <Cancel value="Cancelar" />
     <General value="General   " />
     <AbsentValues value="Valores Ausentes" />
