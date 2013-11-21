@@ -1279,6 +1279,7 @@ public class LearningDialog extends javax.swing.JDialog {
                 ProbNet probNet = learningManager.getLearnedNet ();
                 setProperName (probNet);
                 NetworkPanel networkPanel = MainPanel.getUniqueInstance ().getMainPanelListenerAssistant ().createNewFrame (probNet);
+                networkPanel.setModified(true);
                 probNet.getPNESupport ().addUndoableEditListener (networkPanel);
                 this.setVisible (false);
             }
@@ -1309,8 +1310,22 @@ public class LearningDialog extends javax.swing.JDialog {
      * It avoids repeating names of other opened networks in OpenMarkov.
      */
     private void setProperName(ProbNet probNet){
+    	int index = 1;
     	String name = databasePath.substring(databasePath.lastIndexOf('\\') + 1,
-                databasePath.lastIndexOf('.')) + stringDatabase.getString("Learning.NetSuffix"); 
+                databasePath.lastIndexOf('.')) + stringDatabase.getString("Learning.NetSuffix");
+    	
+    	/* If a network with the same name is already open, try with "_1", 
+    	 * "_2"... suffixes.
+    	 */
+    	if (MainPanel.getUniqueInstance ().getMdi().getFrameByTitle(name) != null)
+    	{
+    		name += "_" + index;
+	    	while (MainPanel.getUniqueInstance ().getMdi().getFrameByTitle(name) != null)
+	    	{
+	    		index++;
+	    		name = name.substring(0, name.length() - 1) + index; 
+	    	}
+    	}
     	probNet.setName(name);
     }
     
