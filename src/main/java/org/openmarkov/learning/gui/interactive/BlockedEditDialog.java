@@ -119,7 +119,7 @@ public class BlockedEditDialog extends javax.swing.JDialog {
     	editionsTable.fill(blockedEditions);
     }
     private void btnUnblockEditActionPerformed(java.awt.event.ActionEvent evt) {  
-    	parent.editionUnblocked(editionsTable.getSelectedEdit());
+    	parent.editionUnblocked(editionsTable.getSelectedEditProposal());
     }                                       
 
     private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing

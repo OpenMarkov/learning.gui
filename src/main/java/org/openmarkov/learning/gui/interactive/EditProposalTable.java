@@ -108,6 +108,11 @@ public class EditProposalTable extends javax.swing.JTable {
 		return (getSelectedRow()>= 0)? rows.get(getSelectedRow()).edit : null;
 	}
 	
+	public LearningEditProposal getSelectedEditProposal()
+	{	
+		return (getSelectedRow()>= 0)? new LearningEditProposal(rows.get(getSelectedRow()).edit, rows.get(getSelectedRow()).motivation) : null;
+	}
+	
 	public void removeSelectedRow()
 	{
 		this.tableModel.removeRow(getSelectedRow());

@@ -283,7 +283,7 @@ public class InteractiveLearningDialog extends javax.swing.JDialog implements Ed
     private void btnBlockEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBlockEditActionPerformed
 		if(editionsTable.getSelectedEdit() != null)
 		{
-        	learningManager.blockEdit(editionsTable.getSelectedEdit());
+        	learningManager.blockEdit(editionsTable.getSelectedEditProposal());
         	updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
         }
     }//GEN-LAST:event_btnBlockEditActionPerformed
@@ -335,7 +335,7 @@ public class InteractiveLearningDialog extends javax.swing.JDialog implements Ed
 		applySelected();
 	}
 	
-	public void editionUnblocked(PNEdit edit)
+	public void editionUnblocked(LearningEditProposal edit)
 	{
 		learningManager.unblockEdit(edit);
 		updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
@@ -385,7 +385,7 @@ public class InteractiveLearningDialog extends javax.swing.JDialog implements Ed
 			WrongCriterionException {
 	}
 	
-	private void updateEditionsTable(boolean onlyAllowed, boolean onlyPositive, List<PNEdit> blockedEdits) 
+	private void updateEditionsTable(boolean onlyAllowed, boolean onlyPositive, List<LearningEditProposal> blockedEdits) 
 	{
 		List<LearningEditProposal> showableEditProposals = new ArrayList<LearningEditProposal>();
 		List<LearningEditProposal> blockedEditProposals = new ArrayList<LearningEditProposal>();
@@ -407,8 +407,8 @@ public class InteractiveLearningDialog extends javax.swing.JDialog implements Ed
 		
         if(blockedEditDialog != null)
         {
-			for(PNEdit blockedEdit : blockedEdits)
-				blockedEditProposals.add(new LearningEditProposal(blockedEdit, learningManager.getMotivation(blockedEdit)));
+			for(LearningEditProposal blockedEdit : blockedEdits)
+				blockedEditProposals.add(blockedEdit);
 
 			blockedEditDialog.fill(blockedEditProposals);
         }
