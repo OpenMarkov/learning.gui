@@ -58,10 +58,8 @@ import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.io.database.CaseDatabaseReader;
 import org.openmarkov.core.io.database.CaseDatabaseWriter;
 import org.openmarkov.core.io.database.plugin.CaseDatabaseManager;
-import org.openmarkov.core.model.graph.Graph;
-import org.openmarkov.core.model.graph.Node;
+import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.ProbNet;
-import org.openmarkov.core.model.network.ProbNode;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.VariableType;
 import org.openmarkov.learning.core.LearningManager;
@@ -1576,7 +1574,7 @@ public class LearningDialog extends javax.swing.JDialog {
                  * and is discretized, then the default option should be 'As in model'*/
                if (modelNet != null) {
                 	try {
-    					VariableType variableTypeInModel = modelNet.getProbNode(
+    					VariableType variableTypeInModel = modelNet.getNode(
     							var.getName()).getVariable().getVariableType();
     					if (variableTypeInModel == VariableType.DISCRETIZED) {
     						discretizeOptions.setSelectedItem(stringDatabase.getString("Learning.Discretize.ModelNet"));
@@ -1655,7 +1653,7 @@ public class LearningDialog extends javax.swing.JDialog {
         double left =  100.0;
         double right =  800.0;
         
-        Graph graph = learnedNet.getGraph ().copy ();
+        ProbNet graph = learnedNet.copy ();
         List<List<Node>> nodesInLevels = new ArrayList<List<Node>>(); 
         while (!graph.getNodes ().isEmpty ())
         {
@@ -1686,7 +1684,7 @@ public class LearningDialog extends javax.swing.JDialog {
                 Node realNode = null;
                 try
                 {
-                    realNode = learnedNet.getProbNode (((ProbNode)node.getObject ()).getName ()).getNode ();
+                    realNode = learnedNet.getNode (node.getName ());
                     realNode.setCoordinateX (currentX);
                     realNode.setCoordinateY (currentY);
                 }
@@ -1702,7 +1700,7 @@ public class LearningDialog extends javax.swing.JDialog {
     
     private void placeNodesInCircle (ProbNet probNet)
     {
-        List<ProbNode> nodes = probNet.getProbNodes ();
+        List<Node> nodes = probNet.getNodes ();
         double radius = 250 + nodes.size () * 2;
         double margin = 100;
         Point2D center = new Point2D.Double(radius + margin, radius + margin); 
@@ -1710,8 +1708,8 @@ public class LearningDialog extends javax.swing.JDialog {
         {
             double rad = 2 * Math.PI * i/(double)nodes.size ();
             
-            nodes.get (i).getNode ().setCoordinateX (center.getX ()+ Math.sin (rad) * radius);
-            nodes.get (i).getNode ().setCoordinateY (center.getY ()- Math.cos (rad) * radius);
+            nodes.get (i).setCoordinateX (center.getX ()+ Math.sin (rad) * radius);
+            nodes.get (i).setCoordinateY (center.getY ()- Math.cos (rad) * radius);
         }
     }
     
