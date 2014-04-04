@@ -44,7 +44,7 @@ import javax.swing.UIManager;
 import javax.swing.UnsupportedLookAndFeelException;
 
 import org.apache.commons.io.FilenameUtils;
-import org.openmarkov.core.exception.ProbNodeNotFoundException;
+import org.openmarkov.core.exception.NodeNotFoundException;
 import org.openmarkov.core.gui.dialog.io.DBReaderFileChooser;
 import org.openmarkov.core.gui.dialog.io.DBWriterFileChooser;
 import org.openmarkov.core.gui.dialog.io.NetsIO;
@@ -1579,7 +1579,7 @@ public class LearningDialog extends javax.swing.JDialog {
     					if (variableTypeInModel == VariableType.DISCRETIZED) {
     						discretizeOptions.setSelectedItem(stringDatabase.getString("Learning.Discretize.ModelNet"));
     					}
-    				} catch (ProbNodeNotFoundException e) {
+    				} catch (NodeNotFoundException e) {
     				}
                 }
                numIntervals.setEnabled(isNumeric[i] && discretizeOptions.getSelectedIndex () > 1);
@@ -1688,7 +1688,7 @@ public class LearningDialog extends javax.swing.JDialog {
                     realNode.setCoordinateX (currentX);
                     realNode.setCoordinateY (currentY);
                 }
-                catch (ProbNodeNotFoundException e)
+                catch (NodeNotFoundException e)
                 {
                 }
                 currentX += horizontalStep;
