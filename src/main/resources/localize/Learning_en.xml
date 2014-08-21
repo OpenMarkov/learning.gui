@@ -99,7 +99,7 @@
     <UseSelectedVariables value="Use selected variables" />
     <ModelNet value="Model network" />
     <Error value="Error during learning">
-        <LatentVariables value="The selected algorithm cannot learn with latent variables, please select another algorithm or another model network. This is the list of latent variables" />
+        <UnobservedVariables value="The selected algorithm cannot learn with unobserved variables, please select another algorithm or another model network. This is the list of latent variables" />
         <OutOfMemory value="OpenMarkov run out of memory while trying to learn the network. Please try again after discretizing the numeric variables."/>
     </Error>
     <NetSuffix value="_learned" />

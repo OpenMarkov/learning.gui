@@ -64,7 +64,7 @@ import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.VariableType;
 import org.openmarkov.learning.core.LearningManager;
 import org.openmarkov.learning.core.algorithm.LearningAlgorithm;
-import org.openmarkov.learning.core.exception.LatentVariablesException;
+import org.openmarkov.learning.core.exception.UnobservedVariablesException;
 import org.openmarkov.learning.core.preprocess.Discretization;
 import org.openmarkov.learning.core.preprocess.FilterDatabase;
 import org.openmarkov.learning.core.preprocess.MissingValues;
@@ -1281,10 +1281,10 @@ public class LearningDialog extends javax.swing.JDialog {
                 probNet.getPNESupport ().addUndoableEditListener (networkPanel);
                 this.setVisible (false);
             }
-            catch (LatentVariablesException e1)
+            catch (UnobservedVariablesException e1)
             {
                 JOptionPane.showMessageDialog (null,
-                                               stringDatabase.getString ("Learning.Error.LatentVariables") + " :" + e1.getLatentVariables (),
+                                               stringDatabase.getString ("Learning.Error.UnobservedVariables") + " :" + e1.getUnobservedVariables (),
                                                stringDatabase.getString ("ErrorWindow.Title.Label"),
                                                JOptionPane.ERROR_MESSAGE);
             }
