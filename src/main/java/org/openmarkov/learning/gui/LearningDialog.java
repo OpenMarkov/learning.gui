@@ -54,6 +54,7 @@ import org.openmarkov.core.gui.localize.StringDatabase;
 import org.openmarkov.core.gui.plugin.ToolPlugin;
 import org.openmarkov.core.gui.window.MainPanel;
 import org.openmarkov.core.gui.window.edition.NetworkPanel;
+import org.openmarkov.core.gui.window.mdi.MDI;
 import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.io.database.CaseDatabaseReader;
 import org.openmarkov.core.io.database.CaseDatabaseWriter;
@@ -1315,10 +1316,11 @@ public class LearningDialog extends javax.swing.JDialog {
     	/* If a network with the same name is already open, try with "_1", 
     	 * "_2"... suffixes.
     	 */
-    	if (MainPanel.getUniqueInstance ().getMdi().getFrameByTitle(name) != null)
+    	MDI mdi = MainPanel.getUniqueInstance ().getMdi();
+    	if (mdi.getFrameByTitle(name) != null || mdi.getFrameByTitle("*"+name) != null)
     	{
     		name += "_" + index;
-	    	while (MainPanel.getUniqueInstance ().getMdi().getFrameByTitle(name) != null)
+	    	while (mdi.getFrameByTitle(name) != null || mdi.getFrameByTitle("*"+name) != null)
 	    	{
 	    		index++;
 	    		name = name.substring(0, name.length() - 1) + index; 
