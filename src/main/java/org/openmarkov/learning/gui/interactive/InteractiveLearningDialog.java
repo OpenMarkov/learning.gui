@@ -50,7 +50,7 @@ import org.openmarkov.learning.gui.interactive.EditProposalTable.EditionEvent;
 public class InteractiveLearningDialog extends javax.swing.JDialog implements EditSelectionListener, PNUndoableEditListener {
 	
     public static int SHOWING_EDIT_NUM = 8;
-
+	
     /** Creates new form InteractiveLearningGUI */
     public InteractiveLearningDialog(JFrame parent, boolean modal, LearningManager learningManager) {
         super(parent, modal);
@@ -292,20 +292,24 @@ public class InteractiveLearningDialog extends javax.swing.JDialog implements Ed
     }//GEN-LAST:event_btnShowBlockedActionPerformed
 
     private void btnRunActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRunActionPerformed
-        try
-        {
-            learningManager.learn ();
-            this.setVisible (false);
-        }
-        catch (NormalizeNullVectorException e)
-        {
-            JOptionPane.showMessageDialog (null,
-                                           stringDatabase.getString ("Learning.Error")
-                                                   + ":" + e.getMessage (),
-                                                   stringDatabase.getString ("ErrorWindow.Title.Label"),
-                                           JOptionPane.ERROR_MESSAGE);
-            e.printStackTrace();
-        }
+    	if(!learningFinished)
+    	{
+	        try
+	        {
+	            learningManager.learn ();
+	            this.setVisible (false);
+	        }
+	        catch (NormalizeNullVectorException e)
+	        {
+	            JOptionPane.showMessageDialog (null,
+	                                           stringDatabase.getString ("Learning.Error")
+	                                                   + ":" + e.getMessage (),
+	                                                   stringDatabase.getString ("ErrorWindow.Title.Label"),
+	                                           JOptionPane.ERROR_MESSAGE);
+	            e.printStackTrace();
+	        }
+    	}
+    	this.setVisible (false);
     }//GEN-LAST:event_btnRunActionPerformed
 
     private void btnNextPhaseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNextPhaseActionPerformed
@@ -398,7 +402,10 @@ public class InteractiveLearningDialog extends javax.swing.JDialog implements Ed
 		editionsTable.fill(showableEditProposals); 
 		try {
 			if (showableEditProposals.isEmpty ())
+			{
 				learningManager.getLearnedNet ().setNetworkType (BayesianNetworkType.getUniqueInstance ());
+				learningFinished = true;
+			}
 		} catch (ConstraintViolationException e) {
 				e.printStackTrace ();
 		}
@@ -411,9 +418,8 @@ public class InteractiveLearningDialog extends javax.swing.JDialog implements Ed
 			blockedEditDialog.fill(blockedEditProposals);
         }
         
-        btnNextPhase.setEnabled (!showableEditProposals.isEmpty ());
-        btnRun.setEnabled (!showableEditProposals.isEmpty ());
-        btnEdit.setEnabled (!showableEditProposals.isEmpty ());
+        btnNextPhase.setEnabled (!learningFinished);
+        btnEdit.setEnabled (!learningFinished);
 	}
 	
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -435,6 +441,8 @@ public class InteractiveLearningDialog extends javax.swing.JDialog implements Ed
 	private LearningManager learningManager;
 	private boolean onlyAllowed = true, onlyPositive = true;
     private BlockedEditDialog blockedEditDialog;
+    private boolean learningFinished = false;
+
     /**
      * String database 
      */
