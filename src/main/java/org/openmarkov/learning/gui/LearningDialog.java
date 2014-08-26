@@ -1279,6 +1279,7 @@ public class LearningDialog extends javax.swing.JDialog {
                 setProperName (probNet);
                 NetworkPanel networkPanel = MainPanel.getUniqueInstance ().getMainPanelListenerAssistant ().createNewFrame (probNet);
                 networkPanel.setModified(true);
+                networkPanel.getMainPanel ().getMainPanelMenuAssistant ().updateOptionsNetworkModified(false, false);
                 probNet.getPNESupport ().addUndoableEditListener (networkPanel);
                 this.setVisible (false);
             }
@@ -1651,7 +1652,7 @@ public class LearningDialog extends javax.swing.JDialog {
     private void placeNodesInLearnedNet (ProbNet learnedNet)
     {
         double top =  0.0;
-        double bottom =  600.0;
+        double bottom =  500.0;
         double left =  100.0;
         double right =  800.0;
         
