@@ -1631,7 +1631,7 @@ public class LearningDialog extends javax.swing.JDialog {
      */
     private static String calculateTime(long elapsedTimeMillis){
         
-        StringBuffer timeString = new StringBuffer();
+        StringBuilder timeString = new StringBuilder();
         int minutes, seconds;
         
         minutes = (int) (elapsedTimeMillis / 60000);
