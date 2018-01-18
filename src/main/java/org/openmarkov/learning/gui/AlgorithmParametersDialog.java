@@ -13,7 +13,7 @@
  */
 package org.openmarkov.learning.gui;
 
-import org.openmarkov.core.gui.localize.StringDatabase;
+import org.openmarkov.gui.localize.StringDatabase;
 import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.learning.core.algorithm.LearningAlgorithm;

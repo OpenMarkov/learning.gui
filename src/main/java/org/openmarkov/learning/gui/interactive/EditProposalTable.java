@@ -36,7 +36,7 @@ import javax.swing.table.JTableHeader;
 import javax.swing.table.TableColumnModel;
 
 import org.openmarkov.core.action.PNEdit;
-import org.openmarkov.core.gui.localize.StringDatabase;
+import org.openmarkov.gui.localize.StringDatabase;
 import org.openmarkov.learning.core.util.LearningEditMotivation;
 import org.openmarkov.learning.core.util.LearningEditProposal;
 
