@@ -51,7 +51,7 @@ public class AlgorithmConfigurationManager
     }
     /**
      * Returns a learning algorithm by name. 
-     * @param name the algorithm name.
+     * @param algorithmName the algorithm name.
      * @return a learning algorithm.
      */
     public final AlgorithmParametersDialog getByName (String algorithmName)
