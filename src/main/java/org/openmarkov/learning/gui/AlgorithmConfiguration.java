@@ -7,15 +7,13 @@
 
 package org.openmarkov.learning.gui;
 
+import org.openmarkov.learning.core.algorithm.LearningAlgorithm;
+
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-import org.openmarkov.learning.core.algorithm.LearningAlgorithm;
-
-@Retention(RetentionPolicy.RUNTIME)
-@Target (ElementType.TYPE)
-public @interface AlgorithmConfiguration {
-    Class<? extends LearningAlgorithm> algorithm();
+@Retention(RetentionPolicy.RUNTIME) @Target(ElementType.TYPE) public @interface AlgorithmConfiguration {
+	Class<? extends LearningAlgorithm> algorithm();
 }

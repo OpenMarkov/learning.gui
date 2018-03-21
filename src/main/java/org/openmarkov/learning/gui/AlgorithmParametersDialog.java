@@ -11,38 +11,38 @@
  */
 package org.openmarkov.learning.gui;
 
-import org.openmarkov.gui.localize.StringDatabase;
 import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.model.network.ProbNet;
+import org.openmarkov.gui.localize.StringDatabase;
 import org.openmarkov.learning.core.algorithm.LearningAlgorithm;
-
 
 /**
  * This abstract class represents the dialog that shows the user the options
  * and parameters of each learning algorithm.
+ *
  * @author joliva
  * @author ibermejo
  */
-@SuppressWarnings("serial")
-public abstract class AlgorithmParametersDialog extends javax.swing.JDialog{
-    
-    /**
-     * String database 
-     */
-    protected StringDatabase stringDatabase = StringDatabase.getUniqueInstance ();
-    
-    /**
-     * Dialog that shows the user the options and parameters of each learning 
-     * algorithm.
-     * @param parent
-     * @param modal
-     */
-    public AlgorithmParametersDialog(java.awt.Frame parent, boolean modal){
-        super(parent, modal);
-    }
-    
-    public abstract String getDescription();
-    
-    public abstract LearningAlgorithm getInstance(ProbNet probNet, CaseDatabase database);    
-    
+@SuppressWarnings("serial") public abstract class AlgorithmParametersDialog extends javax.swing.JDialog {
+
+	/**
+	 * String database
+	 */
+	protected StringDatabase stringDatabase = StringDatabase.getUniqueInstance();
+
+	/**
+	 * Dialog that shows the user the options and parameters of each learning
+	 * algorithm.
+	 *
+	 * @param parent
+	 * @param modal
+	 */
+	public AlgorithmParametersDialog(java.awt.Frame parent, boolean modal) {
+		super(parent, modal);
+	}
+
+	public abstract String getDescription();
+
+	public abstract LearningAlgorithm getInstance(ProbNet probNet, CaseDatabase database);
+
 }
