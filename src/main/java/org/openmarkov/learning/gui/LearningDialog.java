@@ -1471,7 +1471,7 @@ import java.util.logging.Logger;
 		missingValuesComboBox.setSelectedIndex(0);
 		numIntervalsCheckBox.setSelected(false);
 		allVariablesRadioButton.setSelected(true);
-		numIntervalsSpinner.setValue(new Integer(2));
+		numIntervalsSpinner.setValue(2);
 		numIntervalsSpinner.setEnabled(false);
 		varSelectionPanel.removeAll();
 		missingValuesPanel.removeAll();

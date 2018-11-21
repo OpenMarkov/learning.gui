@@ -123,7 +123,7 @@ import java.util.List;
 	}
 
 	public interface EditSelectionListener {
-		public void editionPerformed(EditionEvent edition);
+		void editionPerformed(EditionEvent edition);
 	}
 
 	private class EditionsTableRenderer extends DefaultTableCellRenderer {
