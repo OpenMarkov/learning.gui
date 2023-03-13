@@ -24,8 +24,8 @@
         </Alpha>
         <UseModelNetVariables value="Usar las variables de la red modelo"/>
         <PC>
-            <SignificanceLevel value="Nivel de confianza">
-                <Tooltip value="Nivel de confianza"/>
+            <SignificanceLevel value="Nivel de significación">
+                <Tooltip value="Nivel de significación"/>
             </SignificanceLevel>
             <Title value="Algoritmo PC: Opciones"/>
             <IndependenceTest>
