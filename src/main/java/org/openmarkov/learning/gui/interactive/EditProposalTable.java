@@ -38,7 +38,8 @@ import java.util.List;
 /**
  * @author Inigo
  */
-@SuppressWarnings("serial") public class EditProposalTable extends javax.swing.JTable {
+@SuppressWarnings("serial")
+public class EditProposalTable extends javax.swing.JTable {
 
 	public static final boolean ASCENDING = false;
 	public static final boolean DESCENDING = true;
