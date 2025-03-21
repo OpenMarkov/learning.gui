@@ -31,6 +31,10 @@ public class LearningGUIResourceBundleProvider implements LocalizeResourcesProvi
 	public URL auxGetResource(String infix) {
 		return this.getClass().getResource(infix);
 	}
-
-
+	
+	@Override public Class<? extends LocalizeResourcesProvider> auxClass() {
+		return LearningGUIResourceBundleProvider.class;
+	}
+	
+	
 }
