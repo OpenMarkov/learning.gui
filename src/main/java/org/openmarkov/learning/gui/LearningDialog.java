@@ -231,7 +231,13 @@ import java.util.logging.Logger;
 
 		return timeString.toString();
 	}
-
+	
+	//TODO: These FileChoosers can replace those in the initComponents method to improve perfomance,
+	// but first, it is needed to study if they won't alter the current behaviour.
+	static final DBReaderFileChooser COMMON_DB_READER_CHOOSER = new DBReaderFileChooser(true);
+	static final DBWriterFileChooser COMMON_DB_WRITER_CHOOSER = new DBWriterFileChooser();
+	static final NetworkFileChooser COMMON_NETWORK_FILE_CHOOSER = new NetworkFileChooser();
+	
 	/**
 	 * This method is called from within the constructor to
 	 * initialize the form.
@@ -242,10 +248,12 @@ import java.util.logging.Logger;
 	// <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
 	@SuppressWarnings({ "unchecked", "rawtypes" }) private void initComponents() {
 		java.awt.GridBagConstraints gridBagConstraints;
-
-		databaseFileChooser = new DBReaderFileChooser(true);
-		modelNetFileChooser = new NetworkFileChooser();
-		savePreprocessFileChooser = new DBWriterFileChooser();
+		
+		var now = java.time.Instant.now();
+		databaseFileChooser = new DBReaderFileChooser(true); // COMMON_DB_READER_CHOOSER;
+		modelNetFileChooser = new NetworkFileChooser(); // COMMON_NETWORK_FILE_CHOOSER;
+		savePreprocessFileChooser = new DBWriterFileChooser(); // COMMON_DB_WRITER_CHOOSER;
+		System.out.println(java.time.Duration.between(now, java.time.Instant.now()));
 		modelNetButtonGroup = new javax.swing.ButtonGroup();
 		variablesButtonGroup = new javax.swing.ButtonGroup();
 		LearningTypeButtonGroup = new javax.swing.ButtonGroup();
