@@ -6,9 +6,9 @@ module org.openmarkov.learning.gui {
 	requires swing.layout;
 	requires java.logging;
 	requires org.openmarkov.plugin;
-	
-	exports org.openmarkov.learning.gui;
+    requires org.jetbrains.annotations;
+    requires java.desktop;
+    
+    exports org.openmarkov.learning.gui;
 	exports org.openmarkov.learning.gui.localize;
-	
-	provides org.openmarkov.gui.localize.spi.LocalizeResourcesProvider with org.openmarkov.learning.gui.localize.LearningGUIResourceBundleProvider;
 }
