@@ -8,6 +8,7 @@ module org.openmarkov.learning.gui {
 	requires org.openmarkov.plugin;
     requires org.jetbrains.annotations;
     requires java.desktop;
+    requires org.openmarkov.annotation_processing;
     
     exports org.openmarkov.learning.gui;
 	exports org.openmarkov.learning.gui.localize;
