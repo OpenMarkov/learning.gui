@@ -4,7 +4,7 @@ import org.jetbrains.annotations.NotNull;
 import org.openmarkov.annotation_processing.localization_bindings.BindLocalizations;
 import org.openmarkov.gui.localize.spi.LocalizeResourcesProvider;
 
-@BindLocalizations(filePath = "learning/gui/localize", fileIsDirectoryChild = true)
+@BindLocalizations(filePath = "learning/gui/localize/Learning_en.xml", fileIsDirectoryChild = true)
 public class LearningGUIResourceBundleProvider implements LocalizeResourcesProvider {
     
     @Override
