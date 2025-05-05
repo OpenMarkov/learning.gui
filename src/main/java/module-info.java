@@ -5,7 +5,6 @@ module org.openmarkov.learning.gui {
 	requires org.apache.commons.io;
 	requires swing.layout;
 	requires java.logging;
-	requires org.openmarkov.plugin;
     requires org.jetbrains.annotations;
     requires java.desktop;
     requires org.openmarkov.annotation_processing;
