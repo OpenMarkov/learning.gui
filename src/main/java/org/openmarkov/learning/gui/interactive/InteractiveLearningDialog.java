@@ -388,11 +388,11 @@ import java.util.List;
 				learningManager.getLearnedNet().setNetworkType(BayesianNetworkType.getUniqueInstance());
 				learningFinished = true;
 			}
-		} catch (ConstraintViolationException e) {
-			e.printStackTrace();
-		}
-
-		if (blockedEditDialog != null) {
+		} catch (org.openmarkov.core.exception.InvalidNetworkTypeException e) {
+            throw new RuntimeException(e);
+        }
+        
+        if (blockedEditDialog != null) {
 			for (LearningEditProposal blockedEdit : blockedEdits)
 				blockedEditProposals.add(blockedEdit);
 
