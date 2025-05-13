@@ -18,7 +18,7 @@
 
 package org.openmarkov.learning.gui.interactive;
 
-import org.openmarkov.gui.localize.StringDatabase;
+import org.openmarkov.core.localize.StringDatabase;
 import org.openmarkov.learning.core.util.LearningEditProposal;
 
 import java.awt.*;

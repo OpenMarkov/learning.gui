@@ -25,7 +25,7 @@ import org.openmarkov.core.exception.NormalizeNullVectorException;
 import org.openmarkov.core.exception.WrongCriterionException;
 import org.openmarkov.core.model.network.type.BayesianNetworkType;
 import org.openmarkov.gui.action.MoveNodeEdit;
-import org.openmarkov.gui.localize.StringDatabase;
+import org.openmarkov.core.localize.StringDatabase;
 import org.openmarkov.learning.core.LearningManager;
 import org.openmarkov.learning.core.util.LearningEditProposal;
 import org.openmarkov.learning.gui.interactive.EditProposalTable.EditSelectionListener;
