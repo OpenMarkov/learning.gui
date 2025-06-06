@@ -55,6 +55,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import java.util.stream.Collectors;
 
 /**
  * GUI to the learning option
@@ -78,6 +79,7 @@ import java.util.logging.Logger;
 	private static javax.swing.JTextPane caseFileTextPane;
 	private static javax.swing.JCheckBox deleteLinksModelNet;
 	private static javax.swing.JComboBox<String> discretizeComboBox;
+	private static javax.swing.JComboBox<String> variableListCombobox;
 	private static javax.swing.JPanel discretizePanel;
 	private static javax.swing.JRadioButton fromFileRadioButton;
 	private static javax.swing.JRadioButton fromOpenMarkovRadioButton;
@@ -112,12 +114,18 @@ import java.util.logging.Logger;
 	private AlgorithmConfigurationManager algorithmConfigurationManager;
 	private CaseDatabaseManager caseDbManager;
 	private AlgorithmParametersDialog optionsGUI;
+	private String selectedAlgorithm;
+	private String selectedClassVariable;
 	// Variables declaration - do not modify//GEN-BEGIN:variables
 	private javax.swing.JLabel AlgorithmLabel;
+	private JLabel classVariableLabel;
 	private javax.swing.JRadioButton InteractiveLearningRadioButton;
 	private javax.swing.ButtonGroup LearningTypeButtonGroup;
 	private javax.swing.JComboBox<String> algorithmComboBox;
 	private javax.swing.JRadioButton automaticLearningRadioButton;
+	private javax.swing.ButtonGroup algorithmTypeGroup;
+	private javax.swing.JRadioButton generativeAlgorithmType;
+	private javax.swing.JRadioButton discriminativeAlgorithmType;
 	private javax.swing.JPanel generalPanel;
 	private javax.swing.JTabbedPane generalTabbedPane;
 	private javax.swing.JLabel jLabel1;
@@ -143,6 +151,7 @@ import java.util.logging.Logger;
 	private javax.swing.JButton loadCaseFileButton;
 	private javax.swing.ButtonGroup modelNetButtonGroup;
 	private javax.swing.JPanel modelNetPanel;
+	private javax.swing.JPanel discriminativeNetPanel;
 	private javax.swing.JButton optionsButton;
 	private javax.swing.JTextArea optionsTextArea;
 	private javax.swing.JPanel showVariablesPanel;
@@ -266,6 +275,9 @@ import java.util.logging.Logger;
 		jLabel1 = new javax.swing.JLabel();
 		jPanel3 = new javax.swing.JPanel();
 		AlgorithmLabel = new javax.swing.JLabel();
+		classVariableLabel = new javax.swing.JLabel();
+		algorithmComboBox = new javax.swing.JComboBox<String>();
+		variableListCombobox = new javax.swing.JComboBox<String>();
 		algorithmComboBox = new javax.swing.JComboBox<String>();
 		jPanel6 = new javax.swing.JPanel();
 		jScrollPane1 = new javax.swing.JScrollPane();
@@ -275,6 +287,11 @@ import java.util.logging.Logger;
 		InteractiveLearningRadioButton = new javax.swing.JRadioButton();
 		automaticLearningRadioButton = new javax.swing.JRadioButton();
 		modelNetPanel = new javax.swing.JPanel();
+		algorithmTypeGroup = new javax.swing.ButtonGroup();
+		generativeAlgorithmType = new javax.swing.JRadioButton();
+		discriminativeAlgorithmType = new javax.swing.JRadioButton();
+		modelNetPanel = new javax.swing.JPanel();
+		discriminativeNetPanel = new javax.swing.JPanel();
 		jPanel2 = new javax.swing.JPanel();
 		noModelNetRadioButton = new javax.swing.JRadioButton();
 		fromFileRadioButton = new javax.swing.JRadioButton();
@@ -327,6 +344,7 @@ import java.util.logging.Logger;
 		loadCaseFileButton.addActionListener(new java.awt.event.ActionListener() {
 			public void actionPerformed(java.awt.event.ActionEvent evt) {
 				loadCaseFileButtonActionPerformed(evt);
+				updateVariableListCombobox();
 			}
 		});
 
@@ -352,124 +370,11 @@ import java.util.logging.Logger;
 										org.jdesktop.layout.GroupLayout.PREFERRED_SIZE).add(25, 25, 25)
 								.add(loadCaseFileButton))
 						.addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
-
-		jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(stringDatabase.getString("Learning.Algorithm")));
-		jPanel3.setPreferredSize(new java.awt.Dimension(600, 203));
-
-		AlgorithmLabel.setText(stringDatabase.getString("Learning.Algorithm"));
-
-		algorithmComboBox.setModel(new javax.swing.DefaultComboBoxModel(LearningManager.getAlgorithmNames().toArray()));
-		algorithmComboBox.addActionListener(new java.awt.event.ActionListener() {
-			public void actionPerformed(java.awt.event.ActionEvent evt) {
-				algorithmComboBoxActionPerformed(evt);
-			}
-		});
-
-		String selectedAlgorithm = (String) algorithmComboBox.getSelectedItem();
-		optionsGUI = algorithmConfigurationManager.getByName(selectedAlgorithm);
-		optionsButton.setEnabled(optionsGUI != null);
-		optionsTextArea.setText((optionsGUI != null) ? optionsGUI.getDescription() : "");
-
-		org.jdesktop.layout.GroupLayout jPanel6Layout = new org.jdesktop.layout.GroupLayout(jPanel6);
-		jPanel6.setLayout(jPanel6Layout);
-		jPanel6Layout.setHorizontalGroup(
-				jPanel6Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(0, 0, Short.MAX_VALUE));
-		jPanel6Layout.setVerticalGroup(
-				jPanel6Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(0, 0, Short.MAX_VALUE));
-
-		optionsTextArea.setColumns(20);
-		optionsTextArea.setRows(3);
-		//TODO: Set default
-		//optionsTextArea.setText(HillClimbingOptionsGUI.getUniqueInstance(parent).getDescription());
-		jScrollPane1.setViewportView(optionsTextArea);
-
-		optionsButton.setText(stringDatabase.getString("Learning.Options"));
-		optionsButton.addActionListener(new java.awt.event.ActionListener() {
-			public void actionPerformed(java.awt.event.ActionEvent evt) {
-				optionsButtonActionPerformed(evt);
-			}
-		});
-
-		org.jdesktop.layout.GroupLayout jPanel3Layout = new org.jdesktop.layout.GroupLayout(jPanel3);
-		jPanel3.setLayout(jPanel3Layout);
-		jPanel3Layout.setHorizontalGroup(jPanel3Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-				.add(jPanel3Layout.createSequentialGroup().addContainerGap()
-						.add(jPanel6, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE,
-								org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-				.add(jPanel3Layout.createSequentialGroup().add(33, 33, 33)
-						.add(jPanel3Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-								.add(jPanel3Layout.createSequentialGroup().add(AlgorithmLabel).add(40, 40, 40)
-										.add(algorithmComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 369,
-												org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-										.add(0, 0, Short.MAX_VALUE)).add(jScrollPane1)).add(18, 18, 18)
-						.add(optionsButton)
-						.addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
-		jPanel3Layout.setVerticalGroup(jPanel3Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-				.add(jPanel3Layout.createSequentialGroup()
-						.add(jPanel3Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE)
-								.add(AlgorithmLabel)
-								.add(algorithmComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE,
-										org.jdesktop.layout.GroupLayout.DEFAULT_SIZE,
-										org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
-						.addPreferredGap(org.jdesktop.layout.LayoutStyle.UNRELATED)
-						.add(jPanel3Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-								.add(optionsButton).add(jScrollPane1, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE,
-										org.jdesktop.layout.GroupLayout.DEFAULT_SIZE,
-										org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)).add(22, 22, 22)
-						.add(jPanel6, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE,
-								org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).addContainerGap()));
-
-		jPanel7.setBorder(
-				javax.swing.BorderFactory.createTitledBorder(stringDatabase.getString("Learning.LearningType")));
-
-		LearningTypeButtonGroup.add(InteractiveLearningRadioButton);
-		InteractiveLearningRadioButton.setText(stringDatabase.getString("Learning.Interactive"));
-
-		LearningTypeButtonGroup.add(automaticLearningRadioButton);
-		automaticLearningRadioButton.setText(stringDatabase.getString("Learning.Automatic"));
-		InteractiveLearningRadioButton.setSelected(true);
-
-		org.jdesktop.layout.GroupLayout jPanel7Layout = new org.jdesktop.layout.GroupLayout(jPanel7);
-		jPanel7.setLayout(jPanel7Layout);
-		jPanel7Layout.setHorizontalGroup(jPanel7Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-				.add(jPanel7Layout.createSequentialGroup().add(33, 33, 33)
-						.add(jPanel7Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-								.add(automaticLearningRadioButton).add(InteractiveLearningRadioButton))
-						.addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
-		jPanel7Layout.setVerticalGroup(jPanel7Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-				.add(jPanel7Layout.createSequentialGroup().add(InteractiveLearningRadioButton)
-						.addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED).add(automaticLearningRadioButton)
-						.addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
-
-		org.jdesktop.layout.GroupLayout generalPanelLayout = new org.jdesktop.layout.GroupLayout(generalPanel);
-		generalPanel.setLayout(generalPanelLayout);
-		generalPanelLayout.setHorizontalGroup(
-				generalPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-						.add(generalPanelLayout.createSequentialGroup().addContainerGap().add(generalPanelLayout
-								.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING, false)
-								.add(jPanel3, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE,
-										org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-								.add(jPanel1, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE,
-										org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-								.add(jPanel7, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE,
-										org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-								.addContainerGap()));
-		generalPanelLayout.setVerticalGroup(
-				generalPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-						.add(generalPanelLayout.createSequentialGroup().addContainerGap()
-								.add(jPanel1, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE,
-										org.jdesktop.layout.GroupLayout.DEFAULT_SIZE,
-										org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-								.addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-								.add(jPanel3, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 121,
-										org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-								.addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED,
-										org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-								.add(jPanel7, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE,
-										org.jdesktop.layout.GroupLayout.DEFAULT_SIZE,
-										org.jdesktop.layout.GroupLayout.PREFERRED_SIZE).add(50, 50, 50)));
-
-		generalTabbedPane.addTab(stringDatabase.getString("Learning.General"), generalPanel);
+		
+		buildAlgorithmSelectionPanel();
+		buildLearningTypePanel();
+		
+		
 
 		jPanel2.setBorder(
 				javax.swing.BorderFactory.createTitledBorder(stringDatabase.getString("Learning.ChooseModelNet")));
@@ -964,7 +869,7 @@ import java.util.logging.Logger;
 								org.jdesktop.layout.GroupLayout.PREFERRED_SIZE).add(0, 0, Short.MAX_VALUE)));
 		layout.setVerticalGroup(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
 				.add(layout.createSequentialGroup()
-						.add(generalTabbedPane, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 359,
+						.add(generalTabbedPane, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 400,
 								org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
 						.addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
 						.add(jPanel5, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE,
@@ -973,7 +878,214 @@ import java.util.logging.Logger;
 
 		pack();
 	}// </editor-fold>//GEN-END:initComponents
-
+	
+	/**
+	 * This method is aimed to build the Algorithm Selection sub-panel at the General Tab
+	 */
+	private void buildAlgorithmSelectionPanel(){
+		
+		jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(stringDatabase.getString("Learning.Algorithm")));
+		
+		generativeAlgorithmType.setText(stringDatabase.getString("Learning.Algorithm.Type.Generative"));
+		discriminativeAlgorithmType.setText(stringDatabase.getString("Learning.Algorithm.Type.Discriminative"));
+		generativeAlgorithmType.setSelected(true);
+		algorithmTypeGroup.add(generativeAlgorithmType);
+		algorithmTypeGroup.add(discriminativeAlgorithmType);
+		
+		generativeAlgorithmType.addActionListener(new java.awt.event.ActionListener() {
+			public void actionPerformed(java.awt.event.ActionEvent evt) {
+				setAlgorithmDefaults();
+			}
+		});
+		
+		discriminativeAlgorithmType.addActionListener(new java.awt.event.ActionListener() {
+			public void actionPerformed(java.awt.event.ActionEvent evt) {
+				setAlgorithmDefaults();
+			}
+		});
+		
+		
+		setAlgorithmDefaults();
+		algorithmComboBox.addActionListener(new java.awt.event.ActionListener() {
+			public void actionPerformed(java.awt.event.ActionEvent evt) {
+				algorithmComboBoxActionPerformed(evt);
+			}
+		});
+		
+		selectedAlgorithm = (String) algorithmComboBox.getSelectedItem();
+		optionsGUI = algorithmConfigurationManager.getByName(selectedAlgorithm);
+		optionsButton.setEnabled(optionsGUI != null);
+		optionsTextArea.setText((optionsGUI != null) ? optionsGUI.getDescription() : "");
+		
+		org.jdesktop.layout.GroupLayout jPanel6Layout = new org.jdesktop.layout.GroupLayout(jPanel6);
+		jPanel6.setLayout(jPanel6Layout);
+		jPanel6Layout.setHorizontalGroup(
+				jPanel6Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(0, 0, Short.MAX_VALUE));
+		jPanel6Layout.setVerticalGroup(
+				jPanel6Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(0, 0, Short.MAX_VALUE));
+		
+		optionsTextArea.setColumns(20);
+		optionsTextArea.setRows(3);
+		jScrollPane1.setViewportView(optionsTextArea);
+		
+		optionsButton.setText(stringDatabase.getString("Learning.Options"));
+		optionsButton.addActionListener(new java.awt.event.ActionListener() {
+			public void actionPerformed(java.awt.event.ActionEvent evt) {
+				optionsButtonActionPerformed(evt);
+			}
+		});
+		
+		org.jdesktop.layout.GroupLayout jPanel3Layout = new org.jdesktop.layout.GroupLayout(jPanel3);
+		
+		variableListCombobox.setVisible(false);
+		classVariableLabel.setText(stringDatabase.getString("Learning.Variable.Class"));
+		classVariableLabel.setHorizontalTextPosition(SwingConstants.RIGHT);
+		jPanel3Layout.setHorizontalGroup(
+				jPanel3Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+							 .add(jPanel3Layout.createSequentialGroup().addContainerGap()
+											   .add(jPanel6, GroupLayout.PREFERRED_SIZE,
+													GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE))
+							 
+							 .add(jPanel3Layout.createSequentialGroup().add(33, 33, 33)
+											   .add(jPanel3Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+																 .add(jPanel3Layout.createSequentialGroup()
+																				   .add(generativeAlgorithmType).add(discriminativeAlgorithmType)
+																				   .add(40, 40, 40)
+																				   
+																				   .add(0, 0, Short.MAX_VALUE))
+																 .add(jScrollPane1)).add(18, 18, 18)
+											   .add(optionsButton)
+											   .addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+							 )
+							 .add(jPanel3Layout.createSequentialGroup().add(33, 33, 33)
+											   .add(algorithmComboBox, GroupLayout.PREFERRED_SIZE, 200, GroupLayout.PREFERRED_SIZE)
+											   .addPreferredGap(org.jdesktop.layout.LayoutStyle.UNRELATED)
+							 )
+							 .add(jPanel3Layout.createSequentialGroup().add(33, 33, 33)
+											   .add(jPanel3Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+																 .add(jPanel3Layout.createSequentialGroup()
+																				   .add(classVariableLabel)
+																				   .add(40, 40, 40)
+																				   .add(variableListCombobox, GroupLayout.PREFERRED_SIZE, 200,	GroupLayout.PREFERRED_SIZE)
+																				   .add(0, 0, Short.MAX_VALUE))))
+		);
+		
+		
+		jPanel3Layout.setVerticalGroup(jPanel3Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+													.add(jPanel3Layout.createSequentialGroup()
+																	  .add(jPanel3Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE)
+																						.add(generativeAlgorithmType).add(discriminativeAlgorithmType)
+																	  )
+																	  .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
+																	  .add(algorithmComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE,
+																		   org.jdesktop.layout.GroupLayout.DEFAULT_SIZE,
+																		   org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
+																	  .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
+																	  .add(jPanel3Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE)
+																						.add(classVariableLabel)
+																						.add(variableListCombobox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE,
+																							 org.jdesktop.layout.GroupLayout.DEFAULT_SIZE,
+																							 org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
+																	  .addPreferredGap(org.jdesktop.layout.LayoutStyle.UNRELATED)
+																	  .add(jPanel3Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+																						.add(optionsButton).add(jScrollPane1, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE,
+																												org.jdesktop.layout.GroupLayout.DEFAULT_SIZE,
+																												org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)).add(22, 22, 22)
+																	  .add(jPanel6, GroupLayout.PREFERRED_SIZE,
+																		   org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE).addContainerGap()
+													));
+		
+		jPanel3.setLayout(jPanel3Layout);
+		generalTabbedPane.addTab(stringDatabase.getString("Learning.General"), generalPanel);
+	}
+	
+	/**
+	 * This method is aimed to build the Learning Type Selection (Automated vs Interactive) menu at the
+	 * bottom of the General Tab
+	 */
+	private void buildLearningTypePanel(){
+		
+		jPanel7.setBorder(
+				javax.swing.BorderFactory.createTitledBorder(stringDatabase.getString("Learning.LearningType")));
+		
+		LearningTypeButtonGroup.add(InteractiveLearningRadioButton);
+		InteractiveLearningRadioButton.setText(stringDatabase.getString("Learning.Interactive"));
+		
+		LearningTypeButtonGroup.add(automaticLearningRadioButton);
+		automaticLearningRadioButton.setText(stringDatabase.getString("Learning.Automatic"));
+		InteractiveLearningRadioButton.setSelected(true);
+		
+		org.jdesktop.layout.GroupLayout jPanel7Layout = new org.jdesktop.layout.GroupLayout(jPanel7);
+		jPanel7.setLayout(jPanel7Layout);
+		jPanel7Layout.setHorizontalGroup(jPanel7Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+													  .add(jPanel7Layout.createSequentialGroup().add(33, 33, 33)
+																		.add(jPanel7Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+																						  .add(automaticLearningRadioButton).add(InteractiveLearningRadioButton))
+																		.addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
+		jPanel7Layout.setVerticalGroup(jPanel7Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+													.add(jPanel7Layout.createSequentialGroup().add(InteractiveLearningRadioButton)
+																	  .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED).add(automaticLearningRadioButton)
+																	  .addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
+		
+		org.jdesktop.layout.GroupLayout generalPanelLayout = new org.jdesktop.layout.GroupLayout(generalPanel);
+		generalPanel.setLayout(generalPanelLayout);
+		generalPanelLayout.setHorizontalGroup(
+				generalPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+								  .add(generalPanelLayout.createSequentialGroup().addContainerGap().add(generalPanelLayout
+																												.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+																												.add(jPanel3, GroupLayout.PREFERRED_SIZE,
+																													 org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+																												.add(jPanel1, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE,
+																													 org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+																												.add(jPanel7, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE,
+																													 org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+														 .addContainerGap()));
+		generalPanelLayout.setVerticalGroup(
+				generalPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+								  .add(generalPanelLayout.createSequentialGroup().addContainerGap()
+														 .add(jPanel1, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE,
+															  org.jdesktop.layout.GroupLayout.DEFAULT_SIZE,
+															  org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
+														 .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
+														 .add(jPanel3, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE,
+															  org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
+														 .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
+														 .add(jPanel7, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE,
+															  org.jdesktop.layout.GroupLayout.DEFAULT_SIZE,
+															  org.jdesktop.layout.GroupLayout.PREFERRED_SIZE).add(50, 50, 50)));
+	}
+	
+	
+	/**
+	 * Depending on the algorithm this method enables/disables the variable combobox
+	 * that is consumed by the bayesian derived models
+	 */
+	private void updateVariableListCombobox(){
+		try{
+			List<String> variableList = getSelectedVariables()!=null ? getSelectedVariables().stream().map(Variable::getName).collect(Collectors.toList()) : new ArrayList<>();
+			//database!= null && database.getVariables()!=null && !database.getVariables().isEmpty()?
+			boolean discriminativeAlgorithm = LearningManager.getDiscriminativeAlgorithmNames().contains(algorithmComboBox.getSelectedItem());
+			//jScrollPane1.setVisible(!discriminativeAlgorithm);
+			//optionsButton.setVisible(!discriminativeAlgorithm);
+			variableListCombobox.setEnabled(discriminativeAlgorithm);
+			variableListCombobox.setVisible(discriminativeAlgorithm);
+			variableListCombobox.setModel(new javax.swing.DefaultComboBoxModel(getSelectedVariables().toArray()));
+			variableListCombobox.addActionListener(new java.awt.event.ActionListener() {
+				public void actionPerformed(java.awt.event.ActionEvent evt) {
+					
+					//algorithmComboBoxActionPerformed(evt);
+				}
+			});
+			jPanel3.revalidate();
+			variableListCombobox.revalidate();
+			
+		}catch (Exception e){
+		
+		}
+		
+	}
+	
+	
 	@SuppressWarnings("unchecked") private void missingValuesComboBoxActionPerformed(java.awt.event.ActionEvent evt) {
 		//GEN-FIRST:event_ausentValuesComboBoxActionPerformed
 		String selected = (String) missingValuesComboBox.getSelectedItem();
@@ -1230,6 +1342,7 @@ import java.util.logging.Logger;
 
 				if (optionsGUI != null) {
 					learningAlgorithm = optionsGUI.getInstance(learningManager.getLearnedNet(), discretizedDB);
+					setClassVariable(learningAlgorithm);
 				} else {
 					learningAlgorithm = learningManager
 							.getAlgorithmInstance(algorithmComboBox.getSelectedItem().toString());
@@ -1253,7 +1366,7 @@ import java.util.logging.Logger;
 							elapsedTimeMillis) + "\n");
 					if (modelNetUse == null || !modelNetUse.isUseModelNet()) {
 						// Place nodes in a sensible way
-						placeNodesInLearnedNet(learningManager.getLearnedNet());
+						placeNodesInCircle(learningManager.getLearnedNet());
 					}
 				} else {
 					// INTERACTIVE LEARNING
@@ -1472,8 +1585,38 @@ import java.util.logging.Logger;
 		optionsGUI = algorithmConfigurationManager.getByName(selectedAlgorithm);
 		optionsButton.setEnabled(optionsGUI != null);
 		optionsTextArea.setText((optionsGUI != null) ? optionsGUI.getDescription() : "");
+		updateVariableListCombobox();
 	}//GEN-LAST:event_algorithmComboBoxActionPerformed
-
+	
+	
+	private void algorithmTypeRadioButtonActionPerformed(java.awt.event.ActionEvent evt){
+		setAlgorithmDefaults();
+	}
+	
+	private void setAlgorithmDefaults(){
+		setDefaultAlgorithmConfiguration(discriminativeAlgorithmType.isSelected());
+		jPanel3.revalidate();
+	}
+	
+	
+	private void setDefaultAlgorithmConfiguration(boolean discriminative){
+		
+		variableListCombobox.setEnabled(discriminative);
+		variableListCombobox.setVisible(discriminative);
+		classVariableLabel.setVisible(discriminative);
+		algorithmComboBox.setModel(new javax.swing.DefaultComboBoxModel(
+				(discriminative?LearningManager.getDiscriminativeAlgorithmNames():LearningManager.getGenerativeAlgorithmNames()).toArray()));
+		variableListCombobox.setModel(new javax.swing.DefaultComboBoxModel(getSelectedVariables().toArray()));
+		if(!discriminative){
+			variableListCombobox.setSelectedItem(null);
+		}
+		selectedAlgorithm = (String) algorithmComboBox.getSelectedItem();
+		optionsGUI = algorithmConfigurationManager.getByName(selectedAlgorithm);
+		optionsButton.setEnabled(optionsGUI != null);
+		optionsTextArea.setText((optionsGUI != null) ? optionsGUI.getDescription() : "");
+	}
+	
+	
 	private void resetVariablePanel() {
 		discretizeComboBox.setSelectedIndex(0);
 		missingValuesComboBox.setSelectedIndex(0);
@@ -1633,7 +1776,16 @@ import java.util.logging.Logger;
 	}
 
 	private void placeNodesInCircle(ProbNet probNet) {
-		List<Node> nodes = probNet.getNodes();
+		List<Node> nodes = new ArrayList<Node>();
+		try {
+			if(selectedClassVariable!=null && !selectedClassVariable.isEmpty()){
+				nodes.add(probNet.getNode(selectedClassVariable));
+			}
+		} catch (NodeNotFoundException e) {
+		
+		}
+		nodes.addAll(probNet.getNodes().stream().filter(n-> n.getName()!=selectedClassVariable).collect(Collectors.toList()));
+
 		double radius = 250 + nodes.size() * 2;
 		double margin = 100;
 		Point2D center = new Point2D.Double(radius + margin, radius + margin);
@@ -1645,6 +1797,13 @@ import java.util.logging.Logger;
 		}
 	}
 	// End of variables declaration//GEN-END:variables
-
+	
+	
+	private void setClassVariable(LearningAlgorithm learningAlgorithm){
+		selectedClassVariable = variableListCombobox.getSelectedItem().toString()!=null && !variableListCombobox.getSelectedItem().toString().isEmpty()?
+				variableListCombobox.getSelectedItem().toString():"";
+		learningAlgorithm.setClassVariableName(selectedClassVariable);
+	}
+	
 }
 

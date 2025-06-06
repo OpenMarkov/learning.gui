@@ -14,7 +14,15 @@
             <Eliminate value="Eliminar registros con valores ausentes"/>
         </MissingValues>
         <Open value="Abrir"/>
-        <Algorithm value="Algoritmo"/>
+        <Algorithm value="Algoritmo">
+            <Type value="Tipo de algoritmo">
+                <Discriminative value="Discriminativo (clasificador)"/>
+                <Generative value="Generativo"/>
+            </Type>
+        </Algorithm>
+        <Variable value="Variable">
+            <Class value="Variable de clase"/>
+        </Variable>
         <ModelNetUseOnlyPositions value="Usar la información de los nodos"/>
         <AllowLinkRemoval value="Permitir borrar enlaces"/>
         <Alpha>
@@ -78,7 +86,7 @@
         <SameIntervalNumber value="Mismo número intervalos"/>
         <TreatAbsentValues value="Tratar valores ausentes:"/>
         <DefaultOption value="Especificar para cada variable"/>
-        <InitialValues value="Valores Iniciales"/>
+        <InitialValues value="Restaurar valores"/>
         <Discretization value="Discretización"/>
         <TakeOpenModelNet value="Tomar la red abierta en OpenMarkov"/>
         <Automatic value="Aprendizaje automático"/>
@@ -116,6 +124,55 @@
         <OpenDatabase value="Abrir conjunto de datos"/>
         <Label value="Aprendizaje"/>
         <Mnemonic value="a"/>
+        <NotAllowedEdit value="Edición no permitida "/>
+        <DiscriminativeAlgorithm value="Algoritmos Discriminativos (Clasificación)"/>
+        <TreeAugmentedNaiveBayes>
+            <Title value="Algoritmo TAN : Opciones"/>
+            <Metric value="Métrica"/>
+            <Algorithm value="Bayes ingenuo aumentado a árbol (TAN) "/>
+            <IncorrectParameter value="El parámetro alpha debe ser un valor numérico entre 0 y 1"/>
+        </TreeAugmentedNaiveBayes>
+        <SelectiveNaiveBayes>
+            <Title value="Algoritmo SNB : Opciones"/>
+            <Metric value="Métrica"/>
+            <Algorithm value="Clasificador bayesiano ingenuo selectivo "/>
+            <IncorrectParameter value="El parámetro alpha debe ser un valor numérico entre 0 y 1"/>
+            <Forward value="Hacia delante"/>
+        </SelectiveNaiveBayes>
+        <SuperParentNaiveBayes>
+            <Title value="Algoritmo SPNB : Opciones"/>
+            <Metric value="Métrica"/>
+            <Algorithm value="Clasificador bayesiano ingenuo aumentado a Superparent "/>
+            <IncorrectParameter value="El parámetro alpha debe ser un valor numérico entre 0 y 1"/>
+            <SameSP value="SP único ">
+                <Tooltip value="El nodo SP será común a todos los atributos"/>
+            </SameSP>
+        </SuperParentNaiveBayes>
+        <KDB>
+            <Title value="Algoritmo KDB : Opciones"/>
+            <Metric value="Métrica"/>
+            <Metrics value="Métricas"/>
+            <Algorithm value="Clasificador bayesiano con k-dependencias (kDB) "/>
+            <kValue value="Valor k">
+                <Tooltip
+                        value="Máximo número de padres que pueden ser añadidos a cada nodo sin tener en cuenta la variable de clase"/>
+            </kValue>
+            <IncorrectParameter value="El parámetro alpha debe ser un valor numérico entre 0 y 1"/>
+            <KIncorrectParents value="El valor k debe ser un entero mayor o igual que 0"/>
+        </KDB>
+        <FANB>
+            <Title value="Algoritmo FAN : Opciones"/>
+            <Metric value="Métrica"/>
+            <Metrics value="Métricas"/>
+            <Algorithm value="Bayes ingenuo aumentado a bosque (FAN)"/>
+            <IncorrectParameter value="El parámetro alpha debe ser un valor numérico entre 0 y 1"/>
+        </FANB>
+        <NaiveBayes>
+            <Title value="Algoritmo NB : Opciones"/>
+            <Metric value="Métrica"/>
+            <Algorithm value="Algoritmo bayesiano ingenuo (NB)"/>
+            <IncorrectParameter value="El parámetro alpha debe ser un valor numérico entre 0 y 1"/>
+        </NaiveBayes>
     </Learning>
 </properties>
 

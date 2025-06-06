@@ -14,7 +14,15 @@
             <Eliminate value="Erase records with missing values"/>
         </MissingValues>
         <Open value="Open"/>
-        <Algorithm value="Algorithm"/>
+        <Algorithm value="Algorithm">
+            <Type value ="Algorithm type">
+                <Discriminative value ="Discriminative (Classifier)"/>
+                <Generative value ="Generative"/>
+            </Type>
+        </Algorithm>
+        <Variable value = "Variable">
+            <Class value = "Class variable"/>
+        </Variable>
         <ModelNetUseOnlyPositions value="Use the information of the nodes"/>
         <AllowLinkRemoval value="Allow link removal"/>
         <Alpha>
@@ -23,6 +31,7 @@
                     value="Alpha parameter used during the structural learning.&#xA;Its value must be inside the interval [0, 1].&#xA;A value of 1 corresponds to the Laplace correction.&#xA;A value of 0 implies using no correction.&#xA;"/>
         </Alpha>
         <UseModelNetVariables value="Use only the variables in the model network"/>
+        <NotAllowedEdit value="Not allowed edit "/>
         <PC>
             <SignificanceLevel value="Significance Level">
                 <Tooltip value="Significance Level"/>
@@ -115,6 +124,54 @@
         <OpenDatabase value="Open dataset"/>
         <Label value="Learning"/>
         <Mnemonic value="l"/>
+        <DiscriminativeAlgorithm value="Discriminative Algorithms (Classifiers)"/>
+        <TreeAugmentedNaiveBayes>
+            <Title value="TANB Algorithm : Options"/>
+            <Metric value="Metric"/>
+            <Algorithm value="Tree augmented naive bayes "/>
+            <IncorrectParameter value="The alpha parameter must be a numeric value between 0 an 1"/>
+        </TreeAugmentedNaiveBayes>
+        <DiscriminativeAlgorithm value="Discriminative Algorithms (classifiers)"/>
+        <SelectiveNaiveBayes>
+            <Title value="SNB Algorithm : Options"/>
+            <Metric value="Metric"/>
+            <Algorithm value="Selective naive bayes "/>
+            <IncorrectParameter value="The alpha parameter must be a numeric value between 0 an 1"/>
+            <Forward value="Forward"/>
+        </SelectiveNaiveBayes>
+        <SuperParentNaiveBayes>
+            <Title value="SPNB Algorithm : Options"/>
+            <Metric value="Metric"/>
+            <Algorithm value="Superparent naive bayes "/>
+            <IncorrectParameter value="The alpha parameter must be a numeric value between 0 an 1"/>
+            <SameSP value="Unique superparent ">
+                <Tooltip value="If selected only the superparent would be commont to all features"/>
+            </SameSP>
+        </SuperParentNaiveBayes>
+        <KDB>
+            <Title value="KDB Algorithm : Options"/>
+            <Metric value="Metric"/>
+            <Metrics value="Metrics"/>
+            <Algorithm value="K-Dependence bayesian "/>
+            <kValue value = "k Value">
+                <Tooltip value="Maximum number of parents, apart from the class variable, that can be set to each node"/>
+            </kValue>
+            <IncorrectParameter value="The alpha parameter must be a numeric value between 0 an 1"/>
+            <KIncorrectParents value="The k value must be an integer greater or equals to 0"/>
+        </KDB>
+        <FANB>
+            <Title value="FANB Algorithm : Options"/>
+            <Metric value="Metric"/>
+            <Metrics value="Metrics"/>
+            <Algorithm value="Forest augmented naive bayes "/>
+            <IncorrectParameter value="The alpha parameter must be a numeric value between 0 an 1"/>
+        </FANB>
+        <NaiveBayes>
+            <Title value="NB Algorithm : Options"/>
+            <Metric value="Metric"/>
+            <Algorithm value="Naive bayes"/>
+            <IncorrectParameter value="The alpha parameter must be a numeric value between 0 an 1"/>
+        </NaiveBayes>
     </Learning>
 </properties>
 
