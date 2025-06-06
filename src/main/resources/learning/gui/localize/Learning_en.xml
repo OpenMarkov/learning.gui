@@ -124,7 +124,6 @@
         <OpenDatabase value="Open dataset"/>
         <Label value="Learning"/>
         <Mnemonic value="l"/>
-        <DiscriminativeAlgorithm value="Discriminative Algorithms (Classifiers)"/>
         <TreeAugmentedNaiveBayes>
             <Title value="TANB Algorithm : Options"/>
             <Metric value="Metric"/>
