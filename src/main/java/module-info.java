@@ -1,4 +1,4 @@
-module org.openmarkov.learning.gui {
+open module org.openmarkov.learning.gui {
 	requires org.openmarkov.core;
 	requires org.openmarkov.gui;
 	requires org.openmarkov.learning.core;
