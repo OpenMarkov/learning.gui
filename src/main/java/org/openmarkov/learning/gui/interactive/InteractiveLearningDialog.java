@@ -311,18 +311,12 @@ import java.util.List;
     
     private void btnNextPhaseActionPerformed(
             java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNextPhaseActionPerformed
-        try {
-            learningManager.getLearnedNet().getPNESupport().removeUndoableEditListener(this);
-            learningManager.goToNextPhase();
-            updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
-            learningManager.getLearnedNet().getPNESupport().addUndoableEditListener(this);
-            btnRedo.setEnabled(false);
-            btnUndo.setEnabled(true);
-        } catch (NormalizeNullVectorException e) {
-            JOptionPane.showMessageDialog(null, stringDatabase.getString("Learning.Error") + ":" + e.getMessage(),
-                                          stringDatabase.getString("ErrorWindow.Title.Label"), JOptionPane.ERROR_MESSAGE);
-            e.printStackTrace();
-        }
+        learningManager.getLearnedNet().getPNESupport().removeUndoableEditListener(this);
+        learningManager.goToNextPhase();
+        updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
+        learningManager.getLearnedNet().getPNESupport().addUndoableEditListener(this);
+        btnRedo.setEnabled(false);
+        btnUndo.setEnabled(true);
     }//GEN-LAST:event_btnNextPhaseActionPerformed
     
     public void editionPerformed(EditionEvent editionEvent) {
@@ -369,9 +363,7 @@ import java.util.List;
             btnUndo.setEnabled(false);
     }
     
-    public void undoableEditWillHappen(UndoableEditEvent event)
-            throws ConstraintViolationException, NonProjectablePotentialException,
-            WrongCriterionException {
+    public void undoableEditWillHappen(UndoableEditEvent event) {
     }
     
     private void updateEditionsTable(boolean onlyAllowed, boolean onlyPositive,
