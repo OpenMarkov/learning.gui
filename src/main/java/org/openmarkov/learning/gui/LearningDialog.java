@@ -14,7 +14,7 @@
 package org.openmarkov.learning.gui;
 
 import org.apache.commons.io.FilenameUtils;
-import org.openmarkov.core.exception.NodeNotFoundException;
+import org.openmarkov.core.exception.CannotNormalizeNullVectorException;
 import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.io.database.CaseDatabaseReader;
 import org.openmarkov.core.io.database.CaseDatabaseWriter;
@@ -34,6 +34,7 @@ import org.openmarkov.gui.window.edition.NetworkPanel;
 import org.openmarkov.gui.window.mdi.MDI;
 import org.openmarkov.learning.core.LearningManager;
 import org.openmarkov.learning.core.algorithm.LearningAlgorithm;
+import org.openmarkov.learning.core.exception.EmptyModelNetException;
 import org.openmarkov.learning.core.exception.UnobservedVariablesException;
 import org.openmarkov.learning.core.preprocess.Discretization;
 import org.openmarkov.learning.core.preprocess.FilterDatabase;
@@ -47,7 +48,6 @@ import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
 import java.awt.geom.Point2D;
 import java.io.IOException;
-import java.security.InvalidParameterException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -1408,7 +1408,7 @@ import java.util.stream.Collectors;
                 LearningManager learningManager = new LearningManager(discretizedDB,
                                                                       algorithmComboBox.getSelectedItem()
                                                                                        .toString(), modelNet, modelNetUse);
-                LearningAlgorithm learningAlgorithm = null;
+                LearningAlgorithm learningAlgorithm;
                 
                 if (optionsGUI != null) {
                     learningAlgorithm = optionsGUI.getInstance(learningManager.getLearnedNet(), discretizedDB);
@@ -1419,8 +1419,9 @@ import java.util.stream.Collectors;
                 }
                 
                 if (learningAlgorithm == null) {
-                    throw new InvalidParameterException(
-                            "Unable to instance learning algorithm " + algorithmComboBox.getSelectedItem().toString());
+                    JOptionPane.showMessageDialog(null, stringDatabase.getString("Learning.Error") + ": " + "learning algorithm is null",
+                                                  stringDatabase.getString("ErrorWindow.Title.Label"), JOptionPane.ERROR_MESSAGE);
+                    return;
                 }
                 
                 /* Get current time */
@@ -1460,7 +1461,7 @@ import java.util.stream.Collectors;
                                               stringDatabase.getString("Learning.Error.UnobservedVariables") + " :" + e1
                                                       .getUnobservedVariables(), stringDatabase.getString("ErrorWindow.Title.Label"),
                                               JOptionPane.ERROR_MESSAGE);
-            } catch (Exception e) {
+            } catch (CannotNormalizeNullVectorException | EmptyModelNetException | RuntimeException e) {
                 JOptionPane.showMessageDialog(null, stringDatabase.getString("Learning.Error") + ":" + e.getMessage(),
                                               stringDatabase.getString("ErrorWindow.Title.Label"), JOptionPane.ERROR_MESSAGE);
                 e.printStackTrace();
@@ -1762,13 +1763,10 @@ import java.util.stream.Collectors;
                 /* If there is a model net and the variable is in the model net
                  * and is discretized, then the default option should be 'As in model'*/
                 if (modelNet != null) {
-                    try {
-                        VariableType variableTypeInModel = modelNet.getNode(var.getName()).getVariable()
-                                                                   .getVariableType();
-                        if (variableTypeInModel == VariableType.DISCRETIZED) {
-                            discretizeOptions.setSelectedItem(stringDatabase.getString("Learning.Discretize.ModelNet"));
-                        }
-                    } catch (NodeNotFoundException e) {
+                    VariableType variableTypeInModel = modelNet.getNode(var.getName()).getVariable()
+                                                               .getVariableType();
+                    if (variableTypeInModel == VariableType.DISCRETIZED) {
+                        discretizeOptions.setSelectedItem(stringDatabase.getString("Learning.Discretize.ModelNet"));
                     }
                 }
                 numIntervals.setEnabled(isNumeric[i] && discretizeOptions.getSelectedIndex() > 1);
@@ -1832,12 +1830,9 @@ import java.util.stream.Collectors;
             double horizontalStep = (right - left) / nodes.size();
             for (Node node : nodes) {
                 Node realNode = null;
-                try {
-                    realNode = learnedNet.getNode(node.getName());
-                    realNode.setCoordinateX(currentX);
-                    realNode.setCoordinateY(currentY);
-                } catch (NodeNotFoundException e) {
-                }
+                realNode = learnedNet.getNode(node.getName());
+                realNode.setCoordinateX(currentX);
+                realNode.setCoordinateY(currentY);
                 currentX += horizontalStep;
             }
             currentY -= verticalStep;
@@ -1847,12 +1842,8 @@ import java.util.stream.Collectors;
     
     private void placeNodesInCircle(ProbNet probNet) {
         List<Node> nodes = new ArrayList<Node>();
-        try {
-            if (selectedClassVariable != null && !selectedClassVariable.isEmpty()) {
-                nodes.add(probNet.getNode(selectedClassVariable));
-            }
-        } catch (NodeNotFoundException e) {
-        
+        if (selectedClassVariable != null && !selectedClassVariable.isEmpty()) {
+            nodes.add(probNet.getNode(selectedClassVariable));
         }
         nodes.addAll(probNet.getNodes()
                             .stream()

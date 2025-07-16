@@ -7,13 +7,17 @@
 
 package org.openmarkov.learning.gui;
 
+import org.openmarkov.core.annotation.Limits;
+import org.openmarkov.core.annotation.RequiredConstructors;
 import org.openmarkov.learning.core.algorithm.LearningAlgorithm;
 
+import javax.swing.*;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
+@Limits(classesThatCanBeAnnotated = AlgorithmParametersDialog.class, requiredConstructors = @RequiredConstructors({JFrame.class, boolean.class}))
 @Retention(RetentionPolicy.RUNTIME) @Target(ElementType.TYPE) public @interface AlgorithmConfiguration {
 	Class<? extends LearningAlgorithm> algorithm();
 }

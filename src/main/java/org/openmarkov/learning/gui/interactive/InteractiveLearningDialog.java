@@ -20,9 +20,7 @@ package org.openmarkov.learning.gui.interactive;
 
 import org.openmarkov.core.action.PNUndoableEditListener;
 import org.openmarkov.core.exception.ConstraintViolationException;
-import org.openmarkov.core.exception.NonProjectablePotentialException;
-import org.openmarkov.core.exception.NormalizeNullVectorException;
-import org.openmarkov.core.exception.WrongCriterionException;
+import org.openmarkov.core.exception.CannotNormalizeNullVectorException;
 import org.openmarkov.core.localize.StringDatabase;
 import org.openmarkov.core.model.network.type.BayesianNetworkType;
 import org.openmarkov.gui.action.MoveNodeEdit;
@@ -300,7 +298,7 @@ import java.util.List;
             try {
                 learningManager.learn();
                 this.setVisible(false);
-            } catch (NormalizeNullVectorException e) {
+            } catch (CannotNormalizeNullVectorException e) {
                 JOptionPane.showMessageDialog(null, stringDatabase.getString("Learning.Error") + ":" + e.getMessage(),
                                               stringDatabase.getString("ErrorWindow.Title.Label"), JOptionPane.ERROR_MESSAGE);
                 e.printStackTrace();

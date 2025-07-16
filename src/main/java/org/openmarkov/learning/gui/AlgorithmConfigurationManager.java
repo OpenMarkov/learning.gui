@@ -7,43 +7,32 @@
 
 package org.openmarkov.learning.gui;
 
+import org.jetbrains.annotations.NotNull;
 import org.openmarkov.learning.core.algorithm.LearningAlgorithmType;
-import org.openmarkov.plugin.Filter;
 import org.openmarkov.plugin.PluginLoader;
-import org.openmarkov.plugin.service.FilterIF;
-import org.openmarkov.plugin.service.PluginLoaderIF;
+import org.openmarkov.plugin.PluginSearch;
 
 import javax.swing.*;
-import java.lang.annotation.AnnotationFormatError;
 import java.util.HashMap;
-import java.util.List;
+import java.util.stream.Stream;
 
 public class AlgorithmConfigurationManager {
-    private PluginLoaderIF pluginsLoader;
-    private HashMap<String, Class<? extends AlgorithmParametersDialog>> algorithmConfigurations;
-    private JFrame parent = null;
+    private HashMap<String, Class<AlgorithmParametersDialog>> algorithmConfigurations;
+    private JFrame parent;
     
     /**
      * Constructor for AlgorithmConfigurationManager.
      */
     @SuppressWarnings("unchecked") public AlgorithmConfigurationManager(JFrame parent) {
-        super();
         this.parent = parent;
-        this.pluginsLoader = new PluginLoader();
-        algorithmConfigurations = new HashMap<String, Class<? extends AlgorithmParametersDialog>>();
-        
-        for (Class<?> plugin : findAllAlgorithmsConfigurations()) {
+        algorithmConfigurations = new HashMap<>();
+        this.findAllAlgorithmsConfigurations().forEach(plugin -> {
             AlgorithmConfiguration lAnnotation = plugin.getAnnotation(AlgorithmConfiguration.class);
-            if (AlgorithmParametersDialog.class.isAssignableFrom(plugin)) {
-                LearningAlgorithmType learningAlgorithmType = lAnnotation.algorithm()
-                                                                         .getAnnotation(LearningAlgorithmType.class);
-                algorithmConfigurations
-                        .put(learningAlgorithmType.name(), (Class<? extends AlgorithmParametersDialog>) plugin);
-            } else {
-                throw new AnnotationFormatError(
-                        "AlgorithmConfiguration annotation must be in a class that extends AlgorithmParametersDialog");
-            }
-        }
+            LearningAlgorithmType learningAlgorithmType = lAnnotation.algorithm()
+                                                                     .getAnnotation(LearningAlgorithmType.class);
+            this.algorithmConfigurations.put(learningAlgorithmType.name(), plugin);
+        });
+
     }
     
     /**
@@ -72,8 +61,11 @@ public class AlgorithmConfigurationManager {
      *
      * @return a list of learning algorithms.
      */
-    private final List<Class<?>> findAllAlgorithmsConfigurations() {
-        return pluginsLoader.loadAllPlugins(Filter.filter().toBeAnnotatedBy(AlgorithmConfiguration.class));
+    private final @NotNull Stream<Class<AlgorithmParametersDialog>> findAllAlgorithmsConfigurations() {
+        return PluginSearch.init()
+                           .annotatedWith(AlgorithmConfiguration.class)
+                           .childrenOf(AlgorithmParametersDialog.class)
+                           .stream();
     }
     
 }
