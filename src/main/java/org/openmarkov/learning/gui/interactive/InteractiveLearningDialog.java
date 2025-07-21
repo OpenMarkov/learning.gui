@@ -21,6 +21,7 @@ package org.openmarkov.learning.gui.interactive;
 import org.openmarkov.core.action.PNUndoableEditListener;
 import org.openmarkov.core.exception.ConstraintViolationException;
 import org.openmarkov.core.exception.CannotNormalizeNullVectorException;
+import org.openmarkov.core.exception.UnreacheableException;
 import org.openmarkov.core.localize.StringDatabase;
 import org.openmarkov.core.model.network.type.BayesianNetworkType;
 import org.openmarkov.gui.action.MoveNodeEdit;
@@ -376,14 +377,16 @@ import java.util.List;
         }
         
         editionsTable.fill(showableEditProposals);
-        try {
-            if (showableEditProposals.isEmpty()) {
+        
+        if (showableEditProposals.isEmpty()) {
+            try {
                 learningManager.getLearnedNet().setNetworkType(BayesianNetworkType.getUniqueInstance());
-                learningFinished = true;
+            } catch (org.openmarkov.core.exception.InvalidNetworkTypeException e) {
+                throw new UnreacheableException(e);
             }
-        } catch (org.openmarkov.core.exception.InvalidNetworkTypeException e) {
-            throw new RuntimeException(e);
+            learningFinished = true;
         }
+        
         
         if (blockedEditDialog != null) {
             for (LearningEditProposal blockedEdit : blockedEdits)
