@@ -66,14 +66,14 @@ import java.util.List;
 		setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 		setTitle(StringDatabase.getUniqueInstance().getString("Learning.Interactive.BlockedEdits"));
 		addWindowListener(new java.awt.event.WindowAdapter() {
-			public void windowClosing(java.awt.event.WindowEvent evt) {
+			@Override public void windowClosing(java.awt.event.WindowEvent evt) {
 				formWindowClosing(evt);
 			}
 		});
 
 		btnUnblockEdit.setText(StringDatabase.getUniqueInstance().getString("Learning.Interactive.UnblockEdit"));
 		btnUnblockEdit.addActionListener(new java.awt.event.ActionListener() {
-			public void actionPerformed(java.awt.event.ActionEvent evt) {
+			@Override public void actionPerformed(java.awt.event.ActionEvent evt) {
 				btnUnblockEditActionPerformed(evt);
 			}
 		});

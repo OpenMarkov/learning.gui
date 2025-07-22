@@ -337,7 +337,7 @@ import java.util.stream.Collectors;
         jScrollPane2.setViewportView(caseFileTextPane);
         loadCaseFileButton.setText(stringDatabase.getString("Learning.Open"));
         loadCaseFileButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
+            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
                 loadCaseFileButtonActionPerformed(evt);
                 updateVariableListCombobox();
             }
@@ -380,21 +380,21 @@ import java.util.stream.Collectors;
         noModelNetRadioButton.setSelected(true);
         noModelNetRadioButton.setText(stringDatabase.getString("Learning.DontUseModelNet"));
         noModelNetRadioButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
+            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
                 noModelNetRadioButtonActionPerformed(evt);
             }
         });
         
         fromFileRadioButton.setText(stringDatabase.getString("Learning.LoadModelNetFromFile"));
         fromFileRadioButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
+            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
                 fromFileRadioButtonActionPerformed(evt);
             }
         });
         
         fromOpenMarkovRadioButton.setText(stringDatabase.getString("Learning.TakeOpenModelNet"));
         fromOpenMarkovRadioButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
+            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
                 fromOpenMarkovRadioButtonActionPerformed(evt);
             }
         });
@@ -408,7 +408,7 @@ import java.util.stream.Collectors;
         loadModelNetButton.setText(stringDatabase.getString("Learning.Open"));
         loadModelNetButton.setEnabled(false);
         loadModelNetButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
+            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
                 loadModelNetButtonActionPerformed(evt);
             }
         });
@@ -470,7 +470,7 @@ import java.util.stream.Collectors;
         startFromModelNetCheckBox.setText(stringDatabase.getString("Learning.StartFromModelNet"));
         startFromModelNetCheckBox.setEnabled(false);
         startFromModelNetCheckBox.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
+            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
                 startFromModelNetCheckBoxActionPerformed(evt);
             }
         });
@@ -617,7 +617,7 @@ import java.util.stream.Collectors;
         missingValuesComboBox.setSelectedItem(0);
         missingValuesComboBox.setPreferredSize(new java.awt.Dimension(27, 20));
         missingValuesComboBox.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
+            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
                 missingValuesComboBoxActionPerformed(evt);
             }
         });
@@ -634,7 +634,7 @@ import java.util.stream.Collectors;
         discretizeComboBox.setPreferredSize(new java.awt.Dimension(27, 20));
         discretizeComboBox.setSelectedItem(0);
         discretizeComboBox.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
+            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
                 discretizeComboBoxActionPerformed(evt);
             }
         });
@@ -652,7 +652,7 @@ import java.util.stream.Collectors;
         
         numIntervalsSpinner.setEnabled(false);
         numIntervalsSpinner.addChangeListener(new javax.swing.event.ChangeListener() {
-            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+            @Override public void stateChanged(javax.swing.event.ChangeEvent evt) {
                 numIntervalsSpinnerStateChanged(evt);
             }
         });
@@ -663,7 +663,7 @@ import java.util.stream.Collectors;
         numIntervalsCheckBox.setContentAreaFilled(false);
         numIntervalsCheckBox.setMargin(new java.awt.Insets(2, 2, 2, 0));
         numIntervalsCheckBox.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
+            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
                 numIntervalsCheckBoxActionPerformed(evt);
             }
         });
@@ -673,7 +673,7 @@ import java.util.stream.Collectors;
         allVariablesRadioButton.setEnabled(false);
         allVariablesRadioButton.setPreferredSize(new java.awt.Dimension(93, 20));
         allVariablesRadioButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
+            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
                 allVariablesRadioButtonActionPerformed(evt);
             }
         });
@@ -682,7 +682,7 @@ import java.util.stream.Collectors;
         selectedVariablesRadioButton.setEnabled(false);
         selectedVariablesRadioButton.setPreferredSize(new java.awt.Dimension(93, 20));
         selectedVariablesRadioButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
+            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
                 selectedVariablesRadioButtonActionPerformed(evt);
             }
         });
@@ -690,7 +690,7 @@ import java.util.stream.Collectors;
         modelNetVariablesRadioButton.setText(stringDatabase.getString("Learning.UseModelNetVariables"));
         modelNetVariablesRadioButton.setEnabled(false);
         modelNetVariablesRadioButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
+            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
                 modelNetVariablesRadioButtonActionPerformed(evt);
             }
         });
@@ -698,7 +698,7 @@ import java.util.stream.Collectors;
         selectDeselectCheckBox.setText(stringDatabase.getString("Learning.SelectAllVariables"));
         selectDeselectCheckBox.setEnabled(false);
         selectDeselectCheckBox.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
+            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
                 selectDeselectCheckBoxActionPerformed(evt);
             }
         });
@@ -855,7 +855,7 @@ import java.util.stream.Collectors;
         learnButton.setText(stringDatabase.getString("Learning.LearnNet"));
         learnButton.setEnabled(false);
         learnButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
+            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
                 learnButtonActionPerformed(evt);
             }
         });
@@ -863,7 +863,7 @@ import java.util.stream.Collectors;
         cancelButton.setText(stringDatabase.getString("Learning.Cancel"));
         cancelButton.setPreferredSize(new java.awt.Dimension(99, 23));
         cancelButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
+            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
                 cancelButtonActionPerformed(evt);
             }
         });
@@ -871,14 +871,14 @@ import java.util.stream.Collectors;
         savePreprocessButton.setText(stringDatabase.getString("Learning.SaveDatabase"));
         savePreprocessButton.setEnabled(false);
         savePreprocessButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
+            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
                 savePreprocessButtonActionPerformed(evt);
             }
         });
         
         resetButton.setText(stringDatabase.getString("Learning.InitialValues"));
         resetButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
+            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
                 resetButtonActionPerformed(evt);
             }
         });
@@ -947,13 +947,13 @@ import java.util.stream.Collectors;
         algorithmTypeGroup.add(discriminativeAlgorithmType);
         
         generativeAlgorithmType.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
+            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
                 setAlgorithmDefaults();
             }
         });
         
         discriminativeAlgorithmType.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
+            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
                 setAlgorithmDefaults();
             }
         });
@@ -961,7 +961,7 @@ import java.util.stream.Collectors;
         
         setAlgorithmDefaults();
         algorithmComboBox.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
+            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
                 algorithmComboBoxActionPerformed(evt);
             }
         });
@@ -984,7 +984,7 @@ import java.util.stream.Collectors;
         
         optionsButton.setText(stringDatabase.getString("Learning.Options"));
         optionsButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
+            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
                 optionsButtonActionPerformed(evt);
             }
         });
@@ -1140,7 +1140,7 @@ import java.util.stream.Collectors;
             variableListCombobox.setVisible(discriminativeAlgorithm);
             variableListCombobox.setModel(new javax.swing.DefaultComboBoxModel(getSelectedVariables().toArray()));
             variableListCombobox.addActionListener(new java.awt.event.ActionListener() {
-                public void actionPerformed(java.awt.event.ActionEvent evt) {
+                @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
                     
                     //algorithmComboBoxActionPerformed(evt);
                 }

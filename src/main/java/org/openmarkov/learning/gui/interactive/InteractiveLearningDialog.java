@@ -112,14 +112,14 @@ import java.util.List;
         setResizable(true);
         setMinimumSize(new Dimension(650, 200));
         addWindowListener(new java.awt.event.WindowAdapter() {
-            public void windowClosing(java.awt.event.WindowEvent evt) {
+            @Override public void windowClosing(java.awt.event.WindowEvent evt) {
                 formWindowClosing(evt);
             }
         });
         
         btnEdit.setText(stringDatabase.getString("Learning.Interactive.ApplyEdit"));
         btnEdit.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
+            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnEditActionPerformed(evt);
             }
         });
@@ -127,7 +127,7 @@ import java.util.List;
         btnUndo.setText(stringDatabase.getString("Learning.Interactive.Undo"));
         btnUndo.setEnabled(false);
         btnUndo.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
+            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnUndoActionPerformed(evt);
             }
         });
@@ -135,7 +135,7 @@ import java.util.List;
         chkOnlyAllowedEdits.setSelected(true);
         chkOnlyAllowedEdits.setText(stringDatabase.getString("Learning.Interactive.OnlyAllowedEdits"));
         chkOnlyAllowedEdits.addChangeListener(new javax.swing.event.ChangeListener() {
-            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+            @Override public void stateChanged(javax.swing.event.ChangeEvent evt) {
                 chkOnlyAllowedEditsStateChanged(evt);
             }
         });
@@ -143,7 +143,7 @@ import java.util.List;
         chkOnlyPositiveEdits.setSelected(true);
         chkOnlyPositiveEdits.setText(stringDatabase.getString("Learning.Interactive.OnlyPositiveEdits"));
         chkOnlyPositiveEdits.addChangeListener(new javax.swing.event.ChangeListener() {
-            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+            @Override public void stateChanged(javax.swing.event.ChangeEvent evt) {
                 chkOnlyPositiveEditsStateChanged(evt);
             }
         });
@@ -156,21 +156,21 @@ import java.util.List;
         btnRedo.setText(stringDatabase.getString("Learning.Interactive.Redo"));
         btnRedo.setEnabled(false);
         btnRedo.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
+            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnRedoActionPerformed(evt);
             }
         });
         
         btnBlockEdit.setText(stringDatabase.getString("Learning.Interactive.BlockEdit"));
         btnBlockEdit.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
+            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnBlockEditActionPerformed(evt);
             }
         });
         
         btnShowBlocked.setText(stringDatabase.getString("Learning.Interactive.ShowBlocked"));
         btnShowBlocked.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
+            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnShowBlockedActionPerformed(evt);
             }
         });
@@ -180,7 +180,7 @@ import java.util.List;
         
         btnRun.setText(stringDatabase.getString("Learning.Interactive.Run"));
         btnRun.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
+            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnRunActionPerformed(evt);
             }
         });
@@ -189,7 +189,7 @@ import java.util.List;
         btnNextPhase.setText(stringDatabase.getString("Learning.Interactive.NextPhase"));
         btnNextPhase.setToolTipText("");
         btnNextPhase.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
+            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnNextPhaseActionPerformed(evt);
             }
         });
@@ -318,7 +318,7 @@ import java.util.List;
         btnUndo.setEnabled(true);
     }//GEN-LAST:event_btnNextPhaseActionPerformed
     
-    public void editionPerformed(EditionEvent editionEvent) {
+    @Override public void editionPerformed(EditionEvent editionEvent) {
         applySelected();
     }
     // End of variables declaration//GEN-END:variables
@@ -346,7 +346,7 @@ import java.util.List;
         
     }
     
-    public void undoableEditHappened(UndoableEditEvent event) {
+    @Override public void undoableEditHappened(UndoableEditEvent event) {
         if (!(event.getEdit() instanceof MoveNodeEdit)) {
             updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
         }
@@ -355,14 +355,14 @@ import java.util.List;
         btnUndo.setEnabled(true);
     }
     
-    public void undoEditHappened(UndoableEditEvent event) {
+    @Override public void undoEditHappened(UndoableEditEvent event) {
         updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
         btnRedo.setEnabled(true);
         if (!learningManager.getLearnedNet().getPNESupport().getUndoManager().canUndo())
             btnUndo.setEnabled(false);
     }
     
-    public void undoableEditWillHappen(UndoableEditEvent event) {
+    @Override public void undoableEditWillHappen(UndoableEditEvent event) {
     }
     
     private void updateEditionsTable(boolean onlyAllowed, boolean onlyPositive,

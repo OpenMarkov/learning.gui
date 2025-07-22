@@ -129,8 +129,8 @@ public class EditProposalTable extends javax.swing.JTable {
 
 	private class EditionsTableRenderer extends DefaultTableCellRenderer {
 
-		public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus,
-				int row, int col) {
+		@Override public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus,
+                                                                 int row, int col) {
 			Component comp = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, col);
 
 			if (!rows.get(row).isAllowed) {
@@ -170,7 +170,7 @@ public class EditProposalTable extends javax.swing.JTable {
 			return this.edit;
 		}
 
-		public int compareTo(Object o) {
+		@Override public int compareTo(Object o) {
 
 			EditionsTableRow row = (EditionsTableRow) o;
 
@@ -206,7 +206,7 @@ public class EditProposalTable extends javax.swing.JTable {
 	}
 
 	private class TableHeaderMouseListener extends MouseAdapter {
-		public void mouseClicked(MouseEvent e) {
+		@Override public void mouseClicked(MouseEvent e) {
 			JTableHeader h = (JTableHeader) e.getSource();
 			TableColumnModel columnModel = h.getColumnModel();
 			int viewColumn = h.columnAtPoint(e.getPoint());
