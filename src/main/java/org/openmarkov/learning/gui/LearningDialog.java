@@ -1127,31 +1127,25 @@ import java.util.stream.Collectors;
      * that is consumed by the bayesian derived models
      */
     private void updateVariableListCombobox() {
-        try {
-            List<String> variableList = getSelectedVariables() != null ? getSelectedVariables().stream()
-                                                                                               .map(Variable::getName)
-                                                                                               .collect(Collectors.toList()) : new ArrayList<>();
-            //database!= null && database.getVariables()!=null && !database.getVariables().isEmpty()?
-            boolean discriminativeAlgorithm = LearningManager.getDiscriminativeAlgorithmNames()
-                                                             .contains(algorithmComboBox.getSelectedItem());
-            //jScrollPane1.setVisible(!discriminativeAlgorithm);
-            //optionsButton.setVisible(!discriminativeAlgorithm);
-            variableListCombobox.setEnabled(discriminativeAlgorithm);
-            variableListCombobox.setVisible(discriminativeAlgorithm);
-            variableListCombobox.setModel(new javax.swing.DefaultComboBoxModel(getSelectedVariables().toArray()));
-            variableListCombobox.addActionListener(new java.awt.event.ActionListener() {
-                @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
-                    
-                    //algorithmComboBoxActionPerformed(evt);
-                }
-            });
-            jPanel3.revalidate();
-            variableListCombobox.revalidate();
-            
-        } catch (Exception e) {
-        
-        }
-        
+        List<String> variableList = getSelectedVariables() != null ? getSelectedVariables().stream()
+                                                                                           .map(Variable::getName)
+                                                                                           .collect(Collectors.toList()) : new ArrayList<>();
+        //database!= null && database.getVariables()!=null && !database.getVariables().isEmpty()?
+        boolean discriminativeAlgorithm = LearningManager.getDiscriminativeAlgorithmNames()
+                                                         .contains(algorithmComboBox.getSelectedItem());
+        //jScrollPane1.setVisible(!discriminativeAlgorithm);
+        //optionsButton.setVisible(!discriminativeAlgorithm);
+        variableListCombobox.setEnabled(discriminativeAlgorithm);
+        variableListCombobox.setVisible(discriminativeAlgorithm);
+        variableListCombobox.setModel(new javax.swing.DefaultComboBoxModel(getSelectedVariables().toArray()));
+        variableListCombobox.addActionListener(new java.awt.event.ActionListener() {
+            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
+                
+                //algorithmComboBoxActionPerformed(evt);
+            }
+        });
+        jPanel3.revalidate();
+        variableListCombobox.revalidate();
     }
     
     
@@ -1308,7 +1302,7 @@ import java.util.stream.Collectors;
                                 .process(preprocessedDb, getSelectedDiscretizeOptions(), getSelectedNumIntervals(),
                                          modelNet);
                         writer.save(path, discretizedDB);
-                    } catch (Exception ex) {
+                    } catch (IOException ex) {
                         Logger.getLogger(LearningDialog.class.getName()).log(Level.SEVERE, null, ex);
                     }
                 }
@@ -1386,17 +1380,10 @@ import java.util.stream.Collectors;
         }
         CaseDatabase preprocessedDatabase = null;
         CaseDatabase discretizedDB = null;
-        try {
-            preprocessedDatabase = FilterDatabase.filter(database, selectedVariables);
-            preprocessedDatabase = MissingValues.process(preprocessedDatabase, getSelectedMissingValuesOptions());
-            discretizedDB = Discretization
-                    .process(preprocessedDatabase, getSelectedDiscretizeOptions(), getSelectedNumIntervals(), modelNet);
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, stringDatabase.getString("Learning.ErrorPreprocessing"),
-                                          stringDatabase.getString("ErrorWindow.Title.Label"), JOptionPane.ERROR_MESSAGE);
-            e.printStackTrace();
-            discretizedDB = null;
-        }
+        preprocessedDatabase = FilterDatabase.filter(database, selectedVariables);
+        preprocessedDatabase = MissingValues.process(preprocessedDatabase, getSelectedMissingValuesOptions());
+        discretizedDB = Discretization
+                .process(preprocessedDatabase, getSelectedDiscretizeOptions(), getSelectedNumIntervals(), modelNet);
         if (discretizedDB != null) {
             if (modelNet != null) {
                 modelNetUse = new ModelNetUse(true, useNodePositionsCheckBox.isSelected(),
@@ -1461,7 +1448,7 @@ import java.util.stream.Collectors;
                                               stringDatabase.getString("Learning.Error.UnobservedVariables") + " :" + e1
                                                       .getUnobservedVariables(), stringDatabase.getString("ErrorWindow.Title.Label"),
                                               JOptionPane.ERROR_MESSAGE);
-            } catch (CannotNormalizeNullVectorException | EmptyModelNetException | RuntimeException e) {
+            } catch (CannotNormalizeNullVectorException | EmptyModelNetException e) {
                 JOptionPane.showMessageDialog(null, stringDatabase.getString("Learning.Error") + ":" + e.getMessage(),
                                               stringDatabase.getString("ErrorWindow.Title.Label"), JOptionPane.ERROR_MESSAGE);
                 e.printStackTrace();
@@ -1570,18 +1557,13 @@ import java.util.stream.Collectors;
     
     private void fromOpenMarkovRadioButtonActionPerformed(
             java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fromOpenMarkovRadioButtonActionPerformed
-        try {
-            modelNet = MainPanel.getUniqueInstance().
-                                getMainPanelListenerAssistant().
-                                getCurrentNetworkPanel().getProbNet();
-            modelNetTextPane.setText(null);
-            loadModelNetButton.setEnabled(false);
-            modelNetSelected();
-        } catch (Exception e) {
-            noModelNetRadioButton.setSelected(true);
-            JOptionPane.showMessageDialog(null, stringDatabase.getString("Learning.NoOpenNet"),
-                                          stringDatabase.getString("ErrorWindow.Title.Label"), JOptionPane.ERROR_MESSAGE);
-        }
+        modelNet = MainPanel.getUniqueInstance().
+                            getMainPanelListenerAssistant().
+                            getCurrentNetworkPanel().getProbNet();
+        modelNetTextPane.setText(null);
+        loadModelNetButton.setEnabled(false);
+        modelNetSelected();
+        
         
     }//GEN-LAST:event_fromOpenMarkovRadioButtonActionPerformed
     

@@ -8,11 +8,13 @@
 package org.openmarkov.learning.gui;
 
 import org.jetbrains.annotations.NotNull;
+import org.openmarkov.core.exception.UnreacheableException;
 import org.openmarkov.learning.core.algorithm.LearningAlgorithmType;
 import org.openmarkov.plugin.PluginLoader;
 import org.openmarkov.plugin.PluginSearch;
 
 import javax.swing.*;
+import java.lang.reflect.InvocationTargetException;
 import java.util.HashMap;
 import java.util.stream.Stream;
 
@@ -50,8 +52,8 @@ public class AlgorithmConfigurationManager {
                 instance = algorithmOptionsGUIClass.getConstructor(JFrame.class, boolean.class)
                                                    .newInstance(parent, true);
             }
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (IllegalAccessException | NoSuchMethodException | InstantiationException | InvocationTargetException e) {
+            throw new UnreacheableException(e);
         }
         return instance;
     }
