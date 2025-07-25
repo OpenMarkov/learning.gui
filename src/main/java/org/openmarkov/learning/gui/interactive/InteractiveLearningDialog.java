@@ -19,8 +19,8 @@
 package org.openmarkov.learning.gui.interactive;
 
 import org.openmarkov.core.action.PNUndoableEditListener;
-import org.openmarkov.core.exception.ConstraintViolationException;
 import org.openmarkov.core.exception.CannotNormalizeNullVectorException;
+import org.openmarkov.core.exception.DoEditException;
 import org.openmarkov.core.exception.UnreacheableException;
 import org.openmarkov.core.localize.StringDatabase;
 import org.openmarkov.core.model.network.type.BayesianNetworkType;
@@ -334,11 +334,11 @@ import java.util.List;
             if (editionsTable.getSelectedEdit() != null) {
                 learningManager.applyEdit(editionsTable.getSelectedEdit());
             }
-        } catch (ConstraintViolationException e) {
+        } catch (DoEditException.ConstraintViolated e) {
             JOptionPane.showMessageDialog(null, stringDatabase.getString("Learning.NotAllowedEdit") + ": " + e.getToken(),
                                           stringDatabase.getString("ErrorWindow.Title.Label"), JOptionPane.ERROR_MESSAGE);
             e.printStackTrace();
-        } catch (Exception e) {
+        } catch (DoEditException | CannotNormalizeNullVectorException e) {
             JOptionPane.showMessageDialog(null, stringDatabase.getString("Learning.Error") + ":" + e.getMessage(),
                                           stringDatabase.getString("ErrorWindow.Title.Label"), JOptionPane.ERROR_MESSAGE);
             e.printStackTrace();
