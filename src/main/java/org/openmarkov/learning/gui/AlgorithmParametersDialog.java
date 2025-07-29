@@ -16,6 +16,8 @@ import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.localize.StringDatabase;
 import org.openmarkov.learning.core.algorithm.LearningAlgorithm;
 
+import java.util.ArrayList;
+
 /**
  * This abstract class represents the dialog that shows the user the options
  * and parameters of each learning algorithm.
@@ -44,5 +46,7 @@ import org.openmarkov.learning.core.algorithm.LearningAlgorithm;
 	public abstract String getDescription();
 
 	public abstract LearningAlgorithm getInstance(ProbNet probNet, CaseDatabase database);
-
+	
+	public abstract ArrayList<Object> getOptions();
+	
 }
