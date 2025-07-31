@@ -19,12 +19,11 @@
 package org.openmarkov.learning.gui.interactive;
 
 import org.openmarkov.core.action.PNUndoableEditListener;
-import org.openmarkov.core.exception.CannotNormalizeNullVectorException;
-import org.openmarkov.core.exception.DoEditException;
-import org.openmarkov.core.exception.UnreacheableException;
+import org.openmarkov.core.exception.*;
 import org.openmarkov.core.localize.StringDatabase;
 import org.openmarkov.core.model.network.type.BayesianNetworkType;
 import org.openmarkov.gui.action.MoveNodeEdit;
+import org.openmarkov.gui.dialog.ExceptionDialog;
 import org.openmarkov.learning.core.LearningManager;
 import org.openmarkov.learning.core.util.LearningEditProposal;
 import org.openmarkov.learning.gui.interactive.EditProposalTable.EditSelectionListener;
@@ -335,9 +334,7 @@ import java.util.List;
                 learningManager.applyEdit(editionsTable.getSelectedEdit());
             }
         } catch (DoEditException.ConstraintViolated e) {
-            JOptionPane.showMessageDialog(null, stringDatabase.getString("Learning.NotAllowedEdit") + ": " + e.getToken(),
-                                          stringDatabase.getString("ErrorWindow.Title.Label"), JOptionPane.ERROR_MESSAGE);
-            e.printStackTrace();
+            ExceptionDialog.show(e);
         } catch (DoEditException | CannotNormalizeNullVectorException e) {
             JOptionPane.showMessageDialog(null, stringDatabase.getString("Learning.Error") + ":" + e.getMessage(),
                                           stringDatabase.getString("ErrorWindow.Title.Label"), JOptionPane.ERROR_MESSAGE);
@@ -381,7 +378,7 @@ import java.util.List;
         if (showableEditProposals.isEmpty()) {
             try {
                 learningManager.getLearnedNet().setNetworkType(BayesianNetworkType.getUniqueInstance());
-            } catch (org.openmarkov.core.exception.InvalidNetworkTypeException e) {
+            } catch (InvalidNetworkTypeException.UnmetConstraints e) {
                 throw new UnreacheableException(e);
             }
             learningFinished = true;

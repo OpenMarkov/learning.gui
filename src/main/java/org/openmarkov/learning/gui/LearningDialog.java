@@ -15,6 +15,8 @@ package org.openmarkov.learning.gui;
 
 import org.apache.commons.io.FilenameUtils;
 import org.openmarkov.core.exception.CannotNormalizeNullVectorException;
+import org.openmarkov.core.exception.ParserException;
+import org.openmarkov.core.exception.UnreacheableException;
 import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.io.database.CaseDatabaseReader;
 import org.openmarkov.core.io.database.CaseDatabaseWriter;
@@ -24,6 +26,7 @@ import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.VariableType;
+import org.openmarkov.gui.dialog.ExceptionDialog;
 import org.openmarkov.gui.dialog.io.DBReaderFileChooser;
 import org.openmarkov.gui.dialog.io.DBWriterFileChooser;
 import org.openmarkov.gui.dialog.io.NetsIO;
@@ -41,8 +44,10 @@ import org.openmarkov.learning.core.preprocess.FilterDatabase;
 import org.openmarkov.learning.core.preprocess.MissingValues;
 import org.openmarkov.learning.core.util.ModelNetUse;
 import org.openmarkov.learning.gui.interactive.InteractiveLearningDialog;
+import org.xml.sax.SAXException;
 
 import javax.swing.*;
+import javax.xml.parsers.ParserConfigurationException;
 import java.awt.*;
 import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
@@ -1235,7 +1240,7 @@ import java.util.stream.Collectors;
                         modelNetTextPane.setText(fileName);
                         modelNet = NetsIO.openNetworkFile(modelNetFilePath).getProbNet();
                         modelNetSelected();
-                    } catch (Exception e) {
+                    } catch (IOException | ParserConfigurationException | SAXException | ParserException e) {
                         JOptionPane.showMessageDialog(null, stringDatabase.getString("Learning.UnableToLoadModelNet"),
                                                       stringDatabase.getString("ErrorWindow.Title.Label"), JOptionPane.ERROR_MESSAGE);
                         e.printStackTrace();
@@ -1396,7 +1401,6 @@ import java.util.stream.Collectors;
                                                                       algorithmComboBox.getSelectedItem()
                                                                                        .toString(), modelNet, modelNetUse);
                 LearningAlgorithm learningAlgorithm;
-                
                 if (optionsGUI != null) {
                     learningAlgorithm = optionsGUI.getInstance(learningManager.getLearnedNet(), discretizedDB);
                     setClassVariable(learningAlgorithm);
@@ -1444,17 +1448,16 @@ import java.util.stream.Collectors;
                 probNet.getPNESupport().addUndoableEditListener(networkPanel);
                 this.setVisible(false);
             } catch (UnobservedVariablesException e1) {
-                JOptionPane.showMessageDialog(null,
-                                              stringDatabase.getString("Learning.Error.UnobservedVariables") + " :" + e1
-                                                      .getUnobservedVariables(), stringDatabase.getString("ErrorWindow.Title.Label"),
-                                              JOptionPane.ERROR_MESSAGE);
-            } catch (CannotNormalizeNullVectorException | EmptyModelNetException e) {
+                ExceptionDialog.show(e1);
+            } catch (CannotNormalizeNullVectorException e) {
                 JOptionPane.showMessageDialog(null, stringDatabase.getString("Learning.Error") + ":" + e.getMessage(),
                                               stringDatabase.getString("ErrorWindow.Title.Label"), JOptionPane.ERROR_MESSAGE);
                 e.printStackTrace();
             } catch (OutOfMemoryError e1) {
                 JOptionPane.showMessageDialog(null, stringDatabase.getString("Learning.Error.OutOfMemory"),
                                               stringDatabase.getString("ErrorWindow.Title.Label"), JOptionPane.ERROR_MESSAGE);
+            } catch (EmptyModelNetException e){
+                throw new UnreacheableException(e);
             }
         }
     }// GEN-LAST:event_learnButtonActionPerformed
