@@ -10,7 +10,6 @@ package org.openmarkov.learning.gui;
 import org.jetbrains.annotations.NotNull;
 import org.openmarkov.core.exception.UnreacheableException;
 import org.openmarkov.learning.core.algorithm.LearningAlgorithmType;
-import org.openmarkov.plugin.PluginLoader;
 import org.openmarkov.plugin.PluginSearch;
 
 import javax.swing.*;

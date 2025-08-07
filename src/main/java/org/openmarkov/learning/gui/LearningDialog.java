@@ -14,9 +14,7 @@
 package org.openmarkov.learning.gui;
 
 import org.apache.commons.io.FilenameUtils;
-import org.openmarkov.core.exception.CannotNormalizeNullVectorException;
-import org.openmarkov.core.exception.ParserException;
-import org.openmarkov.core.exception.UnreacheableException;
+import org.openmarkov.core.exception.*;
 import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.io.database.CaseDatabaseReader;
 import org.openmarkov.core.io.database.CaseDatabaseWriter;
@@ -1208,7 +1206,7 @@ import java.util.stream.Collectors;
                             allVariablesRadioButton.setSelected(true);
                         }
                     }
-                } catch (IOException ex) {
+                } catch (IOException | ParsingSourceException | EmptyDatabaseException ex) {
                     Logger.getLogger(LearningDialog.class.getName()).log(Level.SEVERE, null, ex);
                     JOptionPane.showMessageDialog(null, stringDatabase.getString("Learning.LoadError"),
                                                   stringDatabase.getString("ErrorWindow.Title.Label"), JOptionPane.ERROR_MESSAGE);
