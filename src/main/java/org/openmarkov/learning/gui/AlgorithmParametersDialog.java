@@ -11,11 +11,14 @@
  */
 package org.openmarkov.learning.gui;
 
+import org.openmarkov.core.annotation.ImplementationRequirements;
+import org.openmarkov.core.annotation.RequiredConstructor;
 import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.localize.StringDatabase;
 import org.openmarkov.learning.core.algorithm.LearningAlgorithm;
 
+import javax.swing.*;
 import java.util.ArrayList;
 
 /**
@@ -25,6 +28,7 @@ import java.util.ArrayList;
  * @author joliva
  * @author ibermejo
  */
+@ImplementationRequirements(requiresOneOfTheseConstructors = @RequiredConstructor({JFrame.class, boolean.class}))
 @SuppressWarnings("serial") public abstract class AlgorithmParametersDialog extends javax.swing.JDialog {
 
 	/**

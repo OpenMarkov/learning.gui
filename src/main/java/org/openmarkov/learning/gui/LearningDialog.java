@@ -209,11 +209,9 @@ import java.util.stream.Collectors;
      */
     private static boolean isSupportedNetFormat(String path) {
         return (
-                FilenameUtils.getExtension(path).toLowerCase().equals("elv") || FilenameUtils.getExtension(path)
-                                                                                             .toLowerCase()
-                                                                                             .equals("xml") || FilenameUtils.getExtension(path)
-                                                                                                                            .toLowerCase()
-                                                                                                                            .equals("pgmx")
+                FilenameUtils.getExtension(path).equalsIgnoreCase("elv") || FilenameUtils.getExtension(path)
+                                                                                         .equalsIgnoreCase("xml") || FilenameUtils.getExtension(path)
+                                                                                                                                  .equalsIgnoreCase("pgmx")
         );
     }
     
@@ -1132,7 +1130,7 @@ import java.util.stream.Collectors;
     private void updateVariableListCombobox() {
         List<String> variableList = getSelectedVariables() != null ? getSelectedVariables().stream()
                                                                                            .map(Variable::getName)
-                                                                                           .collect(Collectors.toList()) : new ArrayList<>();
+                                                                                           .toList() : new ArrayList<>();
         //database!= null && database.getVariables()!=null && !database.getVariables().isEmpty()?
         boolean discriminativeAlgorithm = LearningManager.getDiscriminativeAlgorithmNames()
                                                          .contains(algorithmComboBox.getSelectedItem());
@@ -1158,10 +1156,10 @@ import java.util.stream.Collectors;
         
         for (Component component : missingValuesPanel.getComponents()) {
             if (missingValuesComboBox.getSelectedIndex() == 0)
-                ((JComboBox<String>) component).setEnabled(true);
+                component.setEnabled(true);
             else {
                 ((JComboBox<String>) component).setSelectedItem(selected);
-                ((JComboBox<String>) component).setEnabled(false);
+                component.setEnabled(false);
             }
         }
     }//GEN-LAST:event_ausentValuesComboBoxActionPerformed
@@ -1492,13 +1490,13 @@ import java.util.stream.Collectors;
             
             for (Component component : numIntervalsPanel.getComponents()) {
                 ((JSpinner) component).setValue(selected);
-                ((JSpinner) component).setEnabled(false);
+                component.setEnabled(false);
             }
         } else {
             numIntervalsSpinner.setEnabled(false);
             for (Component component : numIntervalsPanel.getComponents()) {
                 if (isNumeric[i])
-                    ((JSpinner) component).setEnabled(true);
+                    component.setEnabled(true);
                 i++;
             }
         }
@@ -1591,7 +1589,7 @@ import java.util.stream.Collectors;
         selectDeselectCheckBox.setEnabled(false);
         for (Component comp : varSelectionPanel.getComponents()) {
             ((JCheckBox) comp).setSelected(true);
-            ((JCheckBox) comp).setEnabled(false);
+            comp.setEnabled(false);
         }
     }//GEN-LAST:event_allVariablesRadioButtonActionPerformed
     
@@ -1599,7 +1597,7 @@ import java.util.stream.Collectors;
             java.awt.event.ActionEvent evt) {//GEN-FIRST:event_selectedVariablesRadioButtonActionPerformed
         selectDeselectCheckBox.setEnabled(true);
         for (Component comp : varSelectionPanel.getComponents()) {
-            ((JCheckBox) comp).setEnabled(true);
+            comp.setEnabled(true);
         }
     }//GEN-LAST:event_selectedVariablesRadioButtonActionPerformed
     
@@ -1831,7 +1829,7 @@ import java.util.stream.Collectors;
         nodes.addAll(probNet.getNodes()
                             .stream()
                             .filter(n -> n.getName() != selectedClassVariable)
-                            .collect(Collectors.toList()));
+                            .toList());
         
         double radius = 250 + nodes.size() * 2;
         double margin = 100;
