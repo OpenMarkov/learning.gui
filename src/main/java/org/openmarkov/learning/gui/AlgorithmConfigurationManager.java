@@ -27,7 +27,7 @@ public class AlgorithmConfigurationManager {
     @SuppressWarnings("unchecked") public AlgorithmConfigurationManager(JFrame parent) {
         this.parent = parent;
         algorithmConfigurations = new HashMap<>();
-        this.findAllAlgorithmsConfigurations().forEach(plugin -> {
+        AlgorithmConfigurationManager.findAllAlgorithmsConfigurations().forEach(plugin -> {
             AlgorithmConfiguration lAnnotation = plugin.getAnnotation(AlgorithmConfiguration.class);
             LearningAlgorithmType learningAlgorithmType = lAnnotation.algorithm()
                                                                      .getAnnotation(LearningAlgorithmType.class);
@@ -62,7 +62,7 @@ public class AlgorithmConfigurationManager {
      *
      * @return a list of learning algorithms.
      */
-    private final @NotNull Stream<Class<AlgorithmParametersDialog>> findAllAlgorithmsConfigurations() {
+    private static @NotNull Stream<Class<AlgorithmParametersDialog>> findAllAlgorithmsConfigurations() {
         return PluginSearch.init()
                            .annotatedWith(AlgorithmConfiguration.class)
                            .childrenOf(AlgorithmParametersDialog.class)

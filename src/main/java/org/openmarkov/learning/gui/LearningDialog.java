@@ -57,7 +57,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import java.util.stream.Collectors;
 
 /**
  * GUI to the learning option
@@ -216,21 +215,20 @@ import java.util.stream.Collectors;
     }
     
     /**
-     * This function returns a <code>String</code> that represents the given
+     * This function returns a {@code String} that represents the given
      * elapsed time in the format: minutes' seconds'' milliseconds ms.
      *
      * @param elapsedTimeMillis long with the elapsed time.
-     * @return <code>String</code> that represents the given time.
+     * @return {@code String} that represents the given time.
      */
     private static String calculateTime(long elapsedTimeMillis) {
         
         StringBuilder timeString = new StringBuilder();
-        int minutes, seconds;
         
-        minutes = (int) (elapsedTimeMillis / 60000);
-        elapsedTimeMillis -= minutes * 60000;
-        seconds = (int) (elapsedTimeMillis / 1000);
-        elapsedTimeMillis -= seconds * 1000;
+        int minutes = (int) (elapsedTimeMillis / 60000);
+        elapsedTimeMillis -= minutes * 60000L;
+        int seconds = (int) (elapsedTimeMillis / 1000);
+        elapsedTimeMillis -= seconds * 1000L;
         
         timeString.append(minutes + "' " + seconds + "\" " + elapsedTimeMillis + " ms.");
         
@@ -252,7 +250,6 @@ import java.util.stream.Collectors;
     // <editor-fold defaultstate="collapsed" desc="Generated Code">
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     @SuppressWarnings({"unchecked", "rawtypes"}) private void initComponents() {
-        java.awt.GridBagConstraints gridBagConstraints;
         
         var now = java.time.Instant.now();
         databaseFileChooser = new DBReaderFileChooser(true); // COMMON_DB_READER_CHOOSER;
@@ -548,7 +545,7 @@ import java.util.stream.Collectors;
                 missingValuesPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
                                         .add(0, 232, Short.MAX_VALUE));
         
-        gridBagConstraints = new java.awt.GridBagConstraints();
+        GridBagConstraints gridBagConstraints = new GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 0;
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
@@ -643,13 +640,13 @@ import java.util.stream.Collectors;
         jLabel3.setText(stringDatabase.getString("Learning.Preprocessing"));
         
         jLabel4.setText(stringDatabase.getString("Learning.AbsentValues"));
-        jLabel4.setHorizontalAlignment(JLabel.CENTER);
+        jLabel4.setHorizontalAlignment(SwingConstants.CENTER);
         
         jLabel5.setText(stringDatabase.getString("Learning.Discretization"));
-        jLabel5.setHorizontalAlignment(JLabel.CENTER);
+        jLabel5.setHorizontalAlignment(SwingConstants.CENTER);
         
         jLabel9.setText(stringDatabase.getString("Learning.IntervalCount"));
-        jLabel9.setHorizontalAlignment(JLabel.CENTER);
+        jLabel9.setHorizontalAlignment(SwingConstants.CENTER);
         
         numIntervalsSpinner.setEnabled(false);
         numIntervalsSpinner.addChangeListener(new javax.swing.event.ChangeListener() {
@@ -1128,9 +1125,9 @@ import java.util.stream.Collectors;
      * that is consumed by the bayesian derived models
      */
     private void updateVariableListCombobox() {
-        List<String> variableList = getSelectedVariables() != null ? getSelectedVariables().stream()
-                                                                                           .map(Variable::getName)
-                                                                                           .toList() : new ArrayList<>();
+        List<String> variableList = getSelectedVariables().stream()
+                                                          .map(Variable::getName)
+                                                          .toList();
         //database!= null && database.getVariables()!=null && !database.getVariables().isEmpty()?
         boolean discriminativeAlgorithm = LearningManager.getDiscriminativeAlgorithmNames()
                                                          .contains(algorithmComboBox.getSelectedItem());
@@ -1150,7 +1147,8 @@ import java.util.stream.Collectors;
     }
     
     
-    @SuppressWarnings("unchecked") private void missingValuesComboBoxActionPerformed(java.awt.event.ActionEvent evt) {
+    @SuppressWarnings("unchecked")
+    private static void missingValuesComboBoxActionPerformed(java.awt.event.ActionEvent evt) {
         //GEN-FIRST:event_ausentValuesComboBoxActionPerformed
         String selected = (String) missingValuesComboBox.getSelectedItem();
         
@@ -1176,7 +1174,7 @@ import java.util.stream.Collectors;
     }//GEN-LAST:event_loadCaseFileButtonActionPerformed
     
     private void loadCaseFile(String path) {
-        if ((path != null) && (!path.equals(""))) {
+        if ((path != null) && (!path.isEmpty())) {
             CaseDatabaseReader reader = caseDbManager.getReader(FilenameUtils.getExtension(path));
             if (reader == null) {
                 JOptionPane
@@ -1253,7 +1251,7 @@ import java.util.stream.Collectors;
      */
     private String requestNetworkFileToOpen() {
         
-        String filePath = null;
+        String filePath;
         modelNetFileChooser.setDialogTitle(stringDatabase.getString("OpenNetwork.Title.Label"));
         if (modelNetFileChooser.showOpenDialog(this.parent) == JFileChooser.APPROVE_OPTION) {
             filePath = modelNetFileChooser.getSelectedFile().getAbsolutePath();
@@ -1288,7 +1286,7 @@ import java.util.stream.Collectors;
         savePreprocessFileChooser.setDialogTitle(stringDatabase.getString("Learning.SaveDatabase"));
         if (savePreprocessFileChooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
             String path = savePreprocessFileChooser.getSelectedFile().getAbsolutePath();
-            if ((path != null) && (!path.equals(""))) {
+            if (!path.isEmpty()) {
                 CaseDatabaseWriter writer = caseDbManager.getWriter(FilenameUtils.getExtension(path));
                 if (writer == null) {
                     JOptionPane.showMessageDialog(null,
@@ -1311,7 +1309,7 @@ import java.util.stream.Collectors;
         }
     }// GEN-LAST:event_savePreprocessButtonActionPerformed
     
-    private Map<String, Integer> getSelectedNumIntervals() {
+    private static Map<String, Integer> getSelectedNumIntervals() {
         Map<String, Integer> selectedNumIntervals = new HashMap<>();
         
         for (int i = 0; i < varSelectionPanel.getComponents().length; ++i) {
@@ -1325,7 +1323,7 @@ import java.util.stream.Collectors;
         return selectedNumIntervals;
     }
     
-    private Map<String, Discretization.Option> getSelectedDiscretizeOptions() {
+    private static Map<String, Discretization.Option> getSelectedDiscretizeOptions() {
         Map<String, Discretization.Option> selectedDiscretizeOptions = new HashMap<>();
         
         for (int i = 0; i < varSelectionPanel.getComponents().length; ++i) {
@@ -1342,7 +1340,7 @@ import java.util.stream.Collectors;
         return selectedDiscretizeOptions;
     }
     
-    private Map<String, MissingValues.Option> getSelectedMissingValuesOptions() {
+    private static Map<String, MissingValues.Option> getSelectedMissingValuesOptions() {
         Map<String, MissingValues.Option> selectedPreprocessOptions = new HashMap<>();
         
         for (int i = 0; i < varSelectionPanel.getComponents().length; ++i) {
@@ -1368,7 +1366,7 @@ import java.util.stream.Collectors;
     private void learnButtonActionPerformed(
             java.awt.event.ActionEvent evt) {// GEN-FIRST:event_learnButtonActionPerformed
         ModelNetUse modelNetUse = null;
-        if ((databasePath == null) || (databasePath.equals(""))) {
+        if ((databasePath == null) || (databasePath.isEmpty())) {
             JOptionPane.showMessageDialog(null, stringDatabase.getString("Learning.MustLoadACaseDatabase"),
                                           stringDatabase.getString("ErrorWindow.Title.Label"), JOptionPane.ERROR_MESSAGE);
             return;
@@ -1379,82 +1377,79 @@ import java.util.stream.Collectors;
                                           stringDatabase.getString("ErrorWindow.Title.Label"), JOptionPane.ERROR_MESSAGE);
             return;
         }
-        CaseDatabase preprocessedDatabase = null;
-        CaseDatabase discretizedDB = null;
+        CaseDatabase preprocessedDatabase;
         preprocessedDatabase = FilterDatabase.filter(database, selectedVariables);
         preprocessedDatabase = MissingValues.process(preprocessedDatabase, getSelectedMissingValuesOptions());
-        discretizedDB = Discretization
+        CaseDatabase discretizedDB = Discretization
                 .process(preprocessedDatabase, getSelectedDiscretizeOptions(), getSelectedNumIntervals(), modelNet);
-        if (discretizedDB != null) {
-            if (modelNet != null) {
-                modelNetUse = new ModelNetUse(true, useNodePositionsCheckBox.isSelected(),
-                                              startFromModelNetCheckBox.isSelected(), addLinkModelNet.isSelected(),
-                                              deleteLinksModelNet.isSelected(), invertLinksModelNet.isSelected());
+        if (modelNet != null) {
+            modelNetUse = new ModelNetUse(true, useNodePositionsCheckBox.isSelected(),
+                                          startFromModelNetCheckBox.isSelected(), addLinkModelNet.isSelected(),
+                                          deleteLinksModelNet.isSelected(), invertLinksModelNet.isSelected());
+        }
+        try {
+            // Initialize learningManager
+            LearningManager learningManager = new LearningManager(discretizedDB,
+                                                                  algorithmComboBox.getSelectedItem()
+                                                                                   .toString(), modelNet, modelNetUse);
+            LearningAlgorithm learningAlgorithm;
+            if (optionsGUI != null) {
+                learningAlgorithm = optionsGUI.getInstance(learningManager.getLearnedNet(), discretizedDB);
+                setClassVariable(learningAlgorithm);
+            } else {
+                learningAlgorithm = learningManager
+                        .getAlgorithmInstance(algorithmComboBox.getSelectedItem().toString());
             }
-            try {
-                // Initialize learningManager
-                LearningManager learningManager = new LearningManager(discretizedDB,
-                                                                      algorithmComboBox.getSelectedItem()
-                                                                                       .toString(), modelNet, modelNetUse);
-                LearningAlgorithm learningAlgorithm;
-                if (optionsGUI != null) {
-                    learningAlgorithm = optionsGUI.getInstance(learningManager.getLearnedNet(), discretizedDB);
-                    setClassVariable(learningAlgorithm);
-                } else {
-                    learningAlgorithm = learningManager
-                            .getAlgorithmInstance(algorithmComboBox.getSelectedItem().toString());
-                }
-                
-                if (learningAlgorithm == null) {
-                    JOptionPane.showMessageDialog(null, stringDatabase.getString("Learning.Error") + ": " + "learning algorithm is null",
-                                                  stringDatabase.getString("ErrorWindow.Title.Label"), JOptionPane.ERROR_MESSAGE);
-                    return;
-                }
-                
-                /* Get current time */
-                long start = System.currentTimeMillis();
-                
-                learningManager.init(learningAlgorithm);
-                
-                if (automaticLearningRadioButton.isSelected()) {
-                    learningManager.learn();
-                    /* Get elapsed time in milliseconds */
-                    long elapsedTimeMillis = System.currentTimeMillis() - start;
-                    System.out.print(stringDatabase.getString("Learning.LearningFinished") + calculateTime(
-                            elapsedTimeMillis) + "\n");
-                    if (modelNetUse == null || !modelNetUse.isUseModelNet()) {
-                        // Place nodes in a sensible way
-                        placeNodesInCircle(learningManager.getLearnedNet());
-                    }
-                } else {
-                    // INTERACTIVE LEARNING
-                    InteractiveLearningDialog interactiveLearningGUI = new InteractiveLearningDialog(this.parent, false,
-                                                                                                     learningManager);
-                    if ((modelNetUse == null) || (!modelNetUse.isUseNodePositions())) {
-                        placeNodesInCircle(learningManager.getLearnedNet());
-                    }
-                    interactiveLearningGUI.setVisible(true);
-                }
-                ProbNet probNet = learningManager.getLearnedNet();
-                setProperName(probNet);
-                NetworkPanel networkPanel = MainPanel.getUniqueInstance().getMainPanelListenerAssistant()
-                                                     .createNewFrame(probNet);
-                networkPanel.setModified(true);
-                networkPanel.getMainPanel().getMainPanelMenuAssistant().updateOptionsNetworkModified(false, false);
-                probNet.getPNESupport().addUndoableEditListener(networkPanel);
-                this.setVisible(false);
-            } catch (UnobservedVariablesException e1) {
-                ExceptionDialog.show(e1);
-            } catch (CannotNormalizeNullVectorException e) {
-                JOptionPane.showMessageDialog(null, stringDatabase.getString("Learning.Error") + ":" + e.getMessage(),
+            
+            if (learningAlgorithm == null) {
+                JOptionPane.showMessageDialog(null, stringDatabase.getString("Learning.Error") + ": " + "learning algorithm is null",
                                               stringDatabase.getString("ErrorWindow.Title.Label"), JOptionPane.ERROR_MESSAGE);
-                e.printStackTrace();
-            } catch (OutOfMemoryError e1) {
-                JOptionPane.showMessageDialog(null, stringDatabase.getString("Learning.Error.OutOfMemory"),
-                                              stringDatabase.getString("ErrorWindow.Title.Label"), JOptionPane.ERROR_MESSAGE);
-            } catch (EmptyModelNetException e){
-                throw new UnreacheableException(e);
+                return;
             }
+            
+            /* Get current time */
+            long start = System.currentTimeMillis();
+            
+            learningManager.init(learningAlgorithm);
+            
+            if (automaticLearningRadioButton.isSelected()) {
+                learningManager.learn();
+                /* Get elapsed time in milliseconds */
+                long elapsedTimeMillis = System.currentTimeMillis() - start;
+                System.out.print(stringDatabase.getString("Learning.LearningFinished") + calculateTime(
+                        elapsedTimeMillis) + "\n");
+                if (modelNetUse == null || !modelNetUse.isUseModelNet()) {
+                    // Place nodes in a sensible way
+                    placeNodesInCircle(learningManager.getLearnedNet());
+                }
+            } else {
+                // INTERACTIVE LEARNING
+                InteractiveLearningDialog interactiveLearningGUI = new InteractiveLearningDialog(this.parent, false,
+                                                                                                 learningManager);
+                if ((modelNetUse == null) || (!modelNetUse.isUseNodePositions())) {
+                    placeNodesInCircle(learningManager.getLearnedNet());
+                }
+                interactiveLearningGUI.setVisible(true);
+            }
+            ProbNet probNet = learningManager.getLearnedNet();
+            setProperName(probNet);
+            NetworkPanel networkPanel = MainPanel.getUniqueInstance().getMainPanelListenerAssistant()
+                                                 .createNewFrame(probNet);
+            networkPanel.setModified(true);
+            networkPanel.getMainPanel().getMainPanelMenuAssistant().updateOptionsNetworkModified(false, false);
+            probNet.getPNESupport().addUndoableEditListener(networkPanel);
+            this.setVisible(false);
+        } catch (UnobservedVariablesException e1) {
+            ExceptionDialog.show(e1);
+        } catch (CannotNormalizeNullVectorException e) {
+            JOptionPane.showMessageDialog(null, stringDatabase.getString("Learning.Error") + ":" + e.getMessage(),
+                                          stringDatabase.getString("ErrorWindow.Title.Label"), JOptionPane.ERROR_MESSAGE);
+            e.printStackTrace();
+        } catch (OutOfMemoryError e1) {
+            JOptionPane.showMessageDialog(null, stringDatabase.getString("Learning.Error.OutOfMemory"),
+                                          stringDatabase.getString("ErrorWindow.Title.Label"), JOptionPane.ERROR_MESSAGE);
+        } catch (EmptyModelNetException e) {
+            throw new UnreacheableException(e);
         }
     }// GEN-LAST:event_learnButtonActionPerformed
     
@@ -1516,7 +1511,7 @@ import java.util.stream.Collectors;
         }
     }
     
-    private void numIntervalsSpinnerStateChanged(
+    private static void numIntervalsSpinnerStateChanged(
             javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_numIntervalsSpinnerStateChanged
         Integer selected = (Integer) numIntervalsSpinner.getValue();
         
@@ -1578,12 +1573,12 @@ import java.util.stream.Collectors;
         discretizeComboBox.setSelectedItem(stringDatabase.getString("Learning.Discretize.ModelNet"));
     }
     
-    private void fromFileRadioButtonActionPerformed(
+    private static void fromFileRadioButtonActionPerformed(
             java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fromFileRadioButtonActionPerformed
         loadModelNetButton.setEnabled(true);
     }//GEN-LAST:event_fromFileRadioButtonActionPerformed
     
-    private void allVariablesRadioButtonActionPerformed(
+    private static void allVariablesRadioButtonActionPerformed(
             java.awt.event.ActionEvent evt) {//GEN-FIRST:event_allVariablesRadioButtonActionPerformed
         selectDeselectCheckBox.setSelected(false);
         selectDeselectCheckBox.setEnabled(false);
@@ -1593,7 +1588,7 @@ import java.util.stream.Collectors;
         }
     }//GEN-LAST:event_allVariablesRadioButtonActionPerformed
     
-    private void selectedVariablesRadioButtonActionPerformed(
+    private static void selectedVariablesRadioButtonActionPerformed(
             java.awt.event.ActionEvent evt) {//GEN-FIRST:event_selectedVariablesRadioButtonActionPerformed
         selectDeselectCheckBox.setEnabled(true);
         for (Component comp : varSelectionPanel.getComponents()) {
@@ -1616,7 +1611,7 @@ import java.util.stream.Collectors;
         updateVariableSelectionPanel();
     }//GEN-LAST:event_modelNetVariablesRadioButtonActionPerformed
     
-    private void selectDeselectCheckBoxActionPerformed(
+    private static void selectDeselectCheckBoxActionPerformed(
             java.awt.event.ActionEvent evt) {//GEN-FIRST:event_selectDeselectCheckBoxActionPerformed
         boolean value = selectDeselectCheckBox.isSelected();
         for (Component comp : varSelectionPanel.getComponents()) {
@@ -1669,7 +1664,7 @@ import java.util.stream.Collectors;
     }
     
     
-    private void resetVariablePanel() {
+    private static void resetVariablePanel() {
         discretizeComboBox.setSelectedIndex(0);
         missingValuesComboBox.setSelectedIndex(0);
         numIntervalsCheckBox.setSelected(false);
@@ -1696,7 +1691,7 @@ import java.util.stream.Collectors;
             
             isNumeric = new boolean[database.getVariables().size()];
             
-            for (Variable var : database.getVariables()) {
+            for (Variable variable : database.getVariables()) {
                 /*JComboBox preprocessOptions = new JComboBox(new javax.swing.
                         DefaultComboBoxModel(AbsentValues.getOptions()));*/
                 JComboBox<String> preprocessOptions = new JComboBox<String>();
@@ -1704,12 +1699,12 @@ import java.util.stream.Collectors;
                 preprocessOptions.addItem(stringDatabase.getString("Learning.MissingValues.Eliminate"));
                 preprocessOptions.setSelectedItem(0);
                 preprocessOptions.setPreferredSize(new Dimension(225, 18));
-                JCheckBox varSelect = new JCheckBox(var.getName());
+                JCheckBox varSelect = new JCheckBox(variable.getName());
                 varSelect.setPreferredSize(new Dimension(175, 18));
                 varSelect.setEnabled(false);
                 boolean select = true;
                 if (modelNetVariablesRadioButton.isSelected()) {
-                    select = modelNet.containsVariable(var.getName());
+                    select = modelNet.containsVariable(variable.getName());
                 }
                 varSelect.setSelected(select);
                 /*JComboBox discretizeOptions = new JComboBox(new javax.swing.
@@ -1739,12 +1734,12 @@ import java.util.stream.Collectors;
                 });
                 JSpinner numIntervals = new JSpinner(new SpinnerNumberModel(2, 2, 20, 1));
                 numIntervals.setPreferredSize(new Dimension(50, 18));
-                isNumeric[i] = Discretization.isNumeric(var);
+                isNumeric[i] = Discretization.isNumeric(variable);
                 discretizeOptions.setEnabled(isNumeric[i] && discretizeComboBox.getSelectedIndex() == 0);
                 /* If there is a model net and the variable is in the model net
                  * and is discretized, then the default option should be 'As in model'*/
                 if (modelNet != null) {
-                    VariableType variableTypeInModel = modelNet.getNode(var.getName()).getVariable()
+                    VariableType variableTypeInModel = modelNet.getNode(variable.getName()).getVariable()
                                                                .getVariableType();
                     if (variableTypeInModel == VariableType.DISCRETIZED) {
                         discretizeOptions.setSelectedItem(stringDatabase.getString("Learning.Discretize.ModelNet"));
@@ -1782,7 +1777,7 @@ import java.util.stream.Collectors;
      *
      * @param learnedNet
      */
-    private void placeNodesInLearnedNet(ProbNet learnedNet) {
+    private static void placeNodesInLearnedNet(ProbNet learnedNet) {
         double top = 0.0;
         double bottom = 500.0;
         double left = 100.0;
@@ -1810,8 +1805,7 @@ import java.util.stream.Collectors;
             double currentX = left;
             double horizontalStep = (right - left) / nodes.size();
             for (Node node : nodes) {
-                Node realNode = null;
-                realNode = learnedNet.getNode(node.getName());
+                Node realNode = learnedNet.getNode(node.getName());
                 realNode.setCoordinateX(currentX);
                 realNode.setCoordinateY(currentY);
                 currentX += horizontalStep;
@@ -1835,7 +1829,7 @@ import java.util.stream.Collectors;
         double margin = 100;
         Point2D center = new Point2D.Double(radius + margin, radius + margin);
         for (int i = 0; i < nodes.size(); ++i) {
-            double rad = 2 * Math.PI * i / (double) nodes.size();
+            double rad = 2 * Math.PI * i / nodes.size();
             
             nodes.get(i).setCoordinateX(center.getX() + Math.sin(rad) * radius);
             nodes.get(i).setCoordinateY(center.getY() - Math.cos(rad) * radius);

@@ -365,7 +365,6 @@ import java.util.List;
     private void updateEditionsTable(boolean onlyAllowed, boolean onlyPositive,
                                      List<LearningEditProposal> blockedEdits) {
         List<LearningEditProposal> showableEditProposals = new ArrayList<LearningEditProposal>();
-        List<LearningEditProposal> blockedEditProposals = new ArrayList<LearningEditProposal>();
         
         LearningEditProposal bestEdition = learningManager.getBestEdit(onlyAllowed, onlyPositive);
         while (showableEditProposals.size() < SHOWING_EDIT_NUM && bestEdition != null) {
@@ -386,8 +385,7 @@ import java.util.List;
         
         
         if (blockedEditDialog != null) {
-            for (LearningEditProposal blockedEdit : blockedEdits)
-                blockedEditProposals.add(blockedEdit);
+            List<LearningEditProposal> blockedEditProposals = new ArrayList<LearningEditProposal>(blockedEdits);
             
             blockedEditDialog.fill(blockedEditProposals);
         }

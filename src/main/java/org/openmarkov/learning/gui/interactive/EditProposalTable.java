@@ -58,8 +58,8 @@ public class EditProposalTable extends javax.swing.JTable {
 		listeners = new ArrayList<EditSelectionListener>();
 
 		tableModel = new EditionsTableModel(
-				new String[] { StringDatabase.getUniqueInstance().getString("Learning.Interactive.EditDescription"),
-						StringDatabase.getUniqueInstance().getString("Learning.Interactive.Motivation"), });
+                new String[]{StringDatabase.getUniqueInstance().getString("Learning.Interactive.EditDescription"),
+                        StringDatabase.getUniqueInstance().getString("Learning.Interactive.Motivation"),});
 
 		this.getSelectionModel().setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 		MouseListener headerListener = new TableHeaderMouseListener();
@@ -158,7 +158,7 @@ public class EditProposalTable extends javax.swing.JTable {
 		public EditionsTableRow(LearningEditProposal editAndScore) {
 			this.edit = editAndScore.getEdit();
 			this.description = this.edit.toString();
-			this.isAllowed = editAndScore.isAllowed();
+            this.isAllowed = LearningEditProposal.isAllowed();
 			this.motivation = editAndScore.getMotivation();
 		}
 
@@ -179,14 +179,11 @@ public class EditProposalTable extends javax.swing.JTable {
 			if (o == null) {
 				comparison = -1;
 			} else {
-				switch (sortColumn) {
-				case 0:
-					comparison = description.compareTo(row.description);
-					break;
-				case 1:
-					comparison = (motivation != null) ? motivation.compareTo(row.motivation) : -1;
-					break;
-				}
+                comparison = switch (sortColumn) {
+                    case 0 -> description.compareTo(row.description);
+                    case 1 -> (motivation != null) ? motivation.compareTo(row.motivation) : -1;
+                    default -> comparison;
+                };
 			}
 			if (comparison != 0) {
 				return sortStatus == DESCENDING ? -comparison : comparison;
@@ -194,8 +191,8 @@ public class EditProposalTable extends javax.swing.JTable {
 			return 0;
 		}
 	}
-
-	private class EditionsTableModel extends DefaultTableModel {
+    
+    private static class EditionsTableModel extends DefaultTableModel {
 		public EditionsTableModel(String[] header) {
 			super(header, 0);
 		}
@@ -219,8 +216,8 @@ public class EditProposalTable extends javax.swing.JTable {
 			}
 		}
 	}
-
-	private class DoubleClickMouseListener extends MouseAdapter {
+    
+    private static class DoubleClickMouseListener extends MouseAdapter {
 
 		@Override public void mouseClicked(MouseEvent e) {
 			super.mouseClicked(e);
@@ -230,8 +227,8 @@ public class EditProposalTable extends javax.swing.JTable {
 			}
 		}
 	}
-
-	public class EditionEvent {
+    
+    public static class EditionEvent {
 		private Object source;
 		private PNEdit edition;
 
