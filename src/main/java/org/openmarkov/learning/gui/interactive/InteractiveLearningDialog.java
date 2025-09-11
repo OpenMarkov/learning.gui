@@ -298,7 +298,7 @@ import java.util.List;
             try {
                 learningManager.learn();
                 this.setVisible(false);
-            } catch (CannotNormalizeNullVectorException e) {
+            } catch (CannotNormalizePotentialException e) {
                 JOptionPane.showMessageDialog(null, stringDatabase.getString("Learning.Error") + ":" + e.getMessage(),
                                               stringDatabase.getString("ErrorWindow.Title.Label"), JOptionPane.ERROR_MESSAGE);
                 e.printStackTrace();
@@ -335,7 +335,7 @@ import java.util.List;
             }
         } catch (DoEditException.ConstraintViolated e) {
             ExceptionDialog.show(e);
-        } catch (DoEditException | CannotNormalizeNullVectorException e) {
+        } catch (DoEditException | CannotNormalizePotentialException e) {
             JOptionPane.showMessageDialog(null, stringDatabase.getString("Learning.Error") + ":" + e.getMessage(),
                                           stringDatabase.getString("ErrorWindow.Title.Label"), JOptionPane.ERROR_MESSAGE);
             e.printStackTrace();

@@ -1441,7 +1441,7 @@ import java.util.logging.Logger;
             this.setVisible(false);
         } catch (UnobservedVariablesException e1) {
             ExceptionDialog.show(e1);
-        } catch (CannotNormalizeNullVectorException e) {
+        } catch (CannotNormalizePotentialException e) {
             JOptionPane.showMessageDialog(null, stringDatabase.getString("Learning.Error") + ":" + e.getMessage(),
                                           stringDatabase.getString("ErrorWindow.Title.Label"), JOptionPane.ERROR_MESSAGE);
             e.printStackTrace();
