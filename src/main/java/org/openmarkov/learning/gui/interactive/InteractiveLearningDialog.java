@@ -117,9 +117,11 @@ import java.util.List;
         });
         
         btnEdit.setText(stringDatabase.getString("Learning.Interactive.ApplyEdit"));
-        btnEdit.addActionListener(new java.awt.event.ActionListener() {
-            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
+        btnEdit.addActionListener(evt -> {
+            try {
                 btnEditActionPerformed(evt);
+            } catch (DoEditException | CannotNormalizePotentialException e) {
+                throw new UnrecoverableException(e);
             }
         });
         
@@ -178,9 +180,11 @@ import java.util.List;
         lblScore.setVisible(false);
         
         btnRun.setText(stringDatabase.getString("Learning.Interactive.Run"));
-        btnRun.addActionListener(new java.awt.event.ActionListener() {
-            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
+        btnRun.addActionListener(evt -> {
+            try {
                 btnRunActionPerformed(evt);
+            } catch (CannotNormalizePotentialException e) {
+                throw new UnrecoverableException(e);
             }
         });
         btnRun.setToolTipText(stringDatabase.getString("Learning.Interactive.Run.ToolTip"));
@@ -247,7 +251,7 @@ import java.util.List;
         pack();
     }// </editor-fold>//GEN-END:initComponents
     
-    private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {
+    private void btnEditActionPerformed(java.awt.event.ActionEvent evt) throws DoEditException, CannotNormalizePotentialException {
         applySelected();
     }
     
@@ -293,16 +297,10 @@ import java.util.List;
         blockedEditDialog.setVisible(true);
     }//GEN-LAST:event_btnShowBlockedActionPerformed
     
-    private void btnRunActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRunActionPerformed
+    private void btnRunActionPerformed(java.awt.event.ActionEvent evt) throws CannotNormalizePotentialException {//GEN-FIRST:event_btnRunActionPerformed
         if (!learningFinished) {
-            try {
-                learningManager.learn();
-                this.setVisible(false);
-            } catch (CannotNormalizePotentialException e) {
-                JOptionPane.showMessageDialog(null, stringDatabase.getString("Learning.Error") + ":" + e.getMessage(),
-                                              stringDatabase.getString("ErrorWindow.Title.Label"), JOptionPane.ERROR_MESSAGE);
-                e.printStackTrace();
-            }
+            learningManager.learn();
+            this.setVisible(false);
         }
         this.setVisible(false);
     }//GEN-LAST:event_btnRunActionPerformed
@@ -317,7 +315,8 @@ import java.util.List;
         btnUndo.setEnabled(true);
     }//GEN-LAST:event_btnNextPhaseActionPerformed
     
-    @Override public void editionPerformed(EditionEvent editionEvent) {
+    @Override
+    public void editionPerformed(EditionEvent editionEvent) throws DoEditException, CannotNormalizePotentialException {
         applySelected();
     }
     // End of variables declaration//GEN-END:variables
@@ -328,19 +327,10 @@ import java.util.List;
         
     }
     
-    private void applySelected() {
-        try {
-            if (editionsTable.getSelectedEdit() != null) {
-                learningManager.applyEdit(editionsTable.getSelectedEdit());
-            }
-        } catch (DoEditException.ConstraintViolated e) {
-            ExceptionDialog.show(e);
-        } catch (DoEditException | CannotNormalizePotentialException e) {
-            JOptionPane.showMessageDialog(null, stringDatabase.getString("Learning.Error") + ":" + e.getMessage(),
-                                          stringDatabase.getString("ErrorWindow.Title.Label"), JOptionPane.ERROR_MESSAGE);
-            e.printStackTrace();
+    private void applySelected() throws DoEditException, CannotNormalizePotentialException {
+        if (editionsTable.getSelectedEdit() != null) {
+            learningManager.applyEdit(editionsTable.getSelectedEdit());
         }
-        
     }
     
     @Override public void undoableEditHappened(UndoableEditEvent event) {

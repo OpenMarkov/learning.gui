@@ -2,10 +2,14 @@ package org.openmarkov.learning.gui;
 
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.openmarkov.core.exception.EmptyDatabaseException;
+import org.openmarkov.core.exception.ParsingSourceException;
+import org.openmarkov.core.io.exception.NoWriterForExtensionException;
 import org.openmarkov.core.localize.StringDatabase;
 import org.openmarkov.gui.toolplugin.ToolPlugin;
 
 import javax.swing.*;
+import java.io.IOException;
 
 public final class LearningPlugin implements ToolPlugin {
     
@@ -19,7 +23,16 @@ public final class LearningPlugin implements ToolPlugin {
         return mnemonic.charAt(0);
     }
     
-    @Override public void showDialog(@Nullable JFrame parent) {
+    @Override public @NotNull ToolPluginGroup pluginGroup() {
+        return ToolPluginGroup.PROCESSING;
+    }
+    
+    @Override public int priorityInGroup() {
+        return 2;
+    }
+    
+    @Override public void showDialog(@Nullable JFrame parent) throws ParsingSourceException,
+            NoWriterForExtensionException, IOException, EmptyDatabaseException {
         new LearningDialog(parent).setVisible(true);
     }
 }
