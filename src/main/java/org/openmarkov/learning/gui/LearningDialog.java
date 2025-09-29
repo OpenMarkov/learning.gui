@@ -21,6 +21,7 @@ import org.openmarkov.core.io.database.CaseDatabaseWriter;
 import org.openmarkov.core.io.database.plugin.CaseDatabaseManager;
 import org.openmarkov.core.io.exception.NoReaderForExtension;
 import org.openmarkov.core.io.exception.NoWriterForExtensionException;
+import org.openmarkov.core.io.format.annotation.NoReaderForFileException;
 import org.openmarkov.core.localize.StringDatabase;
 import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.ProbNet;
@@ -432,7 +433,8 @@ import java.util.logging.Logger;
             @Override public void actionPerformed(ActionEvent evt) {
                 try {
                     loadModelNetButtonActionPerformed(evt);
-                } catch (ParserException | IOException | ParserConfigurationException | SAXException e) {
+                } catch (ParserException | IOException | ParserConfigurationException | SAXException |
+                         NoReaderForFileException e) {
                     throw new UnrecoverableException(e);
                 }
             }
@@ -1250,7 +1252,7 @@ import java.util.logging.Logger;
         }
     }
     
-    private void loadModelNetButtonActionPerformed(ActionEvent evt) throws ParserException, IOException, ParserConfigurationException, SAXException {
+    private void loadModelNetButtonActionPerformed(ActionEvent evt) throws ParserException, IOException, ParserConfigurationException, SAXException, NoReaderForFileException {
         //GEN-FIRST:event_loadModelNetButtonActionPerformed
         if (!fromFileRadioButton.isSelected()) {
             return;
@@ -1354,6 +1356,7 @@ import java.util.logging.Logger;
         this.setVisible(false);
     }//GEN-LAST:event_cancelButtonActionPerformed
     
+    @SuppressWarnings("ThrowInsideCatchBlockWhichIgnoresCaughtException")
     private void learnButtonActionPerformed(
             ActionEvent evt) throws LearningException.NoDatabasePresent, LearningException.NoChosenVariables {// GEN-FIRST:event_learnButtonActionPerformed
         ModelNetUse modelNetUse = null;
