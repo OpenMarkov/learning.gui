@@ -120,7 +120,10 @@ import java.util.List;
         btnEdit.addActionListener(evt -> {
             try {
                 btnEditActionPerformed(evt);
-            } catch (DoEditException | CannotNormalizePotentialException e) {
+            } catch (DoEditException | CannotNormalizePotentialException |
+                     IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther | NonProjectablePotentialException |
+                     NotEvaluableNetworkException.NotApplicableNetwork |
+                     NotEvaluableNetworkException.UnsatisfiedContraints e) {
                 throw new UnrecoverableException(e);
             }
         });
@@ -183,7 +186,9 @@ import java.util.List;
         btnRun.addActionListener(evt -> {
             try {
                 btnRunActionPerformed(evt);
-            } catch (CannotNormalizePotentialException e) {
+            } catch (CannotNormalizePotentialException | IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther |
+                     NonProjectablePotentialException | NotEvaluableNetworkException.NotApplicableNetwork |
+                     NotEvaluableNetworkException.UnsatisfiedContraints e) {
                 throw new UnrecoverableException(e);
             }
         });
@@ -251,7 +256,7 @@ import java.util.List;
         pack();
     }// </editor-fold>//GEN-END:initComponents
     
-    private void btnEditActionPerformed(java.awt.event.ActionEvent evt) throws DoEditException, CannotNormalizePotentialException {
+    private void btnEditActionPerformed(java.awt.event.ActionEvent evt) throws DoEditException, CannotNormalizePotentialException, IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, NotEvaluableNetworkException.UnsatisfiedContraints {
         applySelected();
     }
     
@@ -297,7 +302,7 @@ import java.util.List;
         blockedEditDialog.setVisible(true);
     }//GEN-LAST:event_btnShowBlockedActionPerformed
     
-    private void btnRunActionPerformed(java.awt.event.ActionEvent evt) throws CannotNormalizePotentialException {//GEN-FIRST:event_btnRunActionPerformed
+    private void btnRunActionPerformed(java.awt.event.ActionEvent evt) throws CannotNormalizePotentialException, IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, NotEvaluableNetworkException.UnsatisfiedContraints {//GEN-FIRST:event_btnRunActionPerformed
         if (!learningFinished) {
             learningManager.learn();
             this.setVisible(false);
@@ -316,7 +321,7 @@ import java.util.List;
     }//GEN-LAST:event_btnNextPhaseActionPerformed
     
     @Override
-    public void editionPerformed(EditionEvent editionEvent) throws DoEditException, CannotNormalizePotentialException {
+    public void editionPerformed(EditionEvent editionEvent) throws DoEditException, CannotNormalizePotentialException, IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, NotEvaluableNetworkException.UnsatisfiedContraints {
         applySelected();
     }
     // End of variables declaration//GEN-END:variables
@@ -327,7 +332,7 @@ import java.util.List;
         
     }
     
-    private void applySelected() throws DoEditException, CannotNormalizePotentialException {
+    private void applySelected() throws DoEditException, CannotNormalizePotentialException, IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, NotEvaluableNetworkException.UnsatisfiedContraints {
         if (editionsTable.getSelectedEdit() != null) {
             learningManager.applyEdit(editionsTable.getSelectedEdit());
         }
@@ -347,9 +352,6 @@ import java.util.List;
         btnRedo.setEnabled(true);
         if (!learningManager.getLearnedNet().getPNESupport().getUndoManager().canUndo())
             btnUndo.setEnabled(false);
-    }
-    
-    @Override public void undoableEditWillHappen(UndoableEditEvent event) {
     }
     
     private void updateEditionsTable(boolean onlyAllowed, boolean onlyPositive,

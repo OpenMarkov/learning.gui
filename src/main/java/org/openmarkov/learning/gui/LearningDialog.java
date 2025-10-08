@@ -32,6 +32,7 @@ import org.openmarkov.gui.dialog.io.DBReaderFileChooser;
 import org.openmarkov.gui.dialog.io.DBWriterFileChooser;
 import org.openmarkov.gui.dialog.io.NetsIO;
 import org.openmarkov.gui.dialog.io.NetworkFileChooser;
+import org.openmarkov.gui.exception.CorruptNetworkFile;
 import org.openmarkov.gui.exception.NotEnoughtMemoryException;
 import org.openmarkov.gui.loader.element.OpenMarkovLogoIcon;
 import org.openmarkov.gui.window.MainPanel;
@@ -183,18 +184,11 @@ import java.util.logging.Logger;
         algorithmConfigurationManager = new AlgorithmConfigurationManager(parent);
         caseDbManager = new CaseDatabaseManager();
         initComponents();
-        setIconImage(OpenMarkovLogoIcon.getUniqueInstance().
-                                       getOpenMarkovLogoIconImage16());
+        setIconImage(OpenMarkovLogoIcon.getUniqueInstance().getOpenMarkovLogoIconImage16());
         varSelectionPanel.setLayout(new GridLayout(0, 1, 0, 20));
         missingValuesPanel.setLayout(new GridLayout(0, 1, 0, 20));
         discretizePanel.setLayout(new GridLayout(0, 1, 0, 20));
         numIntervalsPanel.setLayout(new GridLayout(0, 1, 0, 20));
-        try {
-            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-        } catch (ClassNotFoundException | InstantiationException | IllegalAccessException |
-                 UnsupportedLookAndFeelException e) {
-            e.printStackTrace();
-        }
         setDefaultCloseOperation(HIDE_ON_CLOSE);
         setLocationRelativeTo(null);
         modelNetButtonGroup = new ButtonGroup();
@@ -433,8 +427,8 @@ import java.util.logging.Logger;
             @Override public void actionPerformed(ActionEvent evt) {
                 try {
                     loadModelNetButtonActionPerformed(evt);
-                } catch (ParserException | IOException | ParserConfigurationException | SAXException |
-                         NoReaderForFileException e) {
+                } catch (ParserException | IOException | SAXException | NoReaderForFileException |
+                         CorruptNetworkFile e) {
                     throw new UnrecoverableException(e);
                 }
             }
@@ -885,7 +879,10 @@ import java.util.logging.Logger;
             @Override public void actionPerformed(ActionEvent evt) {
                 try {
                     learnButtonActionPerformed(evt);
-                } catch (LearningException.NoDatabasePresent | LearningException.NoChosenVariables e) {
+                } catch (LearningException.NoDatabasePresent | LearningException.NoChosenVariables |
+                         IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther |
+                         NonProjectablePotentialException | NotEvaluableNetworkException.NotApplicableNetwork |
+                         NotEvaluableNetworkException.UnsatisfiedContraints e) {
                     throw new UnrecoverableException(e);
                 }
             }
@@ -901,31 +898,25 @@ import java.util.logging.Logger;
         
         savePreprocessButton.setText(stringDatabase.getString("Learning.SaveDatabase"));
         savePreprocessButton.setEnabled(false);
-        savePreprocessButton.addActionListener(new ActionListener() {
-            @Override public void actionPerformed(ActionEvent evt) {
-                // GEN-FIRST:event_savePreprocessButtonActionPerformed
-                savePreprocessFileChooser.setDialogTitle(stringDatabase.getString("Learning.SaveDatabase"));
-                if (savePreprocessFileChooser.showSaveDialog(LearningDialog.this) != JFileChooser.APPROVE_OPTION) {
-                    return;
-                }
-                String path = savePreprocessFileChooser.getSelectedFile().getAbsolutePath();
-                try {
-                    CaseDatabaseWriter writer = caseDbManager.getWriter(FilenameUtils.getExtension(path));
-                    CaseDatabase preprocessedDb = MissingValues
-                            .process(database, getSelectedMissingValuesOptions());
-                    
-                    CaseDatabase discretizedDB = Discretization
-                            .process(preprocessedDb, getSelectedDiscretizeOptions(), getSelectedNumIntervals(),
-                                     modelNet);
-                    writer.save(path, discretizedDB);
-                } catch (IOException ex) {
-                    Logger.getLogger(LearningDialog.class.getName()).log(Level.SEVERE, null, ex);
-                } catch (NoReaderForExtension e) {
-                    throw new UnrecoverableException(e);
-                }
+        savePreprocessButton.addActionListener(evt -> {
+            // GEN-FIRST:event_savePreprocessButtonActionPerformed
+            savePreprocessFileChooser.setDialogTitle(stringDatabase.getString("Learning.SaveDatabase"));
+            if (savePreprocessFileChooser.showSaveDialog(LearningDialog.this) != JFileChooser.APPROVE_OPTION) {
+                return;
             }
-            
-            
+            String path = savePreprocessFileChooser.getSelectedFile().getAbsolutePath();
+            try {
+                CaseDatabaseWriter writer = caseDbManager.getWriter(FilenameUtils.getExtension(path));
+                CaseDatabase preprocessedDb = MissingValues
+                        .process(database, getSelectedMissingValuesOptions());
+                
+                CaseDatabase discretizedDB = Discretization
+                        .process(preprocessedDb, getSelectedDiscretizeOptions(), getSelectedNumIntervals(),
+                                 modelNet);
+                writer.save(path, discretizedDB);
+            } catch (IOException | NoReaderForExtension e) {
+                throw new UnrecoverableException(e);
+            }
         });
         
         resetButton.setText(stringDatabase.getString("Learning.InitialValues"));
@@ -1252,7 +1243,7 @@ import java.util.logging.Logger;
         }
     }
     
-    private void loadModelNetButtonActionPerformed(ActionEvent evt) throws ParserException, IOException, ParserConfigurationException, SAXException, NoReaderForFileException {
+    private void loadModelNetButtonActionPerformed(ActionEvent evt) throws ParserException, IOException, SAXException, NoReaderForFileException, CorruptNetworkFile {
         //GEN-FIRST:event_loadModelNetButtonActionPerformed
         if (!fromFileRadioButton.isSelected()) {
             return;
@@ -1358,7 +1349,7 @@ import java.util.logging.Logger;
     
     @SuppressWarnings("ThrowInsideCatchBlockWhichIgnoresCaughtException")
     private void learnButtonActionPerformed(
-            ActionEvent evt) throws LearningException.NoDatabasePresent, LearningException.NoChosenVariables {// GEN-FIRST:event_learnButtonActionPerformed
+            ActionEvent evt) throws LearningException.NoDatabasePresent, LearningException.NoChosenVariables, IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, NotEvaluableNetworkException.UnsatisfiedContraints {// GEN-FIRST:event_learnButtonActionPerformed
         ModelNetUse modelNetUse = null;
         if ((databasePath == null) || (databasePath.isEmpty())) {
             throw new LearningException.NoDatabasePresent();
@@ -1424,7 +1415,7 @@ import java.util.logging.Logger;
             probNet.getPNESupport().addUndoableEditListener(networkPanel);
             this.setVisible(false);
         } catch (OutOfMemoryError e1) {
-            throw new UnreacheableException(new NotEnoughtMemoryException());
+            throw new UnreacheableException(new NotEnoughtMemoryException(e1));
         } catch (CannotNormalizePotentialException | UnobservedVariablesException | EmptyModelNetException e) {
             throw new UnreacheableException(e);
         }
