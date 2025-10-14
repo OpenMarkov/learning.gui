@@ -17,7 +17,7 @@
  */
 package org.openmarkov.learning.gui.interactive;
 
-import org.openmarkov.core.action.PNEdit;
+import org.openmarkov.core.action.base.PNEdit;
 import org.openmarkov.core.exception.UnrecoverableException;
 import org.openmarkov.core.localize.StringDatabase;
 import org.openmarkov.learning.core.util.LearningEditMotivation;
