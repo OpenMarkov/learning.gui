@@ -18,6 +18,7 @@
 
 package org.openmarkov.learning.gui.interactive;
 
+import org.openmarkov.core.action.base.PNUndoableEditEvent;
 import org.openmarkov.core.action.base.PNUndoableEditListener;
 import org.openmarkov.core.exception.*;
 import org.openmarkov.core.localize.StringDatabase;
@@ -71,7 +72,7 @@ import java.util.List;
         super(parent, modal);
         this.learningManager = learningManager;
         this.learningManager.getLearnedNet().getPNESupport().setWithUndo(true);
-        this.learningManager.getLearnedNet().getPNESupport().addUndoableEditListener(this);
+        this.learningManager.getLearnedNet().getPNESupport().addListener(this);
         editionsTable = new EditProposalTable();
         editionsTable.addEditSelectionListener(this);
         initComponents();
@@ -187,7 +188,7 @@ import java.util.List;
                 btnRunActionPerformed(evt);
             } catch (CannotNormalizePotentialException | IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther |
                      NonProjectablePotentialException | NotEvaluableNetworkException.NotApplicableNetwork |
-                     NotEvaluableNetworkException.UnsatisfiedContraints e) {
+                     NotEvaluableNetworkException.UnsatisfiedContraints | ConstraintViolatedException e) {
                 throw new UnrecoverableException(e);
             }
         });
@@ -301,7 +302,7 @@ import java.util.List;
         blockedEditDialog.setVisible(true);
     }//GEN-LAST:event_btnShowBlockedActionPerformed
     
-    private void btnRunActionPerformed(java.awt.event.ActionEvent evt) throws CannotNormalizePotentialException, IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, NotEvaluableNetworkException.UnsatisfiedContraints {//GEN-FIRST:event_btnRunActionPerformed
+    private void btnRunActionPerformed(java.awt.event.ActionEvent evt) throws CannotNormalizePotentialException, IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, NotEvaluableNetworkException.UnsatisfiedContraints, ConstraintViolatedException {//GEN-FIRST:event_btnRunActionPerformed
         if (!learningFinished) {
             learningManager.learn();
             this.setVisible(false);
@@ -311,10 +312,10 @@ import java.util.List;
     
     private void btnNextPhaseActionPerformed(
             java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNextPhaseActionPerformed
-        learningManager.getLearnedNet().getPNESupport().removeUndoableEditListener(this);
+        learningManager.getLearnedNet().getPNESupport().removeListener(this);
         learningManager.goToNextPhase();
         updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
-        learningManager.getLearnedNet().getPNESupport().addUndoableEditListener(this);
+        learningManager.getLearnedNet().getPNESupport().addListener(this);
         btnRedo.setEnabled(false);
         btnUndo.setEnabled(true);
     }//GEN-LAST:event_btnNextPhaseActionPerformed
@@ -337,7 +338,7 @@ import java.util.List;
         }
     }
     
-    @Override public void undoableEditHappened(UndoableEditEvent event) {
+    @Override public void undoableEditHappened(PNUndoableEditEvent event) {
         if (!(event.getEdit() instanceof MoveNodeEdit)) {
             updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
         }
@@ -346,7 +347,7 @@ import java.util.List;
         btnUndo.setEnabled(true);
     }
     
-    @Override public void undoEditHappened(UndoableEditEvent event) {
+    @Override public void undoEditHappened(PNUndoableEditEvent event) {
         updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
         btnRedo.setEnabled(true);
         if (!learningManager.getLearnedNet().getPNESupport().getUndoManager().canUndo())
@@ -368,7 +369,7 @@ import java.util.List;
         if (showableEditProposals.isEmpty()) {
             try {
                 learningManager.getLearnedNet().setNetworkType(BayesianNetworkType.getUniqueInstance());
-            } catch (InvalidNetworkTypeException.UnmetConstraints e) {
+            } catch (ConstraintViolatedException e) {
                 throw new UnreacheableException(e);
             }
             learningFinished = true;

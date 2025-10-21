@@ -27,7 +27,6 @@ import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.VariableType;
-import org.openmarkov.gui.dialog.ExceptionDialog;
 import org.openmarkov.gui.dialog.io.DBReaderFileChooser;
 import org.openmarkov.gui.dialog.io.DBWriterFileChooser;
 import org.openmarkov.gui.dialog.io.NetsIO;
@@ -54,7 +53,6 @@ import org.xml.sax.SAXException;
 import javax.swing.*;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
-import javax.xml.parsers.ParserConfigurationException;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -69,8 +67,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 /**
  * GUI to the learning option
@@ -882,7 +878,7 @@ import java.util.logging.Logger;
                 } catch (LearningException.NoDatabasePresent | LearningException.NoChosenVariables |
                          IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther |
                          NonProjectablePotentialException | NotEvaluableNetworkException.NotApplicableNetwork |
-                         NotEvaluableNetworkException.UnsatisfiedContraints e) {
+                         NotEvaluableNetworkException.UnsatisfiedContraints | ConstraintViolatedException e) {
                     throw new UnrecoverableException(e);
                 }
             }
@@ -1349,7 +1345,7 @@ import java.util.logging.Logger;
     
     @SuppressWarnings("ThrowInsideCatchBlockWhichIgnoresCaughtException")
     private void learnButtonActionPerformed(
-            ActionEvent evt) throws LearningException.NoDatabasePresent, LearningException.NoChosenVariables, IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, NotEvaluableNetworkException.UnsatisfiedContraints {// GEN-FIRST:event_learnButtonActionPerformed
+            ActionEvent evt) throws LearningException.NoDatabasePresent, LearningException.NoChosenVariables, IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, NotEvaluableNetworkException.UnsatisfiedContraints, ConstraintViolatedException {// GEN-FIRST:event_learnButtonActionPerformed
         ModelNetUse modelNetUse = null;
         if ((databasePath == null) || (databasePath.isEmpty())) {
             throw new LearningException.NoDatabasePresent();
@@ -1412,7 +1408,7 @@ import java.util.logging.Logger;
                                                  .createNewFrame(probNet);
             networkPanel.setModified(true);
             networkPanel.getMainPanel().getMainPanelMenuAssistant().updateOptionsNetworkModified(false, false);
-            probNet.getPNESupport().addUndoableEditListener(networkPanel);
+            probNet.getPNESupport().addListener(networkPanel);
             this.setVisible(false);
         } catch (OutOfMemoryError e1) {
             throw new UnreacheableException(new NotEnoughtMemoryException(e1));
@@ -1790,9 +1786,11 @@ import java.util.logging.Logger;
         Point2D center = new Point2D.Double(radius + margin, radius + margin);
         for (int i = 0; i < nodes.size(); ++i) {
             double rad = 2 * Math.PI * i / nodes.size();
-            
-            nodes.get(i).setCoordinateX(center.getX() + Math.sin(rad) * radius);
-            nodes.get(i).setCoordinateY(center.getY() - Math.cos(rad) * radius);
+            Node node = nodes.get(i);
+            if (node != null) {
+                node.setCoordinateX(center.getX() + Math.sin(rad) * radius);
+                node.setCoordinateY(center.getY() - Math.cos(rad) * radius);
+            }
         }
     }
     // End of variables declaration//GEN-END:variables
