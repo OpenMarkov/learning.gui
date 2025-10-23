@@ -342,30 +342,29 @@ import java.util.List;
         if (!(event.getEdit() instanceof MoveNodeEdit)) {
             updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
         }
-        if (!learningManager.getLearnedNet().getPNESupport().getUndoManager().canRedo())
+        if (!learningManager.getLearnedNet().getPNESupport().getUndoManager().canRedo()) {
             btnRedo.setEnabled(false);
+        }
         btnUndo.setEnabled(true);
     }
     
     @Override public void afterUndoingEdit(PNUndoableEditEvent event) {
         updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
         btnRedo.setEnabled(true);
-        if (!learningManager.getLearnedNet().getPNESupport().getUndoManager().canUndo())
+        if (!learningManager.getLearnedNet().getPNESupport().getUndoManager().canUndo()) {
             btnUndo.setEnabled(false);
+        }
     }
     
     private void updateEditionsTable(boolean onlyAllowed, boolean onlyPositive,
                                      List<LearningEditProposal> blockedEdits) {
         List<LearningEditProposal> showableEditProposals = new ArrayList<LearningEditProposal>();
-        
         LearningEditProposal bestEdition = learningManager.getBestEdit(onlyAllowed, onlyPositive);
         while (showableEditProposals.size() < SHOWING_EDIT_NUM && bestEdition != null) {
             showableEditProposals.add(bestEdition);
             bestEdition = learningManager.getNextEdit(onlyAllowed, onlyPositive);
         }
-        
         editionsTable.fill(showableEditProposals);
-        
         if (showableEditProposals.isEmpty()) {
             try {
                 learningManager.getLearnedNet().setNetworkType(BayesianNetworkType.getUniqueInstance());
@@ -374,15 +373,12 @@ import java.util.List;
             }
             learningFinished = true;
         }
-        
-        
         if (blockedEditDialog != null) {
             List<LearningEditProposal> blockedEditProposals = new ArrayList<LearningEditProposal>(blockedEdits);
-            
             blockedEditDialog.fill(blockedEditProposals);
         }
-        
-        btnNextPhase.setEnabled(!learningFinished);
-        btnEdit.setEnabled(!learningFinished);
+        var isFinished = learningFinished && showableEditProposals.isEmpty();
+        btnNextPhase.setEnabled(!isFinished);
+        btnEdit.setEnabled(!isFinished);
     }
 }
