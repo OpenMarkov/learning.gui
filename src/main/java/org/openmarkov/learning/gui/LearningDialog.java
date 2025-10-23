@@ -173,8 +173,7 @@ import java.util.Map;
      *
      * @param parent
      */
-    public LearningDialog(JFrame parent) throws ParsingSourceException, NoWriterForExtensionException, IOException,
-            EmptyDatabaseException {
+    public LearningDialog(JFrame parent) {
         super(parent, true);
         this.parent = parent;
         algorithmConfigurationManager = new AlgorithmConfigurationManager(parent);
@@ -199,10 +198,20 @@ import java.util.Map;
                                                       getMainPanelListenerAssistant().
                                                       getCurrentNetworkPanel() != null);
         modelNetVariablesRadioButton.setEnabled(modelNet != null);
+        resetCaseDatabaseFile();
+        /*
         if (databasePath != null) {
-            caseFileTextPane.setText(databaseName);
-            loadCaseFile(databasePath);
+            try {
+                caseFileTextPane.setText(databaseName);
+                loadCaseFile(databasePath);
+            } catch (IOException | EmptyDatabaseException | ParsingSourceException | NoWriterForExtensionException |
+                     RuntimeException e) {
+                //Ignored on purpose.
+                //If you were to throw this exception, then the Learning tool wouldn't be able to load at all if
+                //a previous corrupted database was open.
+            }
         }
+        */
     }
     
     
@@ -340,14 +349,15 @@ import java.util.Map;
         jScrollPane2.setViewportView(caseFileTextPane);
         loadCaseFileButton.setText(stringDatabase.getString("Learning.Open"));
         loadCaseFileButton.addActionListener(evt -> {
+            databaseFileChooser.setDialogTitle(stringDatabase.getString("Learning.OpenDatabase"));
+            if (databaseFileChooser.showOpenDialog(LearningDialog.this) != JFileChooser.APPROVE_OPTION) {
+                return;
+            }
+            databasePath = databaseFileChooser.getSelectedFile().getAbsolutePath();
+            databaseName = databaseFileChooser.getSelectedFile().getName();
+            caseFileTextPane.setText(databaseName);
             try {
-                databaseFileChooser.setDialogTitle(stringDatabase.getString("Learning.OpenDatabase"));
-                if (databaseFileChooser.showOpenDialog(LearningDialog.this) == JFileChooser.APPROVE_OPTION) {
-                    databasePath = databaseFileChooser.getSelectedFile().getAbsolutePath();
-                    databaseName = databaseFileChooser.getSelectedFile().getName();
-                    caseFileTextPane.setText(databaseName);
-                    loadCaseFile(databasePath);
-                }
+                loadCaseFile(databasePath);
             } catch (ParsingSourceException | NoWriterForExtensionException | IOException | EmptyDatabaseException e) {
                 throw new UnrecoverableException(e);
             } finally {
@@ -1205,8 +1215,7 @@ import java.util.Map;
     
     //GEN-LAST:event_loadCaseFileButtonActionPerformed
     
-    private void loadCaseFile(String path) throws NoWriterForExtensionException, ParsingSourceException,
-            IOException, EmptyDatabaseException {
+    private void loadCaseFile(String path) throws ParsingSourceException, IOException, NoWriterForExtensionException, EmptyDatabaseException {
         if (path == null || path.isEmpty()) {
             learnButton.setEnabled(false);
             return;
@@ -1227,16 +1236,21 @@ import java.util.Map;
             if (modelNet == null) {
                 allVariablesRadioButton.setSelected(true);
             }
-        } catch (NoWriterForExtensionException e) {
-            databaseFileChooser.setSelectedFile(null);
-            caseFileTextPane.setText(null);
-            learnButton.setEnabled(false);
-            allVariablesRadioButton.setEnabled(false);
-            selectedVariablesRadioButton.setEnabled(false);
-            modelNetVariablesRadioButton.setEnabled(false);
-            selectDeselectCheckBox.setEnabled(false);
+        } catch (NoWriterForExtensionException | IOException | ParsingSourceException | EmptyDatabaseException |
+                 RuntimeException e) {
+            resetCaseDatabaseFile();
             throw e;
         }
+    }
+    
+    private static void resetCaseDatabaseFile() {
+        databaseFileChooser.setSelectedFile(null);
+        caseFileTextPane.setText(null);
+        learnButton.setEnabled(false);
+        allVariablesRadioButton.setEnabled(false);
+        selectedVariablesRadioButton.setEnabled(false);
+        modelNetVariablesRadioButton.setEnabled(false);
+        selectDeselectCheckBox.setEnabled(false);
     }
     
     private void loadModelNetButtonActionPerformed(ActionEvent evt) throws ParserException, IOException, SAXException, NoReaderForFileException, CorruptNetworkFile {

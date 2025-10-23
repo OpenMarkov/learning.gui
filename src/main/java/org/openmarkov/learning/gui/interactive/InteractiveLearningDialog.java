@@ -338,7 +338,7 @@ import java.util.List;
         }
     }
     
-    @Override public void undoableEditHappened(PNUndoableEditEvent event) {
+    @Override public void afterEditHappens(PNUndoableEditEvent event) {
         if (!(event.getEdit() instanceof MoveNodeEdit)) {
             updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
         }
@@ -347,7 +347,7 @@ import java.util.List;
         btnUndo.setEnabled(true);
     }
     
-    @Override public void undoEditHappened(PNUndoableEditEvent event) {
+    @Override public void afterUndoingEdit(PNUndoableEditEvent event) {
         updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
         btnRedo.setEnabled(true);
         if (!learningManager.getLearnedNet().getPNESupport().getUndoManager().canUndo())
