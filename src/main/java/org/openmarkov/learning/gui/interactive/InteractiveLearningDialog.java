@@ -18,27 +18,34 @@
 
 package org.openmarkov.learning.gui.interactive;
 
+import org.jetbrains.annotations.Nullable;
+import org.openmarkov.core.action.base.PNEdit;
 import org.openmarkov.core.action.base.PNUndoableEditEvent;
 import org.openmarkov.core.action.base.PNUndoableEditListener;
 import org.openmarkov.core.exception.*;
 import org.openmarkov.core.localize.StringDatabase;
 import org.openmarkov.core.model.network.type.BayesianNetworkType;
-import org.openmarkov.gui.action.MoveNodeEdit;
 import org.openmarkov.learning.core.LearningManager;
 import org.openmarkov.learning.core.util.LearningEditProposal;
 import org.openmarkov.learning.gui.interactive.EditProposalTable.EditSelectionListener;
 import org.openmarkov.learning.gui.interactive.EditProposalTable.EditionEvent;
 
 import javax.swing.*;
-import javax.swing.event.UndoableEditEvent;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
+import javax.swing.table.DefaultTableModel;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
  * @author Inigo
  */
-@SuppressWarnings("serial") public class InteractiveLearningDialog extends javax.swing.JDialog
+@SuppressWarnings("serial") public class InteractiveLearningDialog extends JDialog
         implements EditSelectionListener, PNUndoableEditListener {
     
     public static int SHOWING_EDIT_NUM = 50;
@@ -47,18 +54,18 @@ import java.util.List;
      */
     protected StringDatabase stringDatabase = StringDatabase.getUniqueInstance();
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnBlockEdit;
-    private javax.swing.JButton btnEdit;
-    private javax.swing.JButton btnNextPhase;
-    private javax.swing.JButton btnRedo;
-    private javax.swing.JButton btnRun;
-    private javax.swing.JButton btnShowBlocked;
-    private javax.swing.JButton btnUndo;
-    private javax.swing.JCheckBox chkOnlyAllowedEdits;
-    private javax.swing.JCheckBox chkOnlyPositiveEdits;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
-    private javax.swing.JLabel lblScore;
+    private JButton btnBlockEdit;
+    private JButton btnEdit;
+    private JButton btnNextPhase;
+    private JButton btnRedo;
+    private JButton btnRun;
+    private JButton btnShowBlocked;
+    private JButton btnUndo;
+    private JCheckBox chkOnlyAllowedEdits;
+    private JCheckBox chkOnlyPositiveEdits;
+    private JScrollPane jScrollPane1;
+    private JTable jTable1;
+    private JLabel lblScore;
     private EditProposalTable editionsTable;
     private LearningManager learningManager;
     private boolean onlyAllowed = true, onlyPositive = true;
@@ -78,10 +85,11 @@ import java.util.List;
         initComponents();
         jScrollPane1.setViewportView(editionsTable);
         updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
-        this.setLocation(parent.getLocationOnScreen().x + parent.getSize().width - this.getSize().width,
-                         140 + parent.getLocationOnScreen().y);
+        if (parent != null) {
+            this.setLocation(parent.getLocationOnScreen().x + parent.getSize().width - this.getSize().width,
+                             140 + parent.getLocationOnScreen().y);
+        }
         this.blockedEditDialog = new BlockedEditDialog(this, false);
-        
     }
     
     /**
@@ -93,25 +101,25 @@ import java.util.List;
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
         
-        btnEdit = new javax.swing.JButton();
-        btnUndo = new javax.swing.JButton();
-        chkOnlyAllowedEdits = new javax.swing.JCheckBox();
-        chkOnlyPositiveEdits = new javax.swing.JCheckBox();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
-        btnRedo = new javax.swing.JButton();
-        btnBlockEdit = new javax.swing.JButton();
-        btnShowBlocked = new javax.swing.JButton();
-        lblScore = new javax.swing.JLabel();
-        btnRun = new javax.swing.JButton();
-        btnNextPhase = new javax.swing.JButton();
+        btnEdit = new JButton();
+        btnUndo = new JButton();
+        chkOnlyAllowedEdits = new JCheckBox();
+        chkOnlyPositiveEdits = new JCheckBox();
+        jScrollPane1 = new JScrollPane();
+        jTable1 = new JTable();
+        btnRedo = new JButton();
+        btnBlockEdit = new JButton();
+        btnShowBlocked = new JButton();
+        lblScore = new JLabel();
+        btnRun = new JButton();
+        btnNextPhase = new JButton();
         
-        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
         setTitle(stringDatabase.getString("Learning.Interactive.Title"));
         setResizable(true);
         setMinimumSize(new Dimension(650, 200));
-        addWindowListener(new java.awt.event.WindowAdapter() {
-            @Override public void windowClosing(java.awt.event.WindowEvent evt) {
+        addWindowListener(new WindowAdapter() {
+            @Override public void windowClosing(WindowEvent evt) {
                 formWindowClosing(evt);
             }
         });
@@ -130,51 +138,51 @@ import java.util.List;
         
         btnUndo.setText(stringDatabase.getString("Learning.Interactive.Undo"));
         btnUndo.setEnabled(false);
-        btnUndo.addActionListener(new java.awt.event.ActionListener() {
-            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
+        btnUndo.addActionListener(new ActionListener() {
+            @Override public void actionPerformed(ActionEvent evt) {
                 btnUndoActionPerformed(evt);
             }
         });
         
         chkOnlyAllowedEdits.setSelected(true);
         chkOnlyAllowedEdits.setText(stringDatabase.getString("Learning.Interactive.OnlyAllowedEdits"));
-        chkOnlyAllowedEdits.addChangeListener(new javax.swing.event.ChangeListener() {
-            @Override public void stateChanged(javax.swing.event.ChangeEvent evt) {
+        chkOnlyAllowedEdits.addChangeListener(new ChangeListener() {
+            @Override public void stateChanged(ChangeEvent evt) {
                 chkOnlyAllowedEditsStateChanged(evt);
             }
         });
         
         chkOnlyPositiveEdits.setSelected(true);
         chkOnlyPositiveEdits.setText(stringDatabase.getString("Learning.Interactive.OnlyPositiveEdits"));
-        chkOnlyPositiveEdits.addChangeListener(new javax.swing.event.ChangeListener() {
-            @Override public void stateChanged(javax.swing.event.ChangeEvent evt) {
+        chkOnlyPositiveEdits.addChangeListener(new ChangeListener() {
+            @Override public void stateChanged(ChangeEvent evt) {
                 chkOnlyPositiveEditsStateChanged(evt);
             }
         });
         
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        jTable1.setModel(new DefaultTableModel(
                 new Object[][]{{null, null, null, null}, {null, null, null, null}, {null, null, null, null},
                         {null, null, null, null}}, new String[]{"Title 1", "Title 2", "Title 3", "Title 4"}));
         jScrollPane1.setViewportView(jTable1);
         
         btnRedo.setText(stringDatabase.getString("Learning.Interactive.Redo"));
         btnRedo.setEnabled(false);
-        btnRedo.addActionListener(new java.awt.event.ActionListener() {
-            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
+        btnRedo.addActionListener(new ActionListener() {
+            @Override public void actionPerformed(ActionEvent evt) {
                 btnRedoActionPerformed(evt);
             }
         });
         
         btnBlockEdit.setText(stringDatabase.getString("Learning.Interactive.BlockEdit"));
-        btnBlockEdit.addActionListener(new java.awt.event.ActionListener() {
-            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
+        btnBlockEdit.addActionListener(new ActionListener() {
+            @Override public void actionPerformed(ActionEvent evt) {
                 btnBlockEditActionPerformed(evt);
             }
         });
         
         btnShowBlocked.setText(stringDatabase.getString("Learning.Interactive.ShowBlocked"));
-        btnShowBlocked.addActionListener(new java.awt.event.ActionListener() {
-            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
+        btnShowBlocked.addActionListener(new ActionListener() {
+            @Override public void actionPerformed(ActionEvent evt) {
                 btnShowBlockedActionPerformed(evt);
             }
         });
@@ -196,113 +204,121 @@ import java.util.List;
         
         btnNextPhase.setText(stringDatabase.getString("Learning.Interactive.NextPhase"));
         btnNextPhase.setToolTipText("");
-        btnNextPhase.addActionListener(new java.awt.event.ActionListener() {
-            @Override public void actionPerformed(java.awt.event.ActionEvent evt) {
+        btnNextPhase.addActionListener(new ActionListener() {
+            @Override public void actionPerformed(ActionEvent evt) {
                 btnNextPhaseActionPerformed(evt);
             }
         });
         
         btnNextPhase.setToolTipText(stringDatabase.getString("Learning.Interactive.NextPhase.ToolTip"));
         
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        GroupLayout layout = new GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(
+        layout.setHorizontalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(
                 layout.createSequentialGroup().addContainerGap().addGroup(
-                              layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                              layout.createParallelGroup(GroupLayout.Alignment.LEADING)
                                     .addComponent(jScrollPane1, 300, 500, Short.MAX_VALUE).addGroup(
                                             layout.createSequentialGroup()
-                                                  .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED,
-                                                                   javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                                  .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED,
+                                                                   GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                                   .addComponent(btnEdit)
-                                                  .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED,
-                                                                   javax.swing.GroupLayout.DEFAULT_SIZE,
-                                                                   javax.swing.GroupLayout.DEFAULT_SIZE).addComponent(btnUndo)
-                                                  .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED,
-                                                                   javax.swing.GroupLayout.DEFAULT_SIZE,
-                                                                   javax.swing.GroupLayout.DEFAULT_SIZE).addComponent(btnRedo)
-                                                  .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED,
-                                                                   javax.swing.GroupLayout.DEFAULT_SIZE,
-                                                                   javax.swing.GroupLayout.DEFAULT_SIZE).addComponent(btnNextPhase)
-                                                  .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED,
-                                                                   javax.swing.GroupLayout.DEFAULT_SIZE,
-                                                                   javax.swing.GroupLayout.DEFAULT_SIZE).addComponent(btnRun)
-                                                  .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED,
-                                                                   javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                                                  .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED,
+                                                                   GroupLayout.DEFAULT_SIZE,
+                                                                   GroupLayout.DEFAULT_SIZE).addComponent(btnUndo)
+                                                  .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED,
+                                                                   GroupLayout.DEFAULT_SIZE,
+                                                                   GroupLayout.DEFAULT_SIZE).addComponent(btnRedo)
+                                                  .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED,
+                                                                   GroupLayout.DEFAULT_SIZE,
+                                                                   GroupLayout.DEFAULT_SIZE).addComponent(btnNextPhase)
+                                                  .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED,
+                                                                   GroupLayout.DEFAULT_SIZE,
+                                                                   GroupLayout.DEFAULT_SIZE).addComponent(btnRun)
+                                                  .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED,
+                                                                   GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                       .addGap(18, 18, 18).addGroup(
-                              layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                              layout.createParallelGroup(GroupLayout.Alignment.LEADING, false)
                                     .addComponent(lblScore).addGroup(
-                                            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                                  .addComponent(btnBlockEdit, javax.swing.GroupLayout.Alignment.TRAILING,
-                                                                javax.swing.GroupLayout.DEFAULT_SIZE,
-                                                                javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                                  .addComponent(btnShowBlocked, javax.swing.GroupLayout.Alignment.TRAILING))
+                                            layout.createParallelGroup(GroupLayout.Alignment.LEADING, false)
+                                                  .addComponent(btnBlockEdit, GroupLayout.Alignment.TRAILING,
+                                                                GroupLayout.DEFAULT_SIZE,
+                                                                GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                                  .addComponent(btnShowBlocked, GroupLayout.Alignment.TRAILING))
                                     .addComponent(chkOnlyPositiveEdits).addComponent(chkOnlyAllowedEdits))
                       .addContainerGap()));
-        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(
+        layout.setVerticalGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(
                 layout.createSequentialGroup().addContainerGap().addGroup(
-                              layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(
+                              layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGroup(
                                             layout.createSequentialGroup().addComponent(chkOnlyAllowedEdits)
-                                                  .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                                  .addPreferredGap(LayoutStyle.ComponentPlacement.UNRELATED)
                                                   .addComponent(chkOnlyPositiveEdits)
-                                                  .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                                  .addPreferredGap(LayoutStyle.ComponentPlacement.UNRELATED)
                                                   .addComponent(btnBlockEdit).addGap(8, 8, 8).addComponent(btnShowBlocked))
                                     .addComponent(jScrollPane1, 50, 155, Short.MAX_VALUE))
-                      .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addGroup(
-                              layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(lblScore)
-                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                      .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED).addGroup(
+                              layout.createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(lblScore)
+                                    .addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)
                                                     .addComponent(btnEdit).addComponent(btnUndo).addComponent(btnRedo)
                                                     .addComponent(btnRun).addComponent(btnNextPhase))).addContainerGap()));
         
         pack();
     }// </editor-fold>//GEN-END:initComponents
     
-    private void btnEditActionPerformed(java.awt.event.ActionEvent evt) throws DoEditException, CannotNormalizePotentialException, IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, NotEvaluableNetworkException.UnsatisfiedContraints {
+    private void btnEditActionPerformed(ActionEvent evt) throws DoEditException, CannotNormalizePotentialException, IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, NotEvaluableNetworkException.UnsatisfiedContraints {
         applySelected();
+        updateUI();
     }
     
-    private void btnUndoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
+    private void btnUndoActionPerformed(ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
+        this.dontUpdateUIOnThisEdit = learningManager.getLearnedNet().getPNESupport().getUndoManager().nextEditToUndo();
         learningManager.getLearnedNet().getPNESupport().undo();
+        this.dontUpdateUIOnThisEdit = null;
+        updateUI();
     }//GEN-LAST:event_btnEditActionPerformed
     
     private void chkOnlyAllowedEditsStateChanged(
-            javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_chkOnlyAllowedEditsStateChanged
+            ChangeEvent evt) {//GEN-FIRST:event_chkOnlyAllowedEditsStateChanged
         if (onlyAllowed != chkOnlyAllowedEdits.isSelected()) {
             onlyAllowed = chkOnlyAllowedEdits.isSelected();
-            updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
+            updateUI();
         }
     }//GEN-LAST:event_chkOnlyAllowedEditsStateChanged
     
     private void chkOnlyPositiveEditsStateChanged(
-            javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_chkOnlyPositiveEditsStateChanged
+            ChangeEvent evt) {//GEN-FIRST:event_chkOnlyPositiveEditsStateChanged
         if (onlyPositive != chkOnlyPositiveEdits.isSelected()) {
             onlyPositive = chkOnlyPositiveEdits.isSelected();
-            updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
+            updateUI();
         }
     }//GEN-LAST:event_chkOnlyPositiveEditsStateChanged
     
-    private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
+    private void formWindowClosing(WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
     }//GEN-LAST:event_formWindowClosing
     
-    private void btnRedoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRedoActionPerformed
+    private void btnRedoActionPerformed(ActionEvent evt) {//GEN-FIRST:event_btnRedoActionPerformed
+        this.dontUpdateUIOnThisEdit = learningManager.getLearnedNet().getPNESupport().getUndoManager().nextEditToRedo();
         learningManager.getLearnedNet().getPNESupport().redo();
+        this.dontUpdateUIOnThisEdit = null;
+        updateUI();
     }//GEN-LAST:event_btnRedoActionPerformed
     
     private void btnBlockEditActionPerformed(
-            java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBlockEditActionPerformed
+            ActionEvent evt) {//GEN-FIRST:event_btnBlockEditActionPerformed
         if (editionsTable.getSelectedEdit() != null) {
             learningManager.blockEdit(editionsTable.getSelectedEditProposal());
-            updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
+            updateUI();
         }
     }//GEN-LAST:event_btnBlockEditActionPerformed
     
     private void btnShowBlockedActionPerformed(
-            java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnShowBlockedActionPerformed
+            ActionEvent evt) {//GEN-FIRST:event_btnShowBlockedActionPerformed
         blockedEditDialog.setLocation(this.getX() + this.getWidth() - blockedEditDialog.getWidth(),
                                       this.getY() + this.getHeight());
         blockedEditDialog.setVisible(true);
+        updateUI();
     }//GEN-LAST:event_btnShowBlockedActionPerformed
     
-    private void btnRunActionPerformed(java.awt.event.ActionEvent evt) throws CannotNormalizePotentialException, IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, NotEvaluableNetworkException.UnsatisfiedContraints, ConstraintViolatedException {//GEN-FIRST:event_btnRunActionPerformed
+    private void btnRunActionPerformed(ActionEvent evt) throws CannotNormalizePotentialException, IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, NotEvaluableNetworkException.UnsatisfiedContraints, ConstraintViolatedException {//GEN-FIRST:event_btnRunActionPerformed
         if (!learningFinished) {
             learningManager.learn();
             this.setVisible(false);
@@ -311,13 +327,12 @@ import java.util.List;
     }//GEN-LAST:event_btnRunActionPerformed
     
     private void btnNextPhaseActionPerformed(
-            java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNextPhaseActionPerformed
+            ActionEvent evt) {//GEN-FIRST:event_btnNextPhaseActionPerformed
         learningManager.getLearnedNet().getPNESupport().removeListener(this);
         learningManager.goToNextPhase();
         updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
         learningManager.getLearnedNet().getPNESupport().addListener(this);
-        btnRedo.setEnabled(false);
-        btnUndo.setEnabled(true);
+        updateUI();
     }//GEN-LAST:event_btnNextPhaseActionPerformed
     
     @Override
@@ -328,37 +343,41 @@ import java.util.List;
     
     public void editionUnblocked(LearningEditProposal edit) {
         learningManager.unblockEdit(edit);
-        updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
-        
+        updateUI();
     }
     
     private void applySelected() throws DoEditException, CannotNormalizePotentialException, IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, NotEvaluableNetworkException.UnsatisfiedContraints {
         if (editionsTable.getSelectedEdit() != null) {
+            dontUpdateUIOnThisEdit = editionsTable.getSelectedEdit();
             learningManager.applyEdit(editionsTable.getSelectedEdit());
+            dontUpdateUIOnThisEdit = null;
+            updateUI();
         }
+    }
+    
+    private @Nullable PNEdit dontUpdateUIOnThisEdit = null;
+    
+    public void updateUI() {
+        updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
+        btnRedo.setEnabled(learningManager.getLearnedNet().getPNESupport().getUndoManager().canRedo());
+        btnUndo.setEnabled(learningManager.getLearnedNet().getPNESupport().getUndoManager().canUndo());
     }
     
     @Override public void afterEditHappens(PNUndoableEditEvent event) {
-        if (!(event.getEdit() instanceof MoveNodeEdit)) {
-            updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
+        if (dontUpdateUIOnThisEdit != event.getEdit()) {
+            updateUI();
         }
-        if (!learningManager.getLearnedNet().getPNESupport().getUndoManager().canRedo()) {
-            btnRedo.setEnabled(false);
-        }
-        btnUndo.setEnabled(true);
     }
     
     @Override public void afterUndoingEdit(PNUndoableEditEvent event) {
-        updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
-        btnRedo.setEnabled(true);
-        if (!learningManager.getLearnedNet().getPNESupport().getUndoManager().canUndo()) {
-            btnUndo.setEnabled(false);
+        if (dontUpdateUIOnThisEdit != event.getEdit()) {
+            updateUI();
         }
     }
     
     private void updateEditionsTable(boolean onlyAllowed, boolean onlyPositive,
                                      List<LearningEditProposal> blockedEdits) {
-        List<LearningEditProposal> showableEditProposals = new ArrayList<LearningEditProposal>();
+        ArrayList<LearningEditProposal> showableEditProposals = new ArrayList<>();
         LearningEditProposal bestEdition = learningManager.getBestEdit(onlyAllowed, onlyPositive);
         while (showableEditProposals.size() < SHOWING_EDIT_NUM && bestEdition != null) {
             showableEditProposals.add(bestEdition);

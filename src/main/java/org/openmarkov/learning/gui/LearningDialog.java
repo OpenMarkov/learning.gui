@@ -1380,16 +1380,15 @@ import java.util.Map;
         }
         try {
             // Initialize learningManager
-            LearningManager learningManager = new LearningManager(discretizedDB,
-                                                                  algorithmComboBox.getSelectedItem()
-                                                                                   .toString(), modelNet, modelNetUse);
+            String algorithmName = algorithmComboBox.getSelectedItem().toString();
+            LearningManager learningManager = new LearningManager(discretizedDB, algorithmName, modelNet, modelNetUse);
             LearningAlgorithm learningAlgorithm;
             if (optionsGUI != null) {
                 learningAlgorithm = optionsGUI.getInstance(learningManager.getLearnedNet(), discretizedDB);
                 setClassVariable(learningAlgorithm);
             } else {
                 learningAlgorithm = learningManager
-                        .getAlgorithmInstance(algorithmComboBox.getSelectedItem().toString());
+                        .getAlgorithmInstance(algorithmName);
             }
             
             /* Get current time */
