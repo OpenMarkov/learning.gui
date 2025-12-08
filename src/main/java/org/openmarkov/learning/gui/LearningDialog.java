@@ -67,6 +67,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 /**
  * GUI to the learning option
@@ -1416,7 +1418,8 @@ import java.util.Map;
                 interactiveLearningGUI.setVisible(true);
             }
             ProbNet probNet = learningManager.getLearnedNet();
-            setProperName(probNet);
+            probNet.setName(databasePath.substring(databasePath.lastIndexOf('\\') + 1, databasePath.lastIndexOf('.'))
+                                    + stringDatabase.getString("Learning.NetSuffix"));
             NetworkPanel networkPanel = MainPanel.getUniqueInstance().getMainPanelListenerAssistant()
                                                  .createNewFrame(probNet);
             networkPanel.setModified(true);
@@ -1430,27 +1433,6 @@ import java.util.Map;
         }
     }// GEN-LAST:event_learnButtonActionPerformed
     
-    /* This function gives a proper name to the learned net.
-     * It avoids repeating names of other opened networks in OpenMarkov.
-     */
-    private void setProperName(ProbNet probNet) {
-        int index = 1;
-        String name = databasePath.substring(databasePath.lastIndexOf('\\') + 1, databasePath.lastIndexOf('.'))
-                + stringDatabase.getString("Learning.NetSuffix");
-        
-        /* If a network with the same name is already open, try with "_1",
-         * "_2"... suffixes.
-         */
-        MDI mdi = MainPanel.getUniqueInstance().getMdi();
-        if (mdi.getFrameByTitle(name) != null || mdi.getFrameByTitle("*" + name) != null) {
-            name += "_" + index;
-            while (mdi.getFrameByTitle(name) != null || mdi.getFrameByTitle("*" + name) != null) {
-                index++;
-                name = name.substring(0, name.length() - 1) + index;
-            }
-        }
-        probNet.setName(name);
-    }
     
     private void numIntervalsCheckBoxActionPerformed(
             ActionEvent evt) {//GEN-FIRST:event_numIntervalsCheckBoxActionPerformed
