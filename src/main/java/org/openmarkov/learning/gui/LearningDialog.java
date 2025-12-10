@@ -27,16 +27,14 @@ import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.VariableType;
-import org.openmarkov.gui.dialog.io.DBReaderFileChooser;
-import org.openmarkov.gui.dialog.io.DBWriterFileChooser;
-import org.openmarkov.gui.dialog.io.NetsIO;
-import org.openmarkov.gui.dialog.io.NetworkFileChooser;
+import org.openmarkov.gui.dialog.io.*;
+import org.openmarkov.gui.dialog.io.DBReaderOMFileChooser;
+import org.openmarkov.gui.dialog.io.DBWriterOMFileChooser;
 import org.openmarkov.gui.exception.CorruptNetworkFile;
 import org.openmarkov.gui.exception.NotEnoughtMemoryException;
 import org.openmarkov.gui.loader.element.OpenMarkovLogoIcon;
 import org.openmarkov.gui.window.MainPanel;
 import org.openmarkov.gui.window.edition.NetworkPanel;
-import org.openmarkov.gui.window.mdi.MDI;
 import org.openmarkov.learning.core.LearningManager;
 import org.openmarkov.learning.core.algorithm.LearningAlgorithm;
 import org.openmarkov.learning.core.exception.EmptyModelNetException;
@@ -67,8 +65,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 
 /**
  * GUI to the learning option
@@ -101,7 +97,7 @@ import java.util.stream.IntStream;
     private static JButton loadModelNetButton;
     private static JComboBox<String> missingValuesComboBox;
     private static JPanel missingValuesPanel;
-    private static NetworkFileChooser modelNetFileChooser;
+    private static NetworkOMFileChooser modelNetFileChooser;
     private static JTextPane modelNetTextPane;
     private static JRadioButton modelNetVariablesRadioButton;
     private static JRadioButton noModelNetRadioButton;
@@ -253,9 +249,9 @@ import java.util.stream.IntStream;
     
     //TODO: These FileChoosers can replace those in the initComponents method to improve perfomance,
     // but first, it is needed to study if they won't alter the current behaviour.
-    static final DBReaderFileChooser COMMON_DB_READER_CHOOSER = new DBReaderFileChooser(true);
-    static final DBWriterFileChooser COMMON_DB_WRITER_CHOOSER = new DBWriterFileChooser();
-    static final NetworkFileChooser COMMON_NETWORK_FILE_CHOOSER = new NetworkFileChooser();
+    static final DBReaderOMFileChooser COMMON_DB_READER_CHOOSER = new DBReaderOMFileChooser(true);
+    static final DBWriterOMFileChooser COMMON_DB_WRITER_CHOOSER = new DBWriterOMFileChooser();
+    static final NetworkOMFileChooser COMMON_NETWORK_FILE_CHOOSER = new NetworkOMFileChooser();
     
     /**
      * This method is called from within the constructor to
@@ -268,9 +264,9 @@ import java.util.stream.IntStream;
     @SuppressWarnings({"unchecked", "rawtypes"}) private void initComponents() {
         
         var now = Instant.now();
-        databaseFileChooser = new DBReaderFileChooser(true); // COMMON_DB_READER_CHOOSER;
-        modelNetFileChooser = new NetworkFileChooser(); // COMMON_NETWORK_FILE_CHOOSER;
-        savePreprocessFileChooser = new DBWriterFileChooser(); // COMMON_DB_WRITER_CHOOSER;
+        databaseFileChooser = new DBReaderOMFileChooser(true); // COMMON_DB_READER_CHOOSER;
+        modelNetFileChooser = new NetworkOMFileChooser(); // COMMON_NETWORK_FILE_CHOOSER;
+        savePreprocessFileChooser = new DBWriterOMFileChooser(); // COMMON_DB_WRITER_CHOOSER;
         System.out.println(Duration.between(now, Instant.now()));
         modelNetButtonGroup = new ButtonGroup();
         variablesButtonGroup = new ButtonGroup();
