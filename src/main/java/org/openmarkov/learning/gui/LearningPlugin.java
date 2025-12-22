@@ -14,7 +14,7 @@ import java.io.IOException;
 public final class LearningPlugin implements ToolPlugin {
     
     @Override public @NotNull String menuOptionText() {
-        return StringDatabase.getUniqueInstance().getString("Menus", "Tools.Learning.Label");
+        return StringDatabase.getUniqueInstance().getString("Menus", "Tools.Learning");
     }
     
     @Override public @Nullable Character mnemonic() {

@@ -33,7 +33,7 @@ import org.openmarkov.gui.dialog.io.DBWriterOMFileChooser;
 import org.openmarkov.gui.exception.CorruptNetworkFile;
 import org.openmarkov.gui.exception.NotEnoughtMemoryException;
 import org.openmarkov.gui.loader.element.OpenMarkovLogoIcon;
-import org.openmarkov.gui.window.MainPanel;
+import org.openmarkov.gui.window.MainGUI;
 import org.openmarkov.gui.window.edition.NetworkPanel;
 import org.openmarkov.learning.core.LearningManager;
 import org.openmarkov.learning.core.algorithm.LearningAlgorithm;
@@ -192,7 +192,7 @@ import java.util.Map;
         variablesButtonGroup.add(allVariablesRadioButton);
         variablesButtonGroup.add(selectedVariablesRadioButton);
         variablesButtonGroup.add(modelNetVariablesRadioButton);
-        fromOpenMarkovRadioButton.setEnabled(MainPanel.getUniqueInstance().
+        fromOpenMarkovRadioButton.setEnabled(MainGUI.INSTANCE.mainPanel.
                                                       getMainPanelListenerAssistant().
                                                       getCurrentNetworkPanel() != null);
         modelNetVariablesRadioButton.setEnabled(modelNet != null);
@@ -1276,7 +1276,7 @@ import java.util.Map;
      * @return complete path of the file, or null if the user selects cancel.
      */
     private File requestNetworkFileToOpen() {
-        modelNetFileChooser.setDialogTitle(stringDatabase.getString("OpenNetwork.Title.Label"));
+        modelNetFileChooser.setDialogTitle(stringDatabase.getString("OpenNetwork.Title"));
         if (modelNetFileChooser.showOpenDialog(this.parent) != JFileChooser.APPROVE_OPTION) {
             return null;
         }
@@ -1416,8 +1416,8 @@ import java.util.Map;
             ProbNet probNet = learningManager.getLearnedNet();
             probNet.setName(databasePath.substring(databasePath.lastIndexOf('\\') + 1, databasePath.lastIndexOf('.'))
                                     + stringDatabase.getString("Learning.NetSuffix"));
-            NetworkPanel networkPanel = MainPanel.getUniqueInstance().getMainPanelListenerAssistant()
-                                                 .createNewFrame(probNet);
+            NetworkPanel networkPanel = MainGUI.INSTANCE.mainPanel.getMainPanelListenerAssistant()
+                                                                  .createNewFrame(probNet);
             networkPanel.setModified(true);
             networkPanel.getMainPanel().getMainPanelMenuAssistant().updateOptionsNetworkModified(false, false);
             probNet.getPNESupport().addListener(networkPanel);
@@ -1506,7 +1506,7 @@ import java.util.Map;
     
     private void fromOpenMarkovRadioButtonActionPerformed(
             ActionEvent evt) {//GEN-FIRST:event_fromOpenMarkovRadioButtonActionPerformed
-        modelNet = MainPanel.getUniqueInstance().
+        modelNet = MainGUI.INSTANCE.mainPanel.
                             getMainPanelListenerAssistant().
                             getCurrentNetworkPanel().getProbNet();
         modelNetTextPane.setText(null);

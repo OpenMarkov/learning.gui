@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <properties>
-    <Learning>
+    <Learning value="Learning">
         <Ok value="OK"/>
         <Discretize>
             <SameWidth value="Equal width intervals"/>
@@ -15,20 +15,20 @@
         </MissingValues>
         <Open value="Open"/>
         <Algorithm value="Algorithm">
-            <Type value ="Algorithm type">
-                <Discriminative value ="Discriminative (Classifier)"/>
-                <Generative value ="Generative"/>
+            <Type value="Algorithm type">
+                <Discriminative value="Discriminative (Classifier)"/>
+                <Generative value="Generative"/>
             </Type>
         </Algorithm>
-        <Variable value = "Variable">
-            <Class value = "Class variable"/>
+        <Variable value="Variable">
+            <Class value="Class variable"/>
         </Variable>
         <ModelNetUseOnlyPositions value="Use the information of the nodes"/>
         <AllowLinkRemoval value="Allow link removal"/>
         <Alpha>
             <Error value="A numeric value between 0 and 1 must be introduced for the alpha parameter."/>
             <Tooltip
-                    value="Alpha parameter used during the structural learning.&#xA;Its value must be inside the interval [0, 1].&#xA;A value of 1 corresponds to the Laplace correction.&#xA;A value of 0 implies using no correction.&#xA;"/>
+                    value="Alpha parameter used during the structural learning.&#10;Its value must be inside the interval [0, 1].&#10;A value of 1 corresponds to the Laplace correction.&#10;A value of 0 implies using no correction.&#10;"/>
         </Alpha>
         <UseModelNetVariables value="Use only the variables in the model network"/>
         <NotAllowedEdit value="Not allowed edit "/>
@@ -69,9 +69,9 @@
         </Interactive>
         <LearningType value="Learning type"/>
         <Intervals value="Number of intervals:"/>
-        <IncorrectFileFormat value="Unsupported data file format.&#xA;Supported formats are: .elv y .xml"/>
+        <IncorrectFileFormat value="Unsupported data file format.&#10;Supported formats are: .elv y .xml"/>
         <LoadModelNetFromFile value="Load model network from file"/>
-        <LearningFinished value="&#xA; * Learning finished.&#xA;&#x9; Ellapsed time: "/>
+        <LearningFinished value="&#10; * Learning finished.&#10;&#9; Ellapsed time: "/>
         <Title value="OpenMarkov - Learning"/>
         <LearnNet value="Learn"/>
         <UseAllVariables value="Use all variables"/>
@@ -81,7 +81,7 @@
         <SelectAllVariables value="Select / unselect all variables"/>
         <Interactive value="Interactive learning"/>
         <IncorrectCaseDatabaseFileFormat
-                value="Unsupported data file format.&#xA;Supported formats are: .dbc, .arff  y.xls"/>
+                value="Unsupported data file format.&#10;Supported formats are: .dbc, .arff  y.xls"/>
         <MustChooseVariables value="The variables to use during learning must be chosen."/>
         <SameIntervalNumber value="Same number of intervals"/>
         <TreatAbsentValues value="Treat missing values:"/>
@@ -122,7 +122,6 @@
         <Options value="Options"/>
         <StartFromModelNet value="Start learning from model network"/>
         <OpenDatabase value="Open dataset"/>
-        <Label value="Learning"/>
         <Mnemonic value="l"/>
         <TreeAugmentedNaiveBayes>
             <Title value="TANB Algorithm : Options"/>
@@ -152,8 +151,9 @@
             <Metric value="Metric"/>
             <Metrics value="Metrics"/>
             <Algorithm value="K-Dependence bayesian "/>
-            <kValue value = "k Value">
-                <Tooltip value="Maximum number of parents, apart from the class variable, that can be set to each node"/>
+            <kValue value="k Value">
+                <Tooltip
+                        value="Maximum number of parents, apart from the class variable, that can be set to each node"/>
             </kValue>
             <IncorrectParameter value="The alpha parameter must be a numeric value between 0 an 1"/>
             <KIncorrectParents value="The k value must be an integer greater or equals to 0"/>
@@ -173,4 +173,3 @@
         </NaiveBayes>
     </Learning>
 </properties>
-

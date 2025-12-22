@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <properties>
-    <Learning>
+    <Learning value="Aprendizaje">
         <Ok value="Aceptar"/>
         <Discretize>
             <SameWidth value="Intervalos de igual anchura"/>
@@ -28,7 +28,7 @@
         <Alpha>
             <Error value="Ha de introducir un valor numérico entre 0 y 1 para el parámetro alfa.&quot;"/>
             <Tooltip
-                    value="Parámetro alfa usado en el aprendizaje estructural.&#xA;El parámetro ha de pertenecer al intervalo [0, 1].&#xA;El valor de 1 corresponde a la corrección de Laplace.&#xA;El valor de 0 implica no usar ningún tipo de corrección.&#xA;"/>
+                    value="Parámetro alfa usado en el aprendizaje estructural.&#10;El parámetro ha de pertenecer al intervalo [0, 1].&#10;El valor de 1 corresponde a la corrección de Laplace.&#10;El valor de 0 implica no usar ningún tipo de corrección.&#10;"/>
         </Alpha>
         <UseModelNetVariables value="Usar las variables de la red modelo"/>
         <PC>
@@ -69,9 +69,9 @@
         <LearningType value="Tipo de aprendizaje"/>
         <Intervals value="Intervalos:"/>
         <IncorrectFileFormat
-                value="El formato del fichero de datos no es correcto.&#xA;Los formatos admitidos son: .elv y .xml"/>
+                value="El formato del fichero de datos no es correcto.&#10;Los formatos admitidos son: .elv y .xml"/>
         <LoadModelNetFromFile value="Abrir red modelo desde archivo"/>
-        <LearningFinished value="&#xA; * Aprendizaje terminado.&#xA;&#x9; Tiempo transcurrido: "/>
+        <LearningFinished value="&#10; * Aprendizaje terminado.&#10;&#9; Tiempo transcurrido: "/>
         <Title value="OpenMarkov - Aprendizaje"/>
         <LearnNet value="Aprender Red"/>
         <UseAllVariables value="Usar todas las variables"/>
@@ -81,7 +81,7 @@
         <SelectAllVariables value="Seleccionar / Deseleccionar todas las variables"/>
         <Interactive value="Aprendizaje interactivo"/>
         <IncorrectCaseDatabaseFileFormat
-                value="El formato del fichero de datos no es correcto.&#xA;Los formatos admitidos son: .dbc, .arff  y.xls"/>
+                value="El formato del fichero de datos no es correcto.&#10;Los formatos admitidos son: .dbc, .arff  y.xls"/>
         <MustChooseVariables value="Ha de seleccionar las variables a utilizar en el aprendizaje."/>
         <SameIntervalNumber value="Mismo número intervalos"/>
         <TreatAbsentValues value="Tratar valores ausentes:"/>
@@ -122,7 +122,6 @@
         <Options value="Opciones"/>
         <StartFromModelNet value="Arrancar aprendizaje a partir de red modelo"/>
         <OpenDatabase value="Abrir conjunto de datos"/>
-        <Label value="Aprendizaje"/>
         <Mnemonic value="a"/>
         <NotAllowedEdit value="Edición no permitida "/>
         <DiscriminativeAlgorithm value="Algoritmos Discriminativos (Clasificación)"/>
@@ -175,4 +174,3 @@
         </NaiveBayes>
     </Learning>
 </properties>
-
