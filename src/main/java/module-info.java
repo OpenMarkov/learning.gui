@@ -11,4 +11,5 @@ open module org.openmarkov.learning.gui {
     
     exports org.openmarkov.learning.gui;
 	exports org.openmarkov.learning.gui.localize;
+	exports org.openmarkov.learning.gui.interactive;
 }
