@@ -250,7 +250,7 @@ import java.util.Map;
     //TODO: These FileChoosers can replace those in the initComponents method to improve perfomance,
     // but first, it is needed to study if they won't alter the current behaviour.
     static final DBReaderOMFileChooser COMMON_DB_READER_CHOOSER = new DBReaderOMFileChooser(true);
-    static final DBWriterOMFileChooser COMMON_DB_WRITER_CHOOSER = new DBWriterOMFileChooser();
+    static final DBWriterOMFileChooser COMMON_DB_WRITER_CHOOSER = new DBWriterOMFileChooser(false);
     static final NetworkOMFileChooser COMMON_NETWORK_FILE_CHOOSER = new NetworkOMFileChooser();
     
     /**
@@ -266,7 +266,7 @@ import java.util.Map;
         var now = Instant.now();
         databaseFileChooser = new DBReaderOMFileChooser(true); // COMMON_DB_READER_CHOOSER;
         modelNetFileChooser = new NetworkOMFileChooser(); // COMMON_NETWORK_FILE_CHOOSER;
-        savePreprocessFileChooser = new DBWriterOMFileChooser(); // COMMON_DB_WRITER_CHOOSER;
+        savePreprocessFileChooser = new DBWriterOMFileChooser(false); // COMMON_DB_WRITER_CHOOSER;
         System.out.println(Duration.between(now, Instant.now()));
         modelNetButtonGroup = new ButtonGroup();
         variablesButtonGroup = new ButtonGroup();
@@ -355,7 +355,7 @@ import java.util.Map;
             databaseName = databaseFileChooser.getSelectedFile().getName();
             caseFileTextPane.setText(databaseName);
             try {
-                loadCaseFile(databasePath);
+                loadCaseFile(databaseFileChooser.getSelectedFile());
             } catch (ParsingSourceException | NoWriterForExtensionException | IOException | EmptyDatabaseException e) {
                 throw new UnrecoverableException(e);
             } finally {
@@ -908,16 +908,16 @@ import java.util.Map;
             if (savePreprocessFileChooser.showSaveDialog(LearningDialog.this) != JFileChooser.APPROVE_OPTION) {
                 return;
             }
-            String path = savePreprocessFileChooser.getSelectedFile().getAbsolutePath();
             try {
-                CaseDatabaseWriter writer = caseDbManager.getWriter(FilenameUtils.getExtension(path));
+                CaseDatabaseWriter writer = caseDbManager.getWriter(FilenameUtils.getExtension(
+                        savePreprocessFileChooser.getSelectedFile().getName()));
                 CaseDatabase preprocessedDb = MissingValues
                         .process(database, getSelectedMissingValuesOptions());
                 
                 CaseDatabase discretizedDB = Discretization
                         .process(preprocessedDb, getSelectedDiscretizeOptions(), getSelectedNumIntervals(),
                                  modelNet);
-                writer.save(path, discretizedDB);
+                writer.save(savePreprocessFileChooser.getSelectedFile(), discretizedDB);
             } catch (IOException | NoReaderForExtension e) {
                 throw new UnrecoverableException(e);
             }
@@ -1213,8 +1213,8 @@ import java.util.Map;
     
     //GEN-LAST:event_loadCaseFileButtonActionPerformed
     
-    private void loadCaseFile(String path) throws ParsingSourceException, IOException, NoWriterForExtensionException, EmptyDatabaseException {
-        if (path == null || path.isEmpty()) {
+    private void loadCaseFile(File file) throws ParsingSourceException, IOException, NoWriterForExtensionException, EmptyDatabaseException {
+        if (file == null) {
             learnButton.setEnabled(false);
             return;
         }
@@ -1223,8 +1223,8 @@ import java.util.Map;
         }
         try {
             // Load the database
-            CaseDatabaseReader reader = caseDbManager.getReader(FilenameUtils.getExtension(path));
-            database = reader.load(databasePath);
+            CaseDatabaseReader reader = caseDbManager.getReader(FilenameUtils.getExtension(file.getName()));
+            database = reader.load(file);
             updateVariableSelectionPanel();
             learnButton.setEnabled(true);
             savePreprocessButton.setEnabled(true);
