@@ -18,7 +18,7 @@ import java.util.HashMap;
 import java.util.stream.Stream;
 
 public class AlgorithmConfigurationManager {
-    private HashMap<String, Class<AlgorithmParametersDialog>> algorithmConfigurations;
+    private HashMap<String, Class<? extends AlgorithmParametersDialog>> algorithmConfigurations;
     private JFrame parent;
     
     /**
@@ -62,7 +62,7 @@ public class AlgorithmConfigurationManager {
      *
      * @return a list of learning algorithms.
      */
-    private static @NotNull Stream<Class<AlgorithmParametersDialog>> findAllAlgorithmsConfigurations() {
+    private static @NotNull Stream<Class<? extends AlgorithmParametersDialog>> findAllAlgorithmsConfigurations() {
         return PluginSearch.init()
                            .annotatedWith(AlgorithmConfiguration.class)
                            .childrenOf(AlgorithmParametersDialog.class)
