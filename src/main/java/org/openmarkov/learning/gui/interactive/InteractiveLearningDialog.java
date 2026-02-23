@@ -19,9 +19,9 @@
 package org.openmarkov.learning.gui.interactive;
 
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.UnknownNullability;
 import org.openmarkov.core.action.base.PNEdit;
-import org.openmarkov.core.action.base.PNUndoableEditEvent;
-import org.openmarkov.core.action.base.PNUndoableEditListener;
+import org.openmarkov.core.action.base.PNEditListener;
 import org.openmarkov.core.exception.*;
 import org.openmarkov.core.localize.StringDatabase;
 import org.openmarkov.core.model.network.type.BayesianNetworkType;
@@ -46,7 +46,7 @@ import java.util.List;
  * @author Inigo
  */
 @SuppressWarnings("serial") public class InteractiveLearningDialog extends JDialog
-        implements EditSelectionListener, PNUndoableEditListener {
+        implements EditSelectionListener, PNEditListener {
     
     public static int SHOWING_EDIT_NUM = 50;
     /**
@@ -270,7 +270,10 @@ import java.util.List;
     }
     
     private void btnUndoActionPerformed(ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
-        this.dontUpdateUIOnThisEdit = learningManager.getLearnedNet().getPNESupport().getUndoManager().nextEditToUndo();
+        this.dontUpdateUIOnThisEdit = learningManager.getLearnedNet()
+                                                     .getPNESupport()
+                                                     .getCurrentEditHistory()
+                                                     .nextEditToUndo();
         learningManager.getLearnedNet().getPNESupport().undo();
         this.dontUpdateUIOnThisEdit = null;
         updateUI();
@@ -296,7 +299,10 @@ import java.util.List;
     }//GEN-LAST:event_formWindowClosing
     
     private void btnRedoActionPerformed(ActionEvent evt) {//GEN-FIRST:event_btnRedoActionPerformed
-        this.dontUpdateUIOnThisEdit = learningManager.getLearnedNet().getPNESupport().getUndoManager().nextEditToRedo();
+        this.dontUpdateUIOnThisEdit = learningManager.getLearnedNet()
+                                                     .getPNESupport()
+                                                     .getCurrentEditHistory()
+                                                     .nextEditToRedo();
         learningManager.getLearnedNet().getPNESupport().redo();
         this.dontUpdateUIOnThisEdit = null;
         updateUI();
@@ -359,18 +365,18 @@ import java.util.List;
     
     public void updateUI() {
         updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
-        btnRedo.setEnabled(learningManager.getLearnedNet().getPNESupport().getUndoManager().canRedo());
-        btnUndo.setEnabled(learningManager.getLearnedNet().getPNESupport().getUndoManager().canUndo());
+        btnRedo.setEnabled(learningManager.getLearnedNet().getPNESupport().getCurrentEditHistory().canRedo());
+        btnUndo.setEnabled(learningManager.getLearnedNet().getPNESupport().getCurrentEditHistory().canUndo());
     }
     
-    @Override public void afterEditHappens(PNUndoableEditEvent event) {
-        if (dontUpdateUIOnThisEdit != event.getEdit()) {
+    @Override public void afterEditExecutes(@UnknownNullability PNEdit edit) {
+        if (dontUpdateUIOnThisEdit != edit) {
             updateUI();
         }
     }
     
-    @Override public void afterUndoingEdit(PNUndoableEditEvent event) {
-        if (dontUpdateUIOnThisEdit != event.getEdit()) {
+    @Override public void afterUndoingEdit(PNEdit edit) {
+        if (dontUpdateUIOnThisEdit != edit) {
             updateUI();
         }
     }
