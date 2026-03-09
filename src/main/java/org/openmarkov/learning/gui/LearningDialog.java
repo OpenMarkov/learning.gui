@@ -27,6 +27,7 @@ import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.VariableType;
+import org.openmarkov.gui.commonComponents.JComboBoxFunctionRender;
 import org.openmarkov.gui.dialog.io.*;
 import org.openmarkov.gui.dialog.io.DBReaderOMFileChooser;
 import org.openmarkov.gui.dialog.io.DBWriterOMFileChooser;
@@ -37,6 +38,8 @@ import org.openmarkov.gui.window.MainGUI;
 import org.openmarkov.gui.window.edition.NetworkPanel;
 import org.openmarkov.learning.core.LearningManager;
 import org.openmarkov.learning.core.algorithm.LearningAlgorithm;
+import org.openmarkov.learning.core.algorithm.LearningAlgorithmManager;
+import org.openmarkov.learning.core.algorithm.LearningAlgorithmType;
 import org.openmarkov.learning.core.exception.EmptyModelNetException;
 import org.openmarkov.learning.core.exception.UnobservedVariablesException;
 import org.openmarkov.learning.core.preprocess.Discretization;
@@ -77,7 +80,7 @@ public class LearningDialog extends JDialog {
     private boolean[] isNumeric;
     private ProbNet modelNet;
     private AlgorithmParametersDialog optionsGUI;
-    private String selectedAlgorithm;
+    private Class<? extends LearningAlgorithm> selectedAlgorithm;
     private String selectedClassVariable;
     
     private final StringDatabase stringDatabase = StringDatabase.getUniqueInstance();
@@ -102,7 +105,6 @@ public class LearningDialog extends JDialog {
     private final JCheckBox numIntervalsCheckBox;
     private final JPanel numIntervalsPanel;
     private final JSpinner numIntervalsSpinner;
-    private final JButton savePreprocessButton;
     private final JFileChooser savePreprocessFileChooser;
     private final JCheckBox selectDeselectCheckBox;
     private final JRadioButton selectedVariablesRadioButton;
@@ -116,7 +118,7 @@ public class LearningDialog extends JDialog {
     private final JLabel classVariableLabel;
     private final JRadioButton interactiveLearningRadioButton;
     private final ButtonGroup learningTypeButtonGroup;
-    private final JComboBox<String> algorithmComboBox;
+    private final JComboBox<Class<? extends LearningAlgorithm>> algorithmComboBox;
     private final JRadioButton automaticLearningRadioButton;
     private final ButtonGroup algorithmTypeGroup;
     private final JRadioButton generativeAlgorithmType;
@@ -155,6 +157,8 @@ public class LearningDialog extends JDialog {
         classVariableLabel = new JLabel();
         variableListCombobox = new JComboBox<>();
         algorithmComboBox = new JComboBox<>();
+        algorithmComboBox.setRenderer(new JComboBoxFunctionRender<Class<? extends LearningAlgorithm>>(algorithmClass -> LearningAlgorithmManager.info(algorithmClass)
+                                                                                                                                                .name()));
         jPanel6 = new JPanel();
         jScrollPane1 = new JScrollPane();
         optionsTextArea = new JTextArea();
@@ -205,7 +209,6 @@ public class LearningDialog extends JDialog {
         JPanel jPanel5 = new JPanel();
         learnButton = new JButton();
         JButton cancelButton = new JButton();
-        savePreprocessButton = new JButton();
         JButton resetButton = new JButton();
         optionsTextArea.setEditable(false);
         
@@ -695,7 +698,7 @@ public class LearningDialog extends JDialog {
                                                                                                             org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
                                                                                                        .add(52, 52, 52)));
         
-        generalTabbedPane.addTab("   " + stringDatabase.getString("Learning.Preprocessing") + "   ", variablesPanel);
+        //generalTabbedPane.addTab("   " + stringDatabase.getString("Learning.Preprocessing") + "   ", variablesPanel);
         
         learnButton.setText(stringDatabase.getString("Learning.LearnNet"));
         learnButton.setEnabled(false);
@@ -714,29 +717,6 @@ public class LearningDialog extends JDialog {
         cancelButton.setPreferredSize(new Dimension(99, 23));
         cancelButton.addActionListener(this::cancelButtonActionPerformed);
         
-        savePreprocessButton.setText(stringDatabase.getString("Learning.SaveDatabase"));
-        savePreprocessButton.setEnabled(false);
-        savePreprocessButton.addActionListener(evt -> {
-            // GEN-FIRST:event_savePreprocessButtonActionPerformed
-            savePreprocessFileChooser.setDialogTitle(stringDatabase.getString("Learning.SaveDatabase"));
-            if (savePreprocessFileChooser.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) {
-                return;
-            }
-            try {
-                CaseDatabaseWriter writer = caseDbManager.getWriter(FilenameUtils.getExtension(
-                        savePreprocessFileChooser.getSelectedFile().getName()));
-                CaseDatabase preprocessedDb = MissingValues
-                        .process(database, getSelectedMissingValuesOptions());
-                
-                CaseDatabase discretizedDB = Discretization
-                        .process(preprocessedDb, getSelectedDiscretizeOptions(), getSelectedNumIntervals(),
-                                 modelNet);
-                writer.save(savePreprocessFileChooser.getSelectedFile(), discretizedDB);
-            } catch (IOException | NoReaderForExtension e) {
-                throw new UnrecoverableException(e);
-            }
-        });
-        
         resetButton.setText(stringDatabase.getString("Learning.InitialValues"));
         resetButton.addActionListener(this::resetButtonActionPerformed);
         
@@ -747,8 +727,6 @@ public class LearningDialog extends JDialog {
                                                                         .addContainerGap()
                                                                         .add(learnButton)
                                                                         .add(14, 14, 14)
-                                                                        .add(savePreprocessButton)
-                                                                        .addPreferredGap(org.jdesktop.layout.LayoutStyle.UNRELATED)
                                                                         .add(resetButton)
                                                                         .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED, 12, Short.MAX_VALUE)
                                                                         .add(cancelButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 90,
@@ -763,7 +741,7 @@ public class LearningDialog extends JDialog {
                                                                                                                                        org.jdesktop.layout.GroupLayout.DEFAULT_SIZE,
                                                                                                                                        org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
                                                                                                                                   .add(resetButton)
-                                                                                                                                  .add(savePreprocessButton))
+                                                                                                                )
                                                                                                                 .addContainerGap()));
         
         org.jdesktop.layout.GroupLayout layout = new org.jdesktop.layout.GroupLayout(getContentPane());
@@ -888,8 +866,8 @@ public class LearningDialog extends JDialog {
         setAlgorithmDefaults();
         algorithmComboBox.addActionListener(this::algorithmComboBoxActionPerformed);
         
-        selectedAlgorithm = (String) algorithmComboBox.getSelectedItem();
-        optionsGUI = algorithmConfigurationManager.getByName(selectedAlgorithm);
+        selectedAlgorithm = (Class<? extends LearningAlgorithm>) algorithmComboBox.getSelectedItem();
+        optionsGUI = algorithmConfigurationManager.instanciateForAlgorithm(selectedAlgorithm);
         optionsButton.setEnabled(optionsGUI != null);
         optionsTextArea.setText((optionsGUI != null) ? optionsGUI.getDescription() : "");
         
@@ -1045,8 +1023,9 @@ public class LearningDialog extends JDialog {
      * that is consumed by the bayesian derived models
      */
     private void updateVariableListCombobox() {
-        boolean discriminativeAlgorithm = LearningManager.getDiscriminativeAlgorithmNames()
-                                                         .contains(algorithmComboBox.getSelectedItem());
+        boolean discriminativeAlgorithm = LearningManager.getDiscriminativeAlgorithms()
+                                                         .collect(Collectors.toSet())
+                                                         .contains((Class<? extends LearningAlgorithm>) algorithmComboBox.getSelectedItem());
         //jScrollPane1.setVisible(!discriminativeAlgorithm);
         //optionsButton.setVisible(!discriminativeAlgorithm);
         variableListCombobox.setEnabled(discriminativeAlgorithm);
@@ -1089,7 +1068,6 @@ public class LearningDialog extends JDialog {
             database = reader.load(file);
             updateVariableSelectionPanel();
             learnButton.setEnabled(true);
-            savePreprocessButton.setEnabled(true);
             numIntervalsCheckBox.setSelected(false);
             numIntervalsSpinner.setEnabled(false);
             modelNetVariablesRadioButton.setEnabled(modelNet != null);
@@ -1239,15 +1217,14 @@ public class LearningDialog extends JDialog {
         }
         try {
             // Initialize learningManager
-            String algorithmName = algorithmComboBox.getSelectedItem().toString();
-            LearningManager learningManager = new LearningManager(discretizedDB, algorithmName, modelNet, modelNetUse);
+            Class<? extends LearningAlgorithm> algorithm = (Class<? extends LearningAlgorithm>) algorithmComboBox.getSelectedItem();
+            LearningManager learningManager = new LearningManager(discretizedDB, algorithm, modelNet, modelNetUse);
             LearningAlgorithm learningAlgorithm;
             if (optionsGUI != null) {
                 learningAlgorithm = optionsGUI.getInstance(learningManager.getLearnedNet(), discretizedDB);
                 setClassVariable(learningAlgorithm);
             } else {
-                learningAlgorithm = learningManager
-                        .getAlgorithmInstance(algorithmName);
+                learningAlgorithm = learningManager.instanciate(algorithm);
             }
             
             /* Get current time */
@@ -1368,8 +1345,8 @@ public class LearningDialog extends JDialog {
     private void fromOpenMarkovRadioButtonActionPerformed(
             ActionEvent evt) {//GEN-FIRST:event_fromOpenMarkovRadioButtonActionPerformed
         modelNet = MainGUI.INSTANCE.mainPanel.
-                            getMainPanelListenerAssistant().
-                            getCurrentNetworkPanel().getProbNet();
+                getMainPanelListenerAssistant().
+                getCurrentNetworkPanel().getProbNet();
         modelNetTextPane.setText(null);
         loadModelNetButton.setEnabled(false);
         modelNetSelected();
@@ -1434,14 +1411,16 @@ public class LearningDialog extends JDialog {
         optionsTextArea.setText(optionsGUI.getDescription());
     }//GEN-LAST:event_optionsButtonActionPerformed
     
-    private void algorithmComboBoxActionPerformed(
-            ActionEvent evt) {//GEN-FIRST:event_algorithmComboBoxActionPerformed
-        String selectedAlgorithm = (String) algorithmComboBox.getSelectedItem();
-        optionsGUI = algorithmConfigurationManager.getByName(selectedAlgorithm);
+    private void algorithmComboBoxActionPerformed(            ActionEvent evt) {
+        if(algorithmComboBox.getSelectedIndex()==-1){
+            return;
+        }
+        Class<? extends LearningAlgorithm> selectedAlgorithm = (Class<? extends LearningAlgorithm>) algorithmComboBox.getSelectedItem();
+        optionsGUI = algorithmConfigurationManager.instanciateForAlgorithm(selectedAlgorithm);
         optionsButton.setEnabled(optionsGUI != null);
         optionsTextArea.setText((optionsGUI != null) ? optionsGUI.getDescription() : "");
         updateVariableListCombobox();
-    }//GEN-LAST:event_algorithmComboBoxActionPerformed
+    }
     
     private void setAlgorithmDefaults() {
         setDefaultAlgorithmConfiguration(discriminativeAlgorithmType.isSelected());
@@ -1453,14 +1432,16 @@ public class LearningDialog extends JDialog {
         variableListCombobox.setEnabled(discriminative);
         variableListCombobox.setVisible(discriminative);
         classVariableLabel.setVisible(discriminative);
-        algorithmComboBox.setModel(new DefaultComboBoxModel(
-                (discriminative ? LearningManager.getDiscriminativeAlgorithmNames() : LearningManager.getGenerativeAlgorithmNames()).toArray()));
+        algorithmComboBox.removeAllItems();
+        (discriminative ? LearningManager.getDiscriminativeAlgorithms() : LearningManager.getGenerativeAlgorithms())
+                .forEach(algorithmComboBox::addItem);
+
         variableListCombobox.setModel(new DefaultComboBoxModel(getSelectedVariables().toArray()));
         if (!discriminative) {
             variableListCombobox.setSelectedItem(null);
         }
-        selectedAlgorithm = (String) algorithmComboBox.getSelectedItem();
-        optionsGUI = algorithmConfigurationManager.getByName(selectedAlgorithm);
+        selectedAlgorithm = (Class<? extends LearningAlgorithm>) algorithmComboBox.getSelectedItem();
+        optionsGUI = algorithmConfigurationManager.instanciateForAlgorithm(selectedAlgorithm);
         optionsButton.setEnabled(optionsGUI != null);
         optionsTextArea.setText((optionsGUI != null) ? optionsGUI.getDescription() : "");
     }

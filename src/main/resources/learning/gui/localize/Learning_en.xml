@@ -3,9 +3,9 @@
     <Learning value="Learning">
         <Ok value="OK"/>
         <Discretize>
+            <NoDiscretize value="Do not discretize"/>
             <SameWidth value="Equal width intervals"/>
             <SameFreq value="Equal frequency intervals"/>
-            <NoDiscretize value="Do not discretize"/>
             <ModelNet value="Use model network"/>
         </Discretize>
         <CaseFile value="Database"/>

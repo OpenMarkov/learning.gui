@@ -9,16 +9,16 @@ package org.openmarkov.learning.gui;
 
 import org.jetbrains.annotations.NotNull;
 import org.openmarkov.core.exception.UnreacheableException;
-import org.openmarkov.learning.core.algorithm.LearningAlgorithmType;
+import org.openmarkov.learning.core.algorithm.LearningAlgorithm;
 import org.openmarkov.plugin.PluginSearch;
 
 import javax.swing.*;
 import java.lang.reflect.InvocationTargetException;
-import java.util.HashMap;
+import java.util.List;
 import java.util.stream.Stream;
 
 public class AlgorithmConfigurationManager {
-    private HashMap<String, Class<? extends AlgorithmParametersDialog>> algorithmConfigurations;
+    private List<Class<? extends AlgorithmParametersDialog>> algorithmConfigurations;
     private JFrame parent;
     
     /**
@@ -26,35 +26,32 @@ public class AlgorithmConfigurationManager {
      */
     @SuppressWarnings("unchecked") public AlgorithmConfigurationManager(JFrame parent) {
         this.parent = parent;
-        algorithmConfigurations = new HashMap<>();
-        AlgorithmConfigurationManager.findAllAlgorithmsConfigurations().forEach(plugin -> {
-            AlgorithmConfiguration lAnnotation = plugin.getAnnotation(AlgorithmConfiguration.class);
-            LearningAlgorithmType learningAlgorithmType = lAnnotation.algorithm()
-                                                                     .getAnnotation(LearningAlgorithmType.class);
-            this.algorithmConfigurations.put(learningAlgorithmType.name(), plugin);
-        });
-
+        algorithmConfigurations =        AlgorithmConfigurationManager.findAllAlgorithmsConfigurations().toList();
+        
+    }
+    
+    private static AlgorithmConfiguration info(Class<? extends AlgorithmParametersDialog> plugin) {
+        return plugin.getAnnotation(AlgorithmConfiguration.class);
+    }
+    
+    public final AlgorithmParametersDialog instanciateForAlgorithm(Class<? extends LearningAlgorithm> algorithmClass) {
+        return instanciate(algorithmConfigurations.stream().filter(config-> info(config).algorithm()==algorithmClass )
+                                                  .findFirst().orElse(null));
     }
     
     /**
      * Returns a learning algorithm by name.
      *
-     * @param algorithmName the algorithm name.
      * @return a learning algorithm.
      */
-    public final AlgorithmParametersDialog getByName(String algorithmName) {
-        AlgorithmParametersDialog instance = null;
+    public final AlgorithmParametersDialog instanciate(Class<? extends AlgorithmParametersDialog> algorithmOptionsGUIClass) {
         try {
-            Class<? extends AlgorithmParametersDialog> algorithmOptionsGUIClass = algorithmConfigurations
-                    .get(algorithmName);
-            if (algorithmOptionsGUIClass != null) {
-                instance = algorithmOptionsGUIClass.getConstructor(JFrame.class, boolean.class)
-                                                   .newInstance(parent, true);
-            }
-        } catch (IllegalAccessException | NoSuchMethodException | InstantiationException | InvocationTargetException e) {
+            return algorithmOptionsGUIClass.getConstructor(JFrame.class, boolean.class)
+                                           .newInstance(parent, true);
+        } catch (IllegalAccessException | NoSuchMethodException | InstantiationException |
+                 InvocationTargetException e) {
             throw new UnreacheableException(e);
         }
-        return instance;
     }
     
     /**
