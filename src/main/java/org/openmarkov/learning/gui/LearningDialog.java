@@ -1250,6 +1250,13 @@ public class LearningDialog extends JDialog {
                     placeNodesInCircle(learningManager.getLearnedNet());
                 }
                 interactiveLearningGUI.setVisible(true);
+                // Ensure parametric learning has been called: if the user closed the dialog
+                // without applying any edits (e.g. single-node network), nodes have no potentials.
+                boolean needsParametricLearning = learningManager.getLearnedNet().getNodes()
+                        .stream().anyMatch(node -> node.getNumPotentials() == 0);
+                if (needsParametricLearning) {
+                    learningManager.runParametricLearning();
+                }
             }
             ProbNet probNet = learningManager.getLearnedNet();
             probNet.setName(databasePath.substring(databasePath.lastIndexOf('\\') + 1, databasePath.lastIndexOf('.'))
