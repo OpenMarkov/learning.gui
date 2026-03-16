@@ -21,10 +21,10 @@ import java.util.Arrays;
 @AlgorithmConfiguration(algorithm = NaiveBayesAlgorithm.class)
 public class NaiveBayesParametersDialog extends AlgorithmParametersDialog {
     
-    private static String LINE_SEPARATOR = System.lineSeparator();
-    
+    private static final String LINE_SEPARATOR = System.lineSeparator();
+
     private String unconditionedMetric = "MutualInformation";
-    private static String alphaParameter = "0.5";
+    private String alphaParameter = "0.5";
     private MetricManager metricManager;
 
     private JButton AcceptButton;

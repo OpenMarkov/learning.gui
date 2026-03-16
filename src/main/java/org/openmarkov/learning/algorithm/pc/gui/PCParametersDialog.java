@@ -42,9 +42,9 @@ import java.util.ArrayList;
      */
     public static final String[] independenceTesters = {"Cross entropy"};
     // Default values for Metric and alpha parameter and degree of accuracy
-    private static String independenceTester = independenceTesters[0];
-    private static String significanceLevel = "0.05";
-    private static String alphaParameter = "0.5";
+    private String independenceTester = independenceTesters[0];
+    private String significanceLevel = "0.05";
+    private String alphaParameter = "0.5";
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton AceptButton;
     private javax.swing.JLabel testerLabel;
@@ -204,15 +204,15 @@ import java.util.ArrayList;
                 + significanceLevel + "\r\n" + stringDatabase.getString("Learning.Alpha") + ": " + alphaParameter;
     }
     
-    public static String getIndependenceTester() {
+    public String getIndependenceTester() {
         return independenceTester;
     }
-    
-    public static String getDegreeOfAccuracy() {
+
+    public String getDegreeOfAccuracy() {
         return significanceLevel;
     }
-    
-    public static String getAlphaParameter() {
+
+    public String getAlphaParameter() {
         return alphaParameter;
     }
     

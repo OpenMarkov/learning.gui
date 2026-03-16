@@ -30,7 +30,7 @@ public class ForestAugmentedNBParametersDialog extends AlgorithmParametersDialog
 
     private String unconditionedMetric = "MutualInformation";
     private String conditionedMetric = "ConditionalMutualInformation";
-    private static String alphaParameter = "0.5";
+    private String alphaParameter = "0.5";
     private MetricManager metricManager;
 
     private JButton AcceptButton;

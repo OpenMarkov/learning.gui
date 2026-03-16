@@ -30,8 +30,8 @@ import java.util.List;
 public class TreeAugmentedNBParametersDialog extends AlgorithmParametersDialog {
 
     private String metric = "ConditionalMutualInformation";
-    private static String alphaParameter = "0.5";
-    private static String significanceLevel = "0.05";
+    private String alphaParameter = "0.5";
+    private String significanceLevel = "0.05";
     private MetricManager metricManager;
 
     private JButton AcceptButton;

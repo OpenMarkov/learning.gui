@@ -30,7 +30,7 @@ import java.util.List;
 public class SuperParentNaiveBayesParametersDialog extends AlgorithmParametersDialog {
 
     private String metric = "Accuracy";
-    private static String alphaParameter = "0.5";
+    private String alphaParameter = "0.5";
     private MetricManager metricManager;
 
     private JButton AcceptButton;
