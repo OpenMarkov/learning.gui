@@ -1,7 +1,6 @@
 package org.openmarkov.learning.algorithm.nbderived.treeaugmentednb.gui;
 
 import org.apache.poi.util.StringUtil;
-import org.jetbrains.annotations.Nullable;
 import org.openmarkov.core.exception.InvalidArgumentException;
 import org.openmarkov.core.exception.UnreacheableException;
 import org.openmarkov.core.exception.UnrecoverableException;
@@ -22,7 +21,6 @@ import java.awt.event.ActionEvent;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 
 
 @SuppressWarnings("serial")
@@ -30,13 +28,11 @@ import java.util.List;
 public class TreeAugmentedNBParametersDialog extends AlgorithmParametersDialog {
 
     private String metric = "ConditionalMutualInformation";
-    private String alphaParameter = "0.5";
     private String significanceLevel = "0.05";
     private MetricManager metricManager;
 
     private JButton AcceptButton;
     private JLabel testerLabel;
-    private JTextField alphaText;
     private JTextField significanceLevelText;
     private JLabel jLabel7;
     private JLabel jLabel8;
@@ -160,16 +156,7 @@ public class TreeAugmentedNBParametersDialog extends AlgorithmParametersDialog {
     
     
     private void acceptButtonActionPerformed(ActionEvent evt) throws InvalidArgumentException {
-        @Nullable Double alpha;
-        try {
-            alpha = Double.parseDouble(alphaText.getText());
-        } catch (NumberFormatException e) {
-            alpha = null;
-        }
-        if (alpha == null || (alpha < 0) || (alpha > 1)) {
-            throw new InvalidArgumentException(alpha, "alpha", "must between 0 and 1");
-        }
-        alphaParameter = alphaText.getText();
+        applyAlpha();
         this.setVisible(false);
     }
 

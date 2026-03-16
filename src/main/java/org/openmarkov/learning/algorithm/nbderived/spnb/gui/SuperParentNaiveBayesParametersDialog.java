@@ -1,7 +1,6 @@
 package org.openmarkov.learning.algorithm.nbderived.spnb.gui;
 
 import org.apache.poi.util.StringUtil;
-import org.jetbrains.annotations.Nullable;
 import org.openmarkov.core.exception.InvalidArgumentException;
 import org.openmarkov.core.exception.UnreacheableException;
 import org.openmarkov.core.exception.UnrecoverableException;
@@ -22,7 +21,6 @@ import java.awt.event.ActionEvent;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 
 
 @SuppressWarnings("serial")
@@ -30,11 +28,9 @@ import java.util.List;
 public class SuperParentNaiveBayesParametersDialog extends AlgorithmParametersDialog {
 
     private String metric = "Accuracy";
-    private String alphaParameter = "0.5";
     private MetricManager metricManager;
 
     private JButton AcceptButton;
-    private JTextField alphaText;
     private JCheckBox sameSPCheckbox;
     private JLabel jLabel7;
     private JLabel jLabelSP;
@@ -172,16 +168,7 @@ public class SuperParentNaiveBayesParametersDialog extends AlgorithmParametersDi
     
     
     private void acceptButtonActionPerformed(ActionEvent evt) throws InvalidArgumentException {
-        @Nullable Double alpha;
-        try {
-            alpha = Double.parseDouble(alphaText.getText());
-        } catch (NumberFormatException e) {
-            alpha = null;
-        }
-        if (alpha == null || (alpha < 0) || (alpha > 1)) {
-            throw new InvalidArgumentException(alpha, "alpha", "must between 0 and 1");
-        }
-        alphaParameter = alphaText.getText();
+        applyAlpha();
         this.setVisible(false);
     }
 

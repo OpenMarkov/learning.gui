@@ -1,7 +1,6 @@
 package org.openmarkov.learning.algorithm.nbderived.kdb.gui;
 
 import org.apache.poi.util.StringUtil;
-import org.jetbrains.annotations.Nullable;
 import org.openmarkov.core.exception.InvalidArgumentException;
 import org.openmarkov.core.exception.UnreacheableException;
 import org.openmarkov.core.exception.UnrecoverableException;
@@ -20,7 +19,6 @@ import java.awt.event.ActionEvent;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 
 @SuppressWarnings("serial")
 @AlgorithmConfiguration(algorithm = KDBAlgorithm.class)
@@ -29,12 +27,10 @@ public class KDBParametersDialog extends AlgorithmParametersDialog {
     private String unconditionedMetric = "MutualInformation";
     private String conditionedMetric = "ConditionalMutualInformation";
     private int kValue = 0;
-    private String alphaParameter = "0.5";
     private MetricManager metricManager;
-    
+
     private JButton AcceptButton;
     private JLabel kValueLabel;
-    private JTextField alphaText;
     private JTextField kValueField;
     private JLabel jLabel7;
     private JPanel jPanel1;
@@ -135,26 +131,17 @@ public class KDBParametersDialog extends AlgorithmParametersDialog {
     }
     
     private void acceptButtonActionPerformed(ActionEvent evt) throws InvalidArgumentException {
-        @Nullable Double alpha;
-        try {
-            alpha = Double.parseDouble(alphaText.getText());
-        } catch (NumberFormatException e) {
-            alpha = null;
-        }
-        if (alpha == null || (alpha < 0) || (alpha > 1)) {
-            throw new InvalidArgumentException(alpha, "alpha", "must between 0 and 1");
-        }
-        @Nullable Double k;
+        applyAlpha();
+        Double k;
         try {
             k = Double.parseDouble(kValueField.getText());
         } catch (NumberFormatException e) {
             k = null;
         }
-        if (k == null || (k < 0)) {
+        if (k == null || k < 0) {
             throw new InvalidArgumentException(k, "k", "must be higher or equal to 0");
         }
         kValue = Integer.parseInt(kValueField.getText());
-        alphaParameter = alphaText.getText();
         this.setVisible(false);
     }
     

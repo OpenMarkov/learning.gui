@@ -14,7 +14,6 @@
 
 package org.openmarkov.learning.algorithm.pc.gui;
 
-import org.jetbrains.annotations.Nullable;
 import org.openmarkov.core.exception.InvalidArgumentException;
 import org.openmarkov.core.exception.UnrecoverableException;
 import org.openmarkov.core.io.database.CaseDatabase;
@@ -26,7 +25,6 @@ import org.openmarkov.learning.gui.AlgorithmConfiguration;
 import org.openmarkov.learning.gui.AlgorithmParametersDialog;
 
 import javax.swing.*;
-import java.security.InvalidParameterException;
 import java.util.ArrayList;
 
 /**
@@ -41,15 +39,12 @@ import java.util.ArrayList;
      * Implemented independence tester.
      */
     public static final String[] independenceTesters = {"Cross entropy"};
-    // Default values for Metric and alpha parameter and degree of accuracy
     private String independenceTester = independenceTesters[0];
     private String significanceLevel = "0.05";
-    private String alphaParameter = "0.5";
-    // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton AceptButton;
+    // Variables declaration
+    private javax.swing.JButton AcceptButton;
     private javax.swing.JLabel testerLabel;
     private javax.swing.JTextField significanceLevelText;
-    private javax.swing.JTextField alphaText;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JPanel jPanel1;
@@ -77,7 +72,7 @@ import java.util.ArrayList;
         independenceTesterComboBox = new javax.swing.JComboBox<>();
         alphaText = new javax.swing.JTextField();
         jLabel7 = new javax.swing.JLabel();
-        AceptButton = new javax.swing.JButton();
+        AcceptButton = new javax.swing.JButton();
         jLabel8 = new javax.swing.JLabel();
         significanceLevelText = new javax.swing.JTextField();
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
@@ -90,10 +85,10 @@ import java.util.ArrayList;
         alphaText.setText("0.5");
         jLabel7.setText(stringDatabase.getString("Learning.Alpha") + ":");
         jLabel7.setToolTipText(stringDatabase.getString("Learning.Alpha.Tooltip"));
-        AceptButton.setText(stringDatabase.getString("Learning.Ok"));
-        AceptButton.addActionListener(evt -> {
+        AcceptButton.setText(stringDatabase.getString("Learning.Ok"));
+        AcceptButton.addActionListener(evt -> {
             try {
-                AceptButtonActionPerformed(evt);
+                acceptButtonActionPerformed(evt);
             } catch (InvalidArgumentException e) {
                 throw new UnrecoverableException(e);
             }
@@ -117,7 +112,7 @@ import java.util.ArrayList;
                                                                                                   .addGroup(
                                                                                                           jPanel1Layout.createSequentialGroup()
                                                                                                                        .addGap(102, 102, 102)
-                                                                                                                       .addComponent(AceptButton))
+                                                                                                                       .addComponent(AcceptButton))
                                                                                                   .addGroup(jPanel1Layout.createSequentialGroup()
                                                                                                                          .addContainerGap()
                                                                                                                          .addGroup(
@@ -155,7 +150,7 @@ import java.util.ArrayList;
                                                                                                               javax.swing.GroupLayout.DEFAULT_SIZE,
                                                                                                               javax.swing.GroupLayout.PREFERRED_SIZE))
                                                                            .addGap(11, 11, 11)
-                                                                           .addComponent(AceptButton)
+                                                                           .addComponent(AcceptButton)
                                                                            .addContainerGap()));
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -172,31 +167,22 @@ import java.util.ArrayList;
         pack();
     }// </editor-fold>//GEN-END:initComponents
     
-    private void AceptButtonActionPerformed(
-            java.awt.event.ActionEvent evt) throws InvalidArgumentException {// GEN-FIRST:event_AceptButtonActionPerformed
-        @Nullable Double alpha;
-        try {
-            alpha = Double.parseDouble(alphaText.getText());
-        } catch (NumberFormatException e) {
-            alpha = null;
-        }
-        if (alpha == null || (alpha < 0) || (alpha > 1)) {
-            throw new InvalidArgumentException(alpha, "alpha", "must between 0 and 1");
-        }
-        @Nullable Double degreeAcc;
+    private void acceptButtonActionPerformed(
+            java.awt.event.ActionEvent evt) throws InvalidArgumentException {
+        applyAlpha();
+        Double degreeAcc;
         try {
             degreeAcc = Double.parseDouble(significanceLevelText.getText());
         } catch (NumberFormatException e) {
             degreeAcc = null;
         }
-        if (degreeAcc == null || (degreeAcc < 0) || (degreeAcc > 1)) {
+        if (degreeAcc == null || degreeAcc < 0 || degreeAcc > 1) {
             throw new InvalidArgumentException(degreeAcc, "degreeAcc", "must between 0 and 1");
         }
         independenceTester = independenceTesterComboBox.getSelectedItem().toString();
         significanceLevel = significanceLevelText.getText();
-        alphaParameter = alphaText.getText();
         this.setVisible(false);
-    }// GEN-LAST:event_AceptButtonActionPerformed
+    }
     
     @Override public String getDescription() {
         return stringDatabase.getString("Learning.PC.IndependenceTest.Short") + ": " + independenceTesterComboBox

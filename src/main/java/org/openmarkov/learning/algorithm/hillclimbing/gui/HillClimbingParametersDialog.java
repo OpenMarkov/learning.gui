@@ -7,7 +7,6 @@
 
 package org.openmarkov.learning.algorithm.hillclimbing.gui;
 
-import org.jetbrains.annotations.Nullable;
 import org.openmarkov.core.exception.InvalidArgumentException;
 import org.openmarkov.core.exception.UnreacheableException;
 import org.openmarkov.core.exception.UnrecoverableException;
@@ -31,18 +30,16 @@ import java.util.Set;
  * parameters of the hill climber algorithm.
  *
  * @author joliva
+ * @author Manuel Arias
  */
 @SuppressWarnings("serial") @AlgorithmConfiguration(algorithm = HillClimbingAlgorithm.class)
 public class HillClimbingParametersDialog
         extends AlgorithmParametersDialog {
-    // Default values for Metric and alpha parameter
     private MetricManager metricManager;
     private String metric = "";
-    private String alphaParameter = "0.5";
-    // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton AceptButton;
+    // Variables declaration
+    private javax.swing.JButton AcceptButton;
     private javax.swing.JLabel MetricLabel;
-    private javax.swing.JTextField alphaText;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JComboBox<String> metricComboBox;
@@ -70,7 +67,7 @@ public class HillClimbingParametersDialog
         metricComboBox = new javax.swing.JComboBox<>();
         alphaText = new javax.swing.JTextField();
         jLabel7 = new javax.swing.JLabel();
-        AceptButton = new javax.swing.JButton();
+        AcceptButton = new javax.swing.JButton();
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle(stringDatabase.getString("Learning.HillClimbing.Title"));
         setResizable(false);
@@ -86,10 +83,10 @@ public class HillClimbingParametersDialog
         alphaText.setText(alphaParameter);
         jLabel7.setText(stringDatabase.getString("Learning.Alpha"));
         jLabel7.setToolTipText(stringDatabase.getString("Learning.Alpha.Tooltip"));
-        AceptButton.setText(stringDatabase.getString("Learning.Ok"));
-        AceptButton.addActionListener(evt -> {
+        AcceptButton.setText(stringDatabase.getString("Learning.Ok"));
+        AcceptButton.addActionListener(evt -> {
             try {
-                AceptButtonActionPerformed(evt);
+                acceptButtonActionPerformed(evt);
             } catch (InvalidArgumentException e) {
                 throw new UnrecoverableException(e);
             }
@@ -109,7 +106,7 @@ public class HillClimbingParametersDialog
                                                                                                   .addGroup(
                                                                                                           jPanel1Layout.createSequentialGroup()
                                                                                                                        .addGap(102, 102, 102)
-                                                                                                                       .addComponent(AceptButton))
+                                                                                                                       .addComponent(AcceptButton))
                                                                                                   .addGroup(jPanel1Layout.createSequentialGroup()
                                                                                                                          .addContainerGap()
                                                                                                                          .addComponent(MetricLabel)
@@ -132,7 +129,7 @@ public class HillClimbingParametersDialog
                                                                                                               javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                                                                                 .addComponent(jLabel7))
                                                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 39, Short.MAX_VALUE)
-                                                                           .addComponent(AceptButton)
+                                                                           .addComponent(AcceptButton)
                                                                            .addContainerGap()));
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -149,21 +146,12 @@ public class HillClimbingParametersDialog
         pack();
     }// </editor-fold>//GEN-END:initComponents
     
-    private void AceptButtonActionPerformed(
-            java.awt.event.ActionEvent evt) throws InvalidArgumentException {// GEN-FIRST:event_AceptButtonActionPerformed
-        @Nullable Double alpha;
-        try {
-            alpha = Double.parseDouble(alphaText.getText());
-        } catch (NumberFormatException e) {
-            alpha = null;
-        }
-        if (alpha == null || (alpha < 0) || (alpha > 1)) {
-            throw new InvalidArgumentException(alpha, "alpha", "must between 0 and 1");
-        }
+    private void acceptButtonActionPerformed(
+            java.awt.event.ActionEvent evt) throws InvalidArgumentException {
+        applyAlpha();
         metric = (String) metricComboBox.getSelectedItem();
-        alphaParameter = alphaText.getText();
         this.setVisible(false);
-    }// GEN-LAST:event_AceptButtonActionPerformed
+    }
     
     @Override public String getDescription() {
         return stringDatabase.getString("Learning.HillClimbing.Metric") + ": " + metric + "\r\n" + stringDatabase
@@ -173,12 +161,6 @@ public class HillClimbingParametersDialog
     public String getMetric() {
         return metric;
     }
-    
-    public String getAlphaParameter() {
-        return alphaParameter;
-    }
-    
-    // End of variables declaration//GEN-END:variables
     
     @Override public LearningAlgorithm getInstance(ProbNet probNet, CaseDatabase database) {
         try {

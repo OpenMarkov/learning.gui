@@ -98,6 +98,9 @@
         <Cancel value="Cancel"/>
         <General value="General   "/>
         <AbsentValues value="Missing values"/>
+        <EM>
+            <Title value="Expectation Maximization: Options"/>
+        </EM>
         <HillClimbing>
             <Metric value="Metric"/>
             <Title value="Hillclimbing algorithm: Options"/>

@@ -98,6 +98,9 @@
         <Cancel value="Cancelar"/>
         <General value="General   "/>
         <AbsentValues value="Valores Ausentes"/>
+        <EM>
+            <Title value="Algoritmo EM: Opciones"/>
+        </EM>
         <HillClimbing>
             <Metric value="Métrica"/>
             <Title value="Algoritmo del gradiente: Opciones"/>

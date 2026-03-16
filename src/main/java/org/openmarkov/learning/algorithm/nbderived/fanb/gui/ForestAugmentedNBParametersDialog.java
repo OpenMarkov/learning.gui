@@ -1,7 +1,6 @@
 package org.openmarkov.learning.algorithm.nbderived.fanb.gui;
 
 import org.apache.poi.util.StringUtil;
-import org.jetbrains.annotations.Nullable;
 import org.openmarkov.core.exception.InvalidArgumentException;
 import org.openmarkov.core.exception.UnreacheableException;
 import org.openmarkov.core.exception.UnrecoverableException;
@@ -19,7 +18,6 @@ import java.awt.event.ActionEvent;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 
 import static org.openmarkov.learning.algorithm.nbderived.common.util.CommonUtils.LINE_SEPARATOR;
 import static org.openmarkov.learning.algorithm.nbderived.common.util.CommonUtils.getStringFromCamelCaseExpression;
@@ -30,11 +28,9 @@ public class ForestAugmentedNBParametersDialog extends AlgorithmParametersDialog
 
     private String unconditionedMetric = "MutualInformation";
     private String conditionedMetric = "ConditionalMutualInformation";
-    private String alphaParameter = "0.5";
     private MetricManager metricManager;
 
     private JButton AcceptButton;
-    private JTextField alphaText;
     private JLabel alphaLabel;
     private JPanel jPanel1;
 
@@ -156,16 +152,7 @@ public class ForestAugmentedNBParametersDialog extends AlgorithmParametersDialog
     
     
     private void acceptButtonActionPerformed(ActionEvent evt) throws InvalidArgumentException {
-        @Nullable Double alpha;
-        try {
-            alpha = Double.parseDouble(alphaText.getText());
-        } catch (NumberFormatException e) {
-            alpha = null;
-        }
-        if (alpha == null || (alpha < 0) || (alpha > 1)) {
-            throw new InvalidArgumentException(alpha, "alpha", "must between 0 and 1");
-        }
-        alphaParameter = alphaText.getText();
+        applyAlpha();
         this.setVisible(false);
     }
 
