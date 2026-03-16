@@ -265,8 +265,7 @@ import java.util.List;
     }// </editor-fold>//GEN-END:initComponents
     
     private void btnEditActionPerformed(ActionEvent evt) throws DoEditException, CannotNormalizePotentialException, IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, NotEvaluableNetworkException.UnsatisfiedContraints {
-        applySelected();
-        updateUI();
+        applySelected(); // applySelected() already calls updateUI() internally
     }
     
     private void btnUndoActionPerformed(ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
