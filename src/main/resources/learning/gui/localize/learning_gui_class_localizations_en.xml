@@ -5,5 +5,5 @@
     <Localization class="org.openmarkov.learning.exception.LearningException$NoChosenVariables"
                   value="There is no chosen variables. Please, choose variables."/>
     <Localization class="org.openmarkov.learning.exception.LearningException$NoDatabasePresent"
-                  value="No database is present. Please, select a database."/>
+                  value="No dataset is present. Please, select a dataset."/>
 </ClassLocalizations>

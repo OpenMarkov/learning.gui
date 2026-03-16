@@ -704,7 +704,6 @@ public class LearningDialog extends JDialog {
         //generalTabbedPane.addTab("   " + stringDatabase.getString("Learning.Preprocessing") + "   ", variablesPanel);
         
         learnButton.setText(stringDatabase.getString("Learning.LearnNet"));
-        learnButton.setMnemonic(KeyEvent.VK_L);
         learnButton.setEnabled(false);
         learnButton.addActionListener(evt -> {
             try {
@@ -718,11 +717,10 @@ public class LearningDialog extends JDialog {
         });
         
         cancelButton.setText(stringDatabase.getString("Learning.Cancel"));
-        cancelButton.setMnemonic(KeyEvent.VK_C);
+        cancelButton.setPreferredSize(new Dimension(99, 23));
         cancelButton.addActionListener(this::cancelButtonActionPerformed);
         
         resetButton.setText(stringDatabase.getString("Learning.InitialValues"));
-        resetButton.setMnemonic(KeyEvent.VK_R);
         resetButton.addActionListener(this::resetButtonActionPerformed);
         
         org.jdesktop.layout.GroupLayout jPanel5Layout = new org.jdesktop.layout.GroupLayout(jPanel5);
@@ -762,8 +760,7 @@ public class LearningDialog extends JDialog {
                                                    .add(0, 0, Short.MAX_VALUE)));
         layout.setVerticalGroup(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
                                       .add(layout.createSequentialGroup()
-                                                 .add(generalTabbedPane, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE,
-                                                      org.jdesktop.layout.GroupLayout.DEFAULT_SIZE,
+                                                 .add(generalTabbedPane, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 400,
                                                       org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
                                                  .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
                                                  .add(jPanel5, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE,
@@ -889,7 +886,6 @@ public class LearningDialog extends JDialog {
         jScrollPane1.setViewportView(optionsTextArea);
         
         optionsButton.setText(stringDatabase.getString("Learning.Options"));
-        optionsButton.setMnemonic(KeyEvent.VK_P);
         optionsButton.addActionListener(this::optionsButtonActionPerformed);
         
         org.jdesktop.layout.GroupLayout jPanel3Layout = new org.jdesktop.layout.GroupLayout(jPanel3);
