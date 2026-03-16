@@ -42,6 +42,7 @@
             </IndependenceTest>
             <IncorrectParameter
                     value="A numerical value between 0 and 1 must be entered for the alpha parameter and the accuracy degree."/>
+            <G2 value="G² (Laplace smoothing)"/>
             <CrossEntropy value="Cross entropy"/>
             <IndependenceTest value="Independence test"/>
         </PC>

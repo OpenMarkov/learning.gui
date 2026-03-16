@@ -20,6 +20,8 @@ import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.learning.algorithm.pc.PCAlgorithm;
 import org.openmarkov.learning.algorithm.pc.independencetester.CrossEntropyIndependenceTester;
+import org.openmarkov.learning.algorithm.pc.independencetester.G2IndependenceTester;
+import org.openmarkov.learning.algorithm.pc.independencetester.IndependenceTester;
 import org.openmarkov.learning.core.algorithm.LearningAlgorithm;
 import org.openmarkov.learning.gui.AlgorithmConfiguration;
 import org.openmarkov.learning.gui.AlgorithmParametersDialog;
@@ -38,7 +40,7 @@ import java.util.ArrayList;
     /**
      * Implemented independence tester.
      */
-    public static final String[] independenceTesters = {"Cross entropy"};
+    public static final String[] independenceTesters = {"G2", "Cross entropy"};
     private String independenceTester = independenceTesters[0];
     private String significanceLevel = "0.05";
     // Variables declaration
@@ -81,6 +83,7 @@ import java.util.ArrayList;
         testerLabel.setText(stringDatabase.getString("Learning.PC.IndependenceTest"));
         // independenceTesterComboBox.setModel(new
         // javax.swing.DefaultComboBoxModel(LearningManager.independenceTesters));
+        independenceTesterComboBox.addItem(stringDatabase.getString("Learning.PC.G2"));
         independenceTesterComboBox.addItem(stringDatabase.getString("Learning.PC.CrossEntropy"));
         alphaText.setText("0.5");
         jLabel7.setText(stringDatabase.getString("Learning.Alpha") + ":");
@@ -206,16 +209,22 @@ import java.util.ArrayList;
     
     @Override public LearningAlgorithm getInstance(ProbNet probNet, CaseDatabase database) {
         return new PCAlgorithm(probNet, database, Double.parseDouble(alphaParameter),
-                               new CrossEntropyIndependenceTester(), Double.parseDouble(significanceLevel));
+                               buildSelectedTester(), Double.parseDouble(significanceLevel));
     }
-    
+
     @Override
     public ArrayList<Object> getOptions() {
         ArrayList<Object> options = new ArrayList<>();
         options.add(Double.parseDouble(alphaParameter));
-        CrossEntropyIndependenceTester tester = new CrossEntropyIndependenceTester();
-        options.add(tester);
+        options.add(buildSelectedTester());
         options.add(Double.parseDouble(significanceLevel));
         return options;
+    }
+
+    private IndependenceTester buildSelectedTester() {
+        if (independenceTesterComboBox.getSelectedIndex() == 0) {
+            return new G2IndependenceTester();
+        }
+        return new CrossEntropyIndependenceTester();
     }
 }
