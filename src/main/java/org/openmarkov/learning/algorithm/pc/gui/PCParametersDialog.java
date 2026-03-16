@@ -112,11 +112,11 @@ import java.util.ArrayList;
                                                                                                                        .addComponent(testerLabel)
                                                                                                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                                                                                                        .addComponent(independenceTesterComboBox,
-                                                                                                                                     javax.swing.GroupLayout.PREFERRED_SIZE, 118,
+                                                                                                                                     javax.swing.GroupLayout.PREFERRED_SIZE, 236,
                                                                                                                                      javax.swing.GroupLayout.PREFERRED_SIZE))
                                                                                                   .addGroup(
                                                                                                           jPanel1Layout.createSequentialGroup()
-                                                                                                                       .addGap(92, 92, 92)
+                                                                                                                       .addGap(102, 102, 102)
                                                                                                                        .addComponent(AceptButton))
                                                                                                   .addGroup(jPanel1Layout.createSequentialGroup()
                                                                                                                          .addContainerGap()
@@ -129,10 +129,10 @@ import java.util.ArrayList;
                                                                                                                                  jPanel1Layout
                                                                                                                                          .createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                                                                                                                          .addComponent(significanceLevelText,
-                                                                                                                                                       javax.swing.GroupLayout.PREFERRED_SIZE, 40,
+                                                                                                                                                       javax.swing.GroupLayout.PREFERRED_SIZE, 60,
                                                                                                                                                        javax.swing.GroupLayout.PREFERRED_SIZE)
                                                                                                                                          .addComponent(alphaText, javax.swing.GroupLayout.PREFERRED_SIZE,
-                                                                                                                                                       40, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                                                                                                                                       60, javax.swing.GroupLayout.PREFERRED_SIZE))))
                                                                              .addContainerGap(12, Short.MAX_VALUE)));
         jPanel1Layout.setVerticalGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                                     .addGroup(jPanel1Layout.createSequentialGroup()

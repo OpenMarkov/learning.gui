@@ -55,6 +55,7 @@ import javax.swing.*;
 import javax.swing.event.ChangeEvent;
 import java.awt.*;
 import java.awt.event.ActionEvent;
+import java.awt.event.KeyEvent;
 import java.awt.geom.Point2D;
 import java.io.File;
 import java.io.IOException;
@@ -219,6 +220,7 @@ public class LearningDialog extends JDialog {
         caseFileTextPane.setEnabled(false);
         jScrollPane2.setViewportView(caseFileTextPane);
         loadCaseFileButton.setText(stringDatabase.getString("Learning.Open"));
+        loadCaseFileButton.setMnemonic(KeyEvent.VK_O);
         loadCaseFileButton.addActionListener(evt -> {
             databaseFileChooser.setDialogTitle(stringDatabase.getString("Learning.OpenDatabase"));
             if (databaseFileChooser.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) {
@@ -287,6 +289,7 @@ public class LearningDialog extends JDialog {
         jLabel2.setText(stringDatabase.getString("Learning.ModelNet") + ":");
         
         loadModelNetButton.setText(stringDatabase.getString("Learning.Open"));
+        loadModelNetButton.setMnemonic(KeyEvent.VK_O);
         loadModelNetButton.setEnabled(false);
         loadModelNetButton.addActionListener(evt -> {
             try {
@@ -701,6 +704,7 @@ public class LearningDialog extends JDialog {
         //generalTabbedPane.addTab("   " + stringDatabase.getString("Learning.Preprocessing") + "   ", variablesPanel);
         
         learnButton.setText(stringDatabase.getString("Learning.LearnNet"));
+        learnButton.setMnemonic(KeyEvent.VK_L);
         learnButton.setEnabled(false);
         learnButton.addActionListener(evt -> {
             try {
@@ -714,10 +718,11 @@ public class LearningDialog extends JDialog {
         });
         
         cancelButton.setText(stringDatabase.getString("Learning.Cancel"));
-        cancelButton.setPreferredSize(new Dimension(99, 23));
+        cancelButton.setMnemonic(KeyEvent.VK_C);
         cancelButton.addActionListener(this::cancelButtonActionPerformed);
         
         resetButton.setText(stringDatabase.getString("Learning.InitialValues"));
+        resetButton.setMnemonic(KeyEvent.VK_R);
         resetButton.addActionListener(this::resetButtonActionPerformed);
         
         org.jdesktop.layout.GroupLayout jPanel5Layout = new org.jdesktop.layout.GroupLayout(jPanel5);
@@ -757,7 +762,8 @@ public class LearningDialog extends JDialog {
                                                    .add(0, 0, Short.MAX_VALUE)));
         layout.setVerticalGroup(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
                                       .add(layout.createSequentialGroup()
-                                                 .add(generalTabbedPane, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 400,
+                                                 .add(generalTabbedPane, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE,
+                                                      org.jdesktop.layout.GroupLayout.DEFAULT_SIZE,
                                                       org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
                                                  .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
                                                  .add(jPanel5, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE,
@@ -883,6 +889,7 @@ public class LearningDialog extends JDialog {
         jScrollPane1.setViewportView(optionsTextArea);
         
         optionsButton.setText(stringDatabase.getString("Learning.Options"));
+        optionsButton.setMnemonic(KeyEvent.VK_P);
         optionsButton.addActionListener(this::optionsButtonActionPerformed);
         
         org.jdesktop.layout.GroupLayout jPanel3Layout = new org.jdesktop.layout.GroupLayout(jPanel3);
