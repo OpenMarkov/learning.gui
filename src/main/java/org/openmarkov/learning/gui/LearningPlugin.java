@@ -27,7 +27,7 @@ public final class LearningPlugin implements ToolPlugin {
     
     @Override public JMenuItem toMenuItem() {
         return new JMenuItemBuilder(StringDatabase.getUniqueInstance().getString("Menus", "Tools.Learning"))
-                .onClick(() -> new LearningDialog(MainGUI.INSTANCE.mainPanel.getMainFrame()).setVisible(true))
+                .onClick(() -> new LearningDialog(MainGUI.INSTANCE).setVisible(true))
                 .build();
     }
 }

@@ -8,7 +8,7 @@
             <SameFreq value="Equal frequency intervals"/>
             <ModelNet value="Use model network"/>
         </Discretize>
-        <CaseFile value="Database"/>
+        <CaseFile value="Dataset"/>
         <MissingValues>
             <KeepMissing value="Keep records with missing values"/>
             <Eliminate value="Erase records with missing values"/>
@@ -16,12 +16,12 @@
         <Open value="Open"/>
         <Algorithm value="Algorithm">
             <Type value="Algorithm type">
-                <Discriminative value="Discriminative (Classifier)"/>
+                <Discriminative value="Discriminative"/>
                 <Generative value="Generative"/>
             </Type>
         </Algorithm>
         <Variable value="Variable">
-            <Class value="Class variable"/>
+            <Class value="Class variable:"/>
         </Variable>
         <ModelNetUseOnlyPositions value="Use the information of the nodes"/>
         <AllowLinkRemoval value="Allow link removal"/>
@@ -33,12 +33,12 @@
         <UseModelNetVariables value="Use only the variables in the model network"/>
         <NotAllowedEdit value="Not allowed edit "/>
         <PC>
-            <SignificanceLevel value="Significance Level">
-                <Tooltip value="Significance Level"/>
+            <SignificanceLevel value="Significance level">
+                <Tooltip value="Significance level"/>
             </SignificanceLevel>
             <Title value="PC algorithm: Options"/>
             <IndependenceTest>
-                <Short value="Indep. test"/>
+                <Short value="Independence test"/>
             </IndependenceTest>
             <IncorrectParameter
                     value="A numerical value between 0 and 1 must be entered for the alpha parameter and the accuracy degree."/>
@@ -92,7 +92,7 @@
         <Automatic value="Automatic learning"/>
         <IntervalCount value="Number of intervals"/>
         <Preprocessing value="Preprocessing"/>
-        <MustLoadACaseDatabase value="A database must be loaded."/>
+        <MustLoadACaseDatabase value="A dataset must be loaded."/>
         <UnableToLoadModelNet value="Unable to load model network."/>
         <LoadError value="Error loading file. Check message window for further information"/>
         <Cancel value="Cancel"/>
@@ -102,7 +102,7 @@
             <Metric value="Metric"/>
             <Title value="Hillclimbing algorithm: Options"/>
         </HillClimbing>
-        <SaveDatabase value="Save database"/>
+        <SaveDatabase value="Save dataset"/>
         <Alpha value="Alpha parameter (Laplace-like correction)"/>
         <AllowLinkInversion value="Allow link inversion"/>
         <DontUseModelNet value="Do not use any model network"/>

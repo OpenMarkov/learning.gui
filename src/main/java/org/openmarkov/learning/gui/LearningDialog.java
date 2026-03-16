@@ -17,9 +17,7 @@ import org.apache.commons.io.FilenameUtils;
 import org.openmarkov.core.exception.*;
 import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.io.database.CaseDatabaseReader;
-import org.openmarkov.core.io.database.CaseDatabaseWriter;
 import org.openmarkov.core.io.database.plugin.CaseDatabaseManager;
-import org.openmarkov.core.io.exception.NoReaderForExtension;
 import org.openmarkov.core.io.exception.NoWriterForExtensionException;
 import org.openmarkov.core.io.format.annotation.NoReaderForFileException;
 import org.openmarkov.core.localize.StringDatabase;
@@ -28,6 +26,8 @@ import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.VariableType;
 import org.openmarkov.gui.commonComponents.JComboBoxFunctionRender;
+import org.openmarkov.gui.dialog.common.BottomPanelButtonDialog;
+import org.openmarkov.gui.dialog.common.DialogBase;
 import org.openmarkov.gui.dialog.io.*;
 import org.openmarkov.gui.dialog.io.DBReaderOMFileChooser;
 import org.openmarkov.gui.dialog.io.DBWriterOMFileChooser;
@@ -36,10 +36,16 @@ import org.openmarkov.gui.exception.NotEnoughtMemoryException;
 import org.openmarkov.gui.loader.element.OpenMarkovLogoIcon;
 import org.openmarkov.gui.window.MainGUI;
 import org.openmarkov.gui.window.edition.NetworkPanel;
+import org.openmarkov.java.function.PriorityComparator;
+import org.openmarkov.learning.algorithm.naivebayes.NaiveBayesAlgorithm;
+import org.openmarkov.learning.algorithm.nbderived.fanb.ForestAugmentedNBAlgorithm;
+import org.openmarkov.learning.algorithm.nbderived.kdb.KDBAlgorithm;
+import org.openmarkov.learning.algorithm.nbderived.snb.SelectiveNBAlgorithm;
+import org.openmarkov.learning.algorithm.nbderived.spnb.SuperParentNBAlgorithm;
+import org.openmarkov.learning.algorithm.nbderived.treeaugmentednb.TreeAugmentedNBAlgorithm;
 import org.openmarkov.learning.core.LearningManager;
 import org.openmarkov.learning.core.algorithm.LearningAlgorithm;
 import org.openmarkov.learning.core.algorithm.LearningAlgorithmManager;
-import org.openmarkov.learning.core.algorithm.LearningAlgorithmType;
 import org.openmarkov.learning.core.exception.EmptyModelNetException;
 import org.openmarkov.learning.core.exception.UnobservedVariablesException;
 import org.openmarkov.learning.core.preprocess.Discretization;
@@ -61,6 +67,7 @@ import java.io.IOException;
 import java.util.*;
 import java.util.List;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * GUI to the learning option
@@ -72,7 +79,7 @@ import java.util.stream.Collectors;
  * @version 1.1
  * @since OpenMarkov 1.0
  */
-public class LearningDialog extends JDialog {
+public class LearningDialog extends BottomPanelButtonDialog {
     
     private String databasePath = null;
     private String databaseName = null;
@@ -81,7 +88,7 @@ public class LearningDialog extends JDialog {
     private ProbNet modelNet;
     private AlgorithmParametersDialog optionsGUI;
     private Class<? extends LearningAlgorithm> selectedAlgorithm;
-    private String selectedClassVariable;
+    private Variable selectedClassVariable;
     
     private final StringDatabase stringDatabase = StringDatabase.getUniqueInstance();
     private final JCheckBox addLinkModelNet;
@@ -90,7 +97,7 @@ public class LearningDialog extends JDialog {
     private final JTextPane caseFileTextPane;
     private final JCheckBox deleteLinksModelNet;
     private final JComboBox<String> discretizeComboBox;
-    private final JComboBox<String> variableListCombobox;
+    private final JComboBox<Variable> variableListCombobox;
     private final JPanel discretizePanel;
     private final JRadioButton fromFileRadioButton;
     private final JCheckBox invertLinksModelNet;
@@ -105,7 +112,6 @@ public class LearningDialog extends JDialog {
     private final JCheckBox numIntervalsCheckBox;
     private final JPanel numIntervalsPanel;
     private final JSpinner numIntervalsSpinner;
-    private final JFileChooser savePreprocessFileChooser;
     private final JCheckBox selectDeselectCheckBox;
     private final JRadioButton selectedVariablesRadioButton;
     private final JPanel varSelectionPanel;
@@ -136,14 +142,13 @@ public class LearningDialog extends JDialog {
     private final JCheckBox startFromModelNetCheckBox;
     
     public LearningDialog(JFrame parent) {
-        super(parent, true);
+        super(parent);
         this.parent = parent;
         algorithmConfigurationManager = new AlgorithmConfigurationManager(parent);
         caseDbManager = new CaseDatabaseManager();
         
         databaseFileChooser = new DBReaderOMFileChooser(true); // COMMON_DB_READER_CHOOSER;
         modelNetFileChooser = new NetworkOMFileChooser(); // COMMON_NETWORK_FILE_CHOOSER;
-        savePreprocessFileChooser = new DBWriterOMFileChooser(false); // COMMON_DB_WRITER_CHOOSER;
         learningTypeButtonGroup = new ButtonGroup();
         generalTabbedPane = new JTabbedPane();
         generalPanel = new JPanel();
@@ -151,11 +156,11 @@ public class LearningDialog extends JDialog {
         JScrollPane jScrollPane2 = new JScrollPane();
         caseFileTextPane = new JTextPane();
         JButton loadCaseFileButton = new JButton();
-        JLabel jLabel1 = new JLabel();
         jPanel3 = new JPanel();
         // Variables declaration - do not modify//GEN-BEGIN:variables
         classVariableLabel = new JLabel();
         variableListCombobox = new JComboBox<>();
+        variableListCombobox.setRenderer(new JComboBoxFunctionRender<Variable>(Variable::getName));
         algorithmComboBox = new JComboBox<>();
         algorithmComboBox.setRenderer(new JComboBoxFunctionRender<Class<? extends LearningAlgorithm>>(algorithmClass -> LearningAlgorithmManager.info(algorithmClass)
                                                                                                                                                 .name()));
@@ -206,9 +211,7 @@ public class LearningDialog extends JDialog {
         selectedVariablesRadioButton = new JRadioButton();
         modelNetVariablesRadioButton = new JRadioButton();
         selectDeselectCheckBox = new JCheckBox();
-        JPanel jPanel5 = new JPanel();
         learnButton = new JButton();
-        JButton cancelButton = new JButton();
         JButton resetButton = new JButton();
         optionsTextArea.setEditable(false);
         
@@ -236,16 +239,12 @@ public class LearningDialog extends JDialog {
             }
         });
         
-        jLabel1.setText(stringDatabase.getString("Learning.CaseFile"));
-        
         org.jdesktop.layout.GroupLayout jPanel1Layout = new org.jdesktop.layout.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         
         jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
                                                       .add(jPanel1Layout.createSequentialGroup()
                                                                         .addContainerGap()
-                                                                        .add(jLabel1, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE,
-                                                                             org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                                                         .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
                                                                         .add(jScrollPane2, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 400,
                                                                              org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
@@ -256,7 +255,6 @@ public class LearningDialog extends JDialog {
         jPanel1Layout.setVerticalGroup(jPanel1Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
                                                     .add(jPanel1Layout.createSequentialGroup().addContainerGap()
                                                                       .add(jPanel1Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                                                                                        .add(jLabel1)
                                                                                         .add(jScrollPane2, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 22,
                                                                                              org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
                                                                                         .add(25, 25, 25)
@@ -373,7 +371,7 @@ public class LearningDialog extends JDialog {
                                                                                                                               .add(deleteLinksModelNet)
                                                                                                                               .add(invertLinksModelNet)
                                                                                                                               .add(addLinkModelNet))))
-                                                                        .addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
+                                                      ));
         jPanel4Layout.setVerticalGroup(jPanel4Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
                                                     .add(jPanel4Layout.createSequentialGroup()
                                                                       .add(useNodePositionsCheckBox)
@@ -384,8 +382,7 @@ public class LearningDialog extends JDialog {
                                                                       .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
                                                                       .add(deleteLinksModelNet)
                                                                       .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-                                                                      .add(invertLinksModelNet)
-                                                                      .addContainerGap(17, Short.MAX_VALUE)));
+                                                                      .add(invertLinksModelNet)));
         
         deleteLinksModelNet.getAccessibleContext().setAccessibleName("deleteCheckBox");
         
@@ -399,7 +396,7 @@ public class LearningDialog extends JDialog {
                                                                                         org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                                                                    .add(jPanel4, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE,
                                                                                         org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                                                           .addContainerGap()));
+                                   ));
         modelNetPanelLayout.setVerticalGroup(
                 modelNetPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
                                    .add(modelNetPanelLayout.createSequentialGroup().addContainerGap()
@@ -409,7 +406,7 @@ public class LearningDialog extends JDialog {
                                                            .addPreferredGap(org.jdesktop.layout.LayoutStyle.UNRELATED)
                                                            .add(jPanel4, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE,
                                                                 org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                                           .add(16, 16, 16)));
+                                   ));
         
         generalTabbedPane.addTab(stringDatabase.getString("Learning.ModelNet"), modelNetPanel);
         
@@ -713,59 +710,18 @@ public class LearningDialog extends JDialog {
             }
         });
         
+        JButton cancelButton = DialogBase.generateGenericCancelButton();
         cancelButton.setText(stringDatabase.getString("Learning.Cancel"));
-        cancelButton.setPreferredSize(new Dimension(99, 23));
         cancelButton.addActionListener(this::cancelButtonActionPerformed);
         
         resetButton.setText(stringDatabase.getString("Learning.InitialValues"));
         resetButton.addActionListener(this::resetButtonActionPerformed);
         
-        org.jdesktop.layout.GroupLayout jPanel5Layout = new org.jdesktop.layout.GroupLayout(jPanel5);
-        jPanel5.setLayout(jPanel5Layout);
-        jPanel5Layout.setHorizontalGroup(jPanel5Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                                                      .add(jPanel5Layout.createSequentialGroup()
-                                                                        .addContainerGap()
-                                                                        .add(learnButton)
-                                                                        .add(14, 14, 14)
-                                                                        .add(resetButton)
-                                                                        .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED, 12, Short.MAX_VALUE)
-                                                                        .add(cancelButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 90,
-                                                                             org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                                                                        .addContainerGap()));
-        jPanel5Layout.setVerticalGroup(jPanel5Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                                                    .add(org.jdesktop.layout.GroupLayout.TRAILING, jPanel5Layout.createSequentialGroup()
-                                                                                                                .addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                                                                                                .add(jPanel5Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE)
-                                                                                                                                  .add(learnButton)
-                                                                                                                                  .add(cancelButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE,
-                                                                                                                                       org.jdesktop.layout.GroupLayout.DEFAULT_SIZE,
-                                                                                                                                       org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                                                                                                                                  .add(resetButton)
-                                                                                                                )
-                                                                                                                .addContainerGap()));
+        addButtonToButtonsPanel(learnButton);
+        addButtonToButtonsPanel(resetButton);
+        setCancelButton(cancelButton);
+        getComponentsPanel().add(generalTabbedPane);
         
-        org.jdesktop.layout.GroupLayout layout = new org.jdesktop.layout.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                                        .add(layout.createSequentialGroup().addContainerGap()
-                                                   .add(generalTabbedPane, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, 600, Short.MAX_VALUE))
-                                        .add(layout.createSequentialGroup()
-                                                   .add(170, 170, 170)
-                                                   .add(jPanel5, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE,
-                                                        org.jdesktop.layout.GroupLayout.DEFAULT_SIZE,
-                                                        org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                                                   .add(0, 0, Short.MAX_VALUE)));
-        layout.setVerticalGroup(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                                      .add(layout.createSequentialGroup()
-                                                 .add(generalTabbedPane, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 400,
-                                                      org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                                                 .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-                                                 .add(jPanel5, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE,
-                                                      org.jdesktop.layout.GroupLayout.DEFAULT_SIZE,
-                                                      org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                                                 .addContainerGap()));
-        
-        pack();
         
         setIconImage(OpenMarkovLogoIcon.getUniqueInstance().getOpenMarkovLogoIconImage16());
         varSelectionPanel.setLayout(new GridLayout(0, 1, 0, 20));
@@ -787,19 +743,9 @@ public class LearningDialog extends JDialog {
                                                      getCurrentNetworkPanel() != null);
         modelNetVariablesRadioButton.setEnabled(modelNet != null);
         resetCaseDatabaseFile();
-        /*
-        if (databasePath != null) {
-            try {
-                caseFileTextPane.setText(databaseName);
-                loadCaseFile(databasePath);
-            } catch (IOException | EmptyDatabaseException | ParsingSourceException | NoWriterForExtensionException |
-                     RuntimeException e) {
-                //Ignored on purpose.
-                //If you were to throw this exception, then the Learning tool wouldn't be able to load at all if
-                //a previous corrupted database was open.
-            }
-        }
-        */
+        pack();
+        setLocationRelativeTo(parent);
+
     }
     
     
@@ -916,7 +862,7 @@ public class LearningDialog extends JDialog {
                                                .add(jPanel3Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
                                                                  .add(jPanel3Layout.createSequentialGroup()
                                                                                    .add(classVariableLabel)
-                                                                                   .add(40, 40, 40)
+                                                                                   .add(10, 10, 10)
                                                                                    .add(variableListCombobox, GroupLayout.PREFERRED_SIZE, 200, GroupLayout.PREFERRED_SIZE)
                                                                                    .add(0, 0, Short.MAX_VALUE))))
         );
@@ -1435,14 +1381,25 @@ public class LearningDialog extends JDialog {
     }
     
     private void setDefaultAlgorithmConfiguration(boolean discriminative) {
-        
         variableListCombobox.setEnabled(discriminative);
         variableListCombobox.setVisible(discriminative);
         classVariableLabel.setVisible(discriminative);
         algorithmComboBox.removeAllItems();
-        (discriminative ? LearningManager.getDiscriminativeAlgorithms() : LearningManager.getGenerativeAlgorithms())
-                .forEach(algorithmComboBox::addItem);
-
+        Stream<Class<? extends LearningAlgorithm>> algorithms;
+        if (discriminative) {
+            algorithms = LearningManager.getDiscriminativeAlgorithms()
+                                        .sorted(new PriorityComparator<>(
+                                                NaiveBayesAlgorithm.class,
+                                                SelectiveNBAlgorithm.class,
+                                                KDBAlgorithm.class,
+                                                TreeAugmentedNBAlgorithm.class,
+                                                ForestAugmentedNBAlgorithm.class,
+                                                SuperParentNBAlgorithm.class
+                                        ));
+        } else {
+            algorithms = LearningManager.getGenerativeAlgorithms();
+        }
+        algorithms.forEach(algorithmComboBox::addItem);
         variableListCombobox.setModel(new DefaultComboBoxModel(getSelectedVariables().toArray()));
         if (!discriminative) {
             variableListCombobox.setSelectedItem(null);
@@ -1558,12 +1515,12 @@ public class LearningDialog extends JDialog {
     
     private void placeNodesInCircle(ProbNet probNet) {
         List<Node> nodes = new ArrayList<>();
-        if (selectedClassVariable != null && !selectedClassVariable.isEmpty()) {
+        if (selectedClassVariable != null) {
             nodes.add(probNet.getNode(selectedClassVariable));
         }
         nodes.addAll(probNet.getNodes()
                             .stream()
-                            .filter(node -> node.getName() != selectedClassVariable)
+                            .filter(node -> node.getVariable() != selectedClassVariable)
                             .toList());
         
         double radius = 250 + nodes.size() * 2;
@@ -1582,12 +1539,8 @@ public class LearningDialog extends JDialog {
     
     
     private void setClassVariable(LearningAlgorithm learningAlgorithm) {
-        selectedClassVariable = variableListCombobox.getSelectedItem()
-                                                    .toString() != null && !variableListCombobox.getSelectedItem()
-                                                                                                .toString()
-                                                                                                .isEmpty() ?
-                variableListCombobox.getSelectedItem().toString() : "";
-        learningAlgorithm.setClassVariableName(selectedClassVariable);
+        selectedClassVariable = (Variable) variableListCombobox.getSelectedItem();
+        learningAlgorithm.setClassVariableName(selectedClassVariable == null ? "" : selectedClassVariable.getName());
     }
     
 }
