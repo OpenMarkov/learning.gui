@@ -42,7 +42,6 @@ import org.openmarkov.learning.core.util.ModelNetUse;
 import org.openmarkov.learning.exception.FormatNotSupportedException;
 import org.openmarkov.learning.exception.LearningException;
 import org.openmarkov.learning.gui.interactive.InteractiveLearningDialog;
-import org.xml.sax.SAXException;
 
 import javax.swing.*;
 import javax.swing.event.ChangeEvent;
@@ -150,7 +149,7 @@ public class LearningDialog extends JDialog {
         modelNetTabPanel.loadModelNetButton.addActionListener(evt -> {
             try {
                 loadModelNetButtonActionPerformed(evt);
-            } catch (ParserException | IOException | SAXException | NoReaderForFileException |
+            } catch (ParserException | IOException | NoReaderForFileException |
                      CorruptNetworkFile e) {
                 throw new UnrecoverableException(e);
             }
@@ -700,7 +699,7 @@ public class LearningDialog extends JDialog {
         selectDeselectCheckBox.setEnabled(false);
     }
 
-    private void loadModelNetButtonActionPerformed(ActionEvent evt) throws ParserException, IOException, SAXException, NoReaderForFileException, CorruptNetworkFile {
+    private void loadModelNetButtonActionPerformed(ActionEvent evt) throws ParserException, IOException, NoReaderForFileException, CorruptNetworkFile {
         //GEN-FIRST:event_loadModelNetButtonActionPerformed
         if (!modelNetTabPanel.fromFileRadioButton.isSelected()) {
             return;
