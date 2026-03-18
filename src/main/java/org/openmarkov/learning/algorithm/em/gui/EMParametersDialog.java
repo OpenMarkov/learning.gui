@@ -105,7 +105,7 @@ public class EMParametersDialog extends AlgorithmParametersDialog {
         pack();
     }
 
-    private void acceptButtonActionPerformed(java.awt.event.ActionEvent evt) throws InvalidArgumentException {
+    private void acceptButtonActionPerformed(java.awt.event.ActionEvent evt) {
         applyAlpha();
         this.setVisible(false);
     }

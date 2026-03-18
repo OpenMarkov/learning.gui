@@ -147,7 +147,7 @@ public class HillClimbingParametersDialog
     }// </editor-fold>//GEN-END:initComponents
     
     private void acceptButtonActionPerformed(
-            java.awt.event.ActionEvent evt) throws InvalidArgumentException {
+            java.awt.event.ActionEvent evt) {
         applyAlpha();
         metric = (String) metricComboBox.getSelectedItem();
         this.setVisible(false);

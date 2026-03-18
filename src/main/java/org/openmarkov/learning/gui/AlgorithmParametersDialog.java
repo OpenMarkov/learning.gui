@@ -67,7 +67,7 @@ public abstract class AlgorithmParametersDialog extends javax.swing.JDialog {
 	 * value in {@code alphaParameter}. Throws {@link InvalidArgumentException}
 	 * if the text cannot be parsed as a number in [0, 1].
 	 */
-	protected void applyAlpha() throws InvalidArgumentException {
+	protected void applyAlpha() {
 		@Nullable Double alpha;
 		try {
 			alpha = Double.parseDouble(alphaText.getText());

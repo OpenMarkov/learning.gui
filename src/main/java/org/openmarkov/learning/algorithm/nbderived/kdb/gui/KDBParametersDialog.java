@@ -130,7 +130,7 @@ public class KDBParametersDialog extends AlgorithmParametersDialog {
         pack();
     }
     
-    private void acceptButtonActionPerformed(ActionEvent evt) throws InvalidArgumentException {
+    private void acceptButtonActionPerformed(ActionEvent evt) {
         applyAlpha();
         Double k;
         try {

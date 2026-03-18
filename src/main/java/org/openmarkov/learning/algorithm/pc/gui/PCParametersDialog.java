@@ -171,7 +171,7 @@ import java.util.ArrayList;
     }// </editor-fold>//GEN-END:initComponents
     
     private void acceptButtonActionPerformed(
-            java.awt.event.ActionEvent evt) throws InvalidArgumentException {
+            java.awt.event.ActionEvent evt) {
         applyAlpha();
         Double degreeAcc;
         try {

@@ -167,7 +167,7 @@ public class SuperParentNaiveBayesParametersDialog extends AlgorithmParametersDi
     }
     
     
-    private void acceptButtonActionPerformed(ActionEvent evt) throws InvalidArgumentException {
+    private void acceptButtonActionPerformed(ActionEvent evt) {
         applyAlpha();
         this.setVisible(false);
     }
