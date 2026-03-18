@@ -28,7 +28,7 @@ import org.openmarkov.gui.dialog.io.*;
 import org.openmarkov.gui.dialog.io.DBReaderOMFileChooser;
 import org.openmarkov.gui.dialog.io.DBWriterOMFileChooser;
 import org.openmarkov.gui.exception.CorruptNetworkFile;
-import org.openmarkov.gui.exception.NotEnoughtMemoryException;
+import org.openmarkov.gui.exception.NotEnoughMemoryException;
 import org.openmarkov.gui.loader.element.OpenMarkovLogoIcon;
 import org.openmarkov.gui.window.MainGUI;
 import org.openmarkov.gui.window.edition.NetworkPanel;
@@ -498,7 +498,7 @@ public class LearningDialog extends JDialog {
             } catch (LearningException.NoDatabasePresent | LearningException.NoChosenVariables |
                      IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther |
                      NonProjectablePotentialException | NotEvaluableNetworkException.NotApplicableNetwork |
-                     NotEvaluableNetworkException.UnsatisfiedContraints | ConstraintViolatedException e) {
+                     NotEvaluableNetworkException.UnsatisfiedConstraints | ConstraintViolatedException e) {
                 throw new UnrecoverableException(e);
             }
         });
@@ -792,7 +792,7 @@ public class LearningDialog extends JDialog {
     }//GEN-LAST:event_cancelButtonActionPerformed
 
     private void learnButtonActionPerformed(
-            ActionEvent evt) throws LearningException.NoDatabasePresent, LearningException.NoChosenVariables, IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, NotEvaluableNetworkException.UnsatisfiedContraints, ConstraintViolatedException {// GEN-FIRST:event_learnButtonActionPerformed
+            ActionEvent evt) throws LearningException.NoDatabasePresent, LearningException.NoChosenVariables, IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, NotEvaluableNetworkException.UnsatisfiedConstraints, ConstraintViolatedException {// GEN-FIRST:event_learnButtonActionPerformed
         if ((databasePath == null) || (databasePath.isEmpty())) {
             throw new LearningException.NoDatabasePresent();
         }
@@ -859,9 +859,9 @@ public class LearningDialog extends JDialog {
             probNet.getPNESupport().addListener(networkPanel);
             this.setVisible(false);
         } catch (OutOfMemoryError e1) {
-            throw new UnreacheableException(new NotEnoughtMemoryException(e1));
+            throw new UnreachableException(new NotEnoughMemoryException(e1));
         } catch (CannotNormalizePotentialException | UnobservedVariablesException | EmptyModelNetException e) {
-            throw new UnreacheableException(e);
+            throw new UnreachableException(e);
         }
     }// GEN-LAST:event_learnButtonActionPerformed
 

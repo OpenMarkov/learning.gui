@@ -2,7 +2,7 @@ package org.openmarkov.learning.algorithm.nbderived.fanb.gui;
 
 import org.apache.poi.util.StringUtil;
 import org.openmarkov.core.exception.InvalidArgumentException;
-import org.openmarkov.core.exception.UnreacheableException;
+import org.openmarkov.core.exception.UnreachableException;
 import org.openmarkov.core.exception.UnrecoverableException;
 import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.model.network.ProbNet;
@@ -59,7 +59,7 @@ public class ForestAugmentedNBParametersDialog extends AlgorithmParametersDialog
                                   .next()
                                   .newInstance();
         } catch (InstantiationException | IllegalAccessException | IllegalArgumentException | InvocationTargetException e) {
-            throw new UnreacheableException(e);
+            throw new UnreachableException(e);
         }
     }
 

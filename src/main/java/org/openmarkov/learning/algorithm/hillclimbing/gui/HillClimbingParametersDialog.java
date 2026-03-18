@@ -8,7 +8,7 @@
 package org.openmarkov.learning.algorithm.hillclimbing.gui;
 
 import org.openmarkov.core.exception.InvalidArgumentException;
-import org.openmarkov.core.exception.UnreacheableException;
+import org.openmarkov.core.exception.UnreachableException;
 import org.openmarkov.core.exception.UnrecoverableException;
 import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.model.network.ProbNet;
@@ -175,7 +175,7 @@ public class HillClimbingParametersDialog
             }
             return new HillClimbingAlgorithm(probNet, database, Double.parseDouble(alphaParameter), metricInstance);
         } catch (InstantiationException | IllegalAccessException | InvocationTargetException e) {
-            throw new UnreacheableException(e);
+            throw new UnreachableException(e);
         }
     }
     
@@ -195,7 +195,7 @@ public class HillClimbingParametersDialog
             options.add(metricInstance);
             return options;
         } catch (InstantiationException | IllegalAccessException | InvocationTargetException e) {
-            throw new UnreacheableException(e);
+            throw new UnreachableException(e);
         }
     }
 }

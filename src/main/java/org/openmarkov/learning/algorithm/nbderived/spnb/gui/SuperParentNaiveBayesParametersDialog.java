@@ -2,7 +2,7 @@ package org.openmarkov.learning.algorithm.nbderived.spnb.gui;
 
 import org.apache.poi.util.StringUtil;
 import org.openmarkov.core.exception.InvalidArgumentException;
-import org.openmarkov.core.exception.UnreacheableException;
+import org.openmarkov.core.exception.UnreachableException;
 import org.openmarkov.core.exception.UnrecoverableException;
 import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.model.network.ProbNet;
@@ -65,7 +65,7 @@ public class SuperParentNaiveBayesParametersDialog extends AlgorithmParametersDi
                                               sameSPCheckbox.isSelected());
         } catch (InstantiationException | IllegalAccessException | IllegalArgumentException |
                  InvocationTargetException e) {
-            throw new UnreacheableException(e);
+            throw new UnreachableException(e);
         }
     }
     @Override
@@ -82,7 +82,7 @@ public class SuperParentNaiveBayesParametersDialog extends AlgorithmParametersDi
             return options;
         } catch (InstantiationException | IllegalAccessException | IllegalArgumentException |
                  InvocationTargetException e) {
-            throw new UnreacheableException(e);
+            throw new UnreachableException(e);
         }
     }
 

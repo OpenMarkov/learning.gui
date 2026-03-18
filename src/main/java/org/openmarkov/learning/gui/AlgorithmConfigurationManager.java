@@ -8,7 +8,7 @@
 package org.openmarkov.learning.gui;
 
 import org.jetbrains.annotations.NotNull;
-import org.openmarkov.core.exception.UnreacheableException;
+import org.openmarkov.core.exception.UnreachableException;
 import org.openmarkov.learning.core.algorithm.LearningAlgorithm;
 import org.openmarkov.plugin.PluginSearch;
 
@@ -50,7 +50,7 @@ public class AlgorithmConfigurationManager {
                                            .newInstance(parent, true);
         } catch (IllegalAccessException | NoSuchMethodException | InstantiationException |
                  InvocationTargetException e) {
-            throw new UnreacheableException(e);
+            throw new UnreachableException(e);
         }
     }
     

@@ -131,7 +131,7 @@ import java.util.List;
             } catch (DoEditException | CannotNormalizePotentialException |
                      IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther | NonProjectablePotentialException |
                      NotEvaluableNetworkException.NotApplicableNetwork |
-                     NotEvaluableNetworkException.UnsatisfiedContraints e) {
+                     NotEvaluableNetworkException.UnsatisfiedConstraints e) {
                 throw new UnrecoverableException(e);
             }
         });
@@ -196,7 +196,7 @@ import java.util.List;
                 btnRunActionPerformed(evt);
             } catch (CannotNormalizePotentialException | IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther |
                      NonProjectablePotentialException | NotEvaluableNetworkException.NotApplicableNetwork |
-                     NotEvaluableNetworkException.UnsatisfiedContraints | ConstraintViolatedException e) {
+                     NotEvaluableNetworkException.UnsatisfiedConstraints | ConstraintViolatedException e) {
                 throw new UnrecoverableException(e);
             }
         });
@@ -264,7 +264,7 @@ import java.util.List;
         pack();
     }// </editor-fold>//GEN-END:initComponents
     
-    private void btnEditActionPerformed(ActionEvent evt) throws DoEditException, CannotNormalizePotentialException, IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, NotEvaluableNetworkException.UnsatisfiedContraints {
+    private void btnEditActionPerformed(ActionEvent evt) throws DoEditException, CannotNormalizePotentialException, IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, NotEvaluableNetworkException.UnsatisfiedConstraints {
         applySelected(); // applySelected() already calls updateUI() internally
     }
     
@@ -323,7 +323,7 @@ import java.util.List;
         updateUI();
     }//GEN-LAST:event_btnShowBlockedActionPerformed
     
-    private void btnRunActionPerformed(ActionEvent evt) throws CannotNormalizePotentialException, IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, NotEvaluableNetworkException.UnsatisfiedContraints, ConstraintViolatedException {//GEN-FIRST:event_btnRunActionPerformed
+    private void btnRunActionPerformed(ActionEvent evt) throws CannotNormalizePotentialException, IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, NotEvaluableNetworkException.UnsatisfiedConstraints, ConstraintViolatedException {//GEN-FIRST:event_btnRunActionPerformed
         if (!learningFinished) {
             learningManager.learn();
             this.setVisible(false);
@@ -341,7 +341,7 @@ import java.util.List;
     }//GEN-LAST:event_btnNextPhaseActionPerformed
     
     @Override
-    public void editionPerformed(EditionEvent editionEvent) throws DoEditException, CannotNormalizePotentialException, IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, NotEvaluableNetworkException.UnsatisfiedContraints {
+    public void editionPerformed(EditionEvent editionEvent) throws DoEditException, CannotNormalizePotentialException, IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, NotEvaluableNetworkException.UnsatisfiedConstraints {
         applySelected();
     }
     // End of variables declaration//GEN-END:variables
@@ -351,7 +351,7 @@ import java.util.List;
         updateUI();
     }
     
-    private void applySelected() throws DoEditException, CannotNormalizePotentialException, IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, NotEvaluableNetworkException.UnsatisfiedContraints {
+    private void applySelected() throws DoEditException, CannotNormalizePotentialException, IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, NotEvaluableNetworkException.UnsatisfiedConstraints {
         if (editionsTable.getSelectedEdit() != null) {
             dontUpdateUIOnThisEdit = editionsTable.getSelectedEdit();
             learningManager.applyEdit(editionsTable.getSelectedEdit());
@@ -393,7 +393,7 @@ import java.util.List;
             try {
                 learningManager.getLearnedNet().setNetworkType(BayesianNetworkType.getUniqueInstance());
             } catch (ConstraintViolatedException e) {
-                throw new UnreacheableException(e);
+                throw new UnreachableException(e);
             }
             learningFinished = true;
         }
