@@ -1,10 +1,11 @@
 package org.openmarkov.learning.exception;
 
+import org.openmarkov.core.exception.OpenMarkovException;
 import org.openmarkov.core.exception.IBundledOpenMarkovException;
 
 import java.util.List;
 
-public class FormatNotSupportedException extends Exception implements IBundledOpenMarkovException {
+public class FormatNotSupportedException extends OpenMarkovException {
     
     public FormatNotSupportedException(String extension, List<String> allowedNetFormats) {
         this.extension = extension;
