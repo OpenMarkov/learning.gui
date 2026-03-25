@@ -8,6 +8,7 @@
 package org.openmarkov.learning.gui;
 
 import org.openmarkov.core.localize.StringDatabase;
+import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.gui.commonComponents.JComboBoxFunctionRender;
 import org.openmarkov.learning.core.algorithm.LearningAlgorithm;
 import org.openmarkov.learning.core.algorithm.LearningAlgorithmManager;
@@ -24,7 +25,7 @@ class GeneralTabPanel extends JPanel {
 
     JTextPane caseFileTextPane;
     JLabel classVariableLabel;
-    JComboBox<String> variableListCombobox;
+    JComboBox<Variable> variableListCombobox;
     JComboBox<Class<? extends LearningAlgorithm>> algorithmComboBox;
     ButtonGroup algorithmTypeGroup;
     JRadioButton generativeAlgorithmType;
@@ -85,6 +86,7 @@ class GeneralTabPanel extends JPanel {
         jPanel3 = new JPanel();
         classVariableLabel = new JLabel();
         variableListCombobox = new JComboBox<>();
+        variableListCombobox.setRenderer(new JComboBoxFunctionRender<>(Variable::getName));
         algorithmComboBox = new JComboBox<>();
         algorithmComboBox.setRenderer(new JComboBoxFunctionRender<Class<? extends LearningAlgorithm>>(
                 algorithmClass -> LearningAlgorithmManager.info(algorithmClass).name()));

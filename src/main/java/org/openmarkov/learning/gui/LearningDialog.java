@@ -805,9 +805,9 @@ public class LearningDialog extends JDialog {
                                           modelNetTabPanel.startFromModelNetCheckBox.isSelected(), modelNetTabPanel.addLinkModelNet.isSelected(),
                                           modelNetTabPanel.deleteLinksModelNet.isSelected(), modelNetTabPanel.invertLinksModelNet.isSelected());
         }
-        Object selectedItem = generalTabPanel.variableListCombobox.getSelectedItem();
-        String classVariable = (selectedItem != null && !selectedItem.toString().isEmpty())
-                ? selectedItem.toString() : "";
+        Variable selectedItem = (Variable) generalTabPanel.variableListCombobox.getSelectedItem();
+        String classVariable = (selectedItem != null && !selectedItem.getName().isEmpty())
+                ? selectedItem.getName() : "";
         @SuppressWarnings("unchecked")
         Class<? extends LearningAlgorithm> algorithm =
                 (Class<? extends LearningAlgorithm>) generalTabPanel.algorithmComboBox.getSelectedItem();
