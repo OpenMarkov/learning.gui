@@ -235,6 +235,7 @@ import java.util.ArrayList;
         options.add(Double.parseDouble(alphaParameter));
         options.add(buildSelectedTester());
         options.add(Double.parseDouble(significanceLevel));
+        options.add(useANM ? new ANMCausalDirectionTester() : null);
         return options;
     }
 

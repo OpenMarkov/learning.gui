@@ -856,7 +856,6 @@ public class LearningDialog extends JDialog {
                                                                   .createNewFrame(probNet);
             networkPanel.setModified(false);
             networkPanel.getMainPanel().getMainPanelMenuAssistant().updateOptionsNetworkModified(false, false);
-            probNet.getPNESupport().addListener(networkPanel);
             this.setVisible(false);
         } catch (OutOfMemoryError e1) {
             throw new UnreachableException(new NotEnoughMemoryException(e1));
