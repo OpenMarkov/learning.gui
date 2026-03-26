@@ -849,11 +849,12 @@ public class LearningDialog extends JDialog {
                 }
             }
             ProbNet probNet = learningManager.getLearnedNet();
-            probNet.setName(databasePath.substring(databasePath.lastIndexOf('\\') + 1, databasePath.lastIndexOf('.'))
-                                    + stringDatabase.getString("Learning.NetSuffix"));
+            int dotIndex = databaseName.lastIndexOf('.');
+            String baseName = dotIndex >= 0 ? databaseName.substring(0, dotIndex) : databaseName;
+            probNet.setName(baseName + stringDatabase.getString("Learning.NetSuffix"));
             NetworkPanel networkPanel = MainGUI.INSTANCE.mainPanel.getMainPanelListenerAssistant()
                                                                   .createNewFrame(probNet);
-            networkPanel.setModified(true);
+            networkPanel.setModified(false);
             networkPanel.getMainPanel().getMainPanelMenuAssistant().updateOptionsNetworkModified(false, false);
             probNet.getPNESupport().addListener(networkPanel);
             this.setVisible(false);

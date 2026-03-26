@@ -19,7 +19,9 @@ import org.openmarkov.core.exception.UnrecoverableException;
 import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.learning.algorithm.pc.PCAlgorithm;
+import org.openmarkov.learning.algorithm.pc.independencetester.ANMCausalDirectionTester;
 import org.openmarkov.learning.algorithm.pc.independencetester.AdaptativeTester;
+import org.openmarkov.learning.algorithm.pc.independencetester.CausalDirectionTester;
 import org.openmarkov.learning.algorithm.pc.independencetester.CrossEntropyIndependenceTester;
 import org.openmarkov.learning.algorithm.pc.independencetester.G2IndependenceTester;
 import org.openmarkov.learning.algorithm.pc.independencetester.IndependenceTester;
@@ -44,6 +46,7 @@ import java.util.ArrayList;
     public static final String[] independenceTesters = {"Adaptive", "G2", "Cross entropy"};
     private String independenceTester = independenceTesters[0];
     private String significanceLevel = "0.05";
+    private boolean useANM = true;
     // Variables declaration
     private javax.swing.JButton AcceptButton;
     private javax.swing.JLabel testerLabel;
@@ -52,6 +55,7 @@ import java.util.ArrayList;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JComboBox<String> independenceTesterComboBox;
+    private javax.swing.JCheckBox useANMCheckBox;
     
     /**
      * Creates new form PCOptionsGUI
@@ -101,6 +105,9 @@ import java.util.ArrayList;
         jLabel8.setText(stringDatabase.getString("Learning.PC.SignificanceLevel") + ":");
         jLabel8.setToolTipText(stringDatabase.getString("Learning.PC.SignificanceLevel.Tooltip"));
         significanceLevelText.setText(significanceLevel);
+        useANMCheckBox = new javax.swing.JCheckBox("Use ANM causal direction test (phase 3)");
+        useANMCheckBox.setSelected(true);
+        useANMCheckBox.setToolTipText("Orient remaining undirected links using the Additive Noise Model instead of an arbitrary acyclic order");
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -159,16 +166,21 @@ import java.util.ArrayList;
                                                                            .addContainerGap()));
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(
-                layout.createSequentialGroup().addContainerGap()
-                      .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE,
-                                    javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                      .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
+        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(layout.createSequentialGroup().addContainerGap()
+                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE,
+                                javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGroup(layout.createSequentialGroup().addContainerGap()
+                        .addComponent(useANMCheckBox)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
         layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(
                 layout.createSequentialGroup().addContainerGap()
-                      .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE,
-                                    javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                      .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
+                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE,
+                                javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(useANMCheckBox)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));
         pack();
     }// </editor-fold>//GEN-END:initComponents
     
@@ -186,13 +198,15 @@ import java.util.ArrayList;
         }
         independenceTester = independenceTesterComboBox.getSelectedItem().toString();
         significanceLevel = significanceLevelText.getText();
+        useANM = useANMCheckBox.isSelected();
         this.setVisible(false);
     }
     
     @Override public String getDescription() {
         return stringDatabase.getString("Learning.PC.IndependenceTest.Short") + ": " + independenceTesterComboBox
                 .getSelectedItem() + "\r\n" + stringDatabase.getString("Learning.PC.SignificanceLevel") + ": "
-                + significanceLevel + "\r\n" + stringDatabase.getString("Learning.Alpha") + ": " + alphaParameter;
+                + significanceLevel + "\r\n" + stringDatabase.getString("Learning.Alpha") + ": " + alphaParameter
+                + "\r\nANM causal direction: " + useANM;
     }
     
     public String getIndependenceTester() {
@@ -210,8 +224,9 @@ import java.util.ArrayList;
     // End of variables declaration//GEN-END:variables
     
     @Override public LearningAlgorithm getInstance(ProbNet probNet, CaseDatabase database) {
+        CausalDirectionTester directionTester = useANM ? new ANMCausalDirectionTester() : null;
         return new PCAlgorithm(probNet, database, Double.parseDouble(alphaParameter),
-                               buildSelectedTester(), Double.parseDouble(significanceLevel));
+                               buildSelectedTester(), Double.parseDouble(significanceLevel), directionTester);
     }
 
     @Override
