@@ -19,6 +19,7 @@ import org.openmarkov.core.exception.UnrecoverableException;
 import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.learning.algorithm.pc.PCAlgorithm;
+import org.openmarkov.learning.algorithm.pc.independencetester.AdaptativeTester;
 import org.openmarkov.learning.algorithm.pc.independencetester.CrossEntropyIndependenceTester;
 import org.openmarkov.learning.algorithm.pc.independencetester.G2IndependenceTester;
 import org.openmarkov.learning.algorithm.pc.independencetester.IndependenceTester;
@@ -40,7 +41,7 @@ import java.util.ArrayList;
     /**
      * Implemented independence tester.
      */
-    public static final String[] independenceTesters = {"G2", "Cross entropy"};
+    public static final String[] independenceTesters = {"Adaptive", "G2", "Cross entropy"};
     private String independenceTester = independenceTesters[0];
     private String significanceLevel = "0.05";
     // Variables declaration
@@ -83,8 +84,9 @@ import java.util.ArrayList;
         testerLabel.setText(stringDatabase.getString("Learning.PC.IndependenceTest"));
         // independenceTesterComboBox.setModel(new
         // javax.swing.DefaultComboBoxModel(LearningManager.independenceTesters));
-        independenceTesterComboBox.addItem(stringDatabase.getString("Learning.PC.G2"));
-        independenceTesterComboBox.addItem(stringDatabase.getString("Learning.PC.CrossEntropy"));
+        for (String tester : independenceTesters) {
+            independenceTesterComboBox.addItem(tester);
+        }
         alphaText.setText("0.5");
         jLabel7.setText(stringDatabase.getString("Learning.Alpha") + ":");
         jLabel7.setToolTipText(stringDatabase.getString("Learning.Alpha.Tooltip"));
@@ -222,9 +224,10 @@ import java.util.ArrayList;
     }
 
     private IndependenceTester buildSelectedTester() {
-        if (independenceTesterComboBox.getSelectedIndex() == 0) {
-            return new G2IndependenceTester();
-        }
-        return new CrossEntropyIndependenceTester();
+        return switch (independenceTesterComboBox.getSelectedIndex()) {
+            case 1 -> new G2IndependenceTester();
+            case 2 -> new CrossEntropyIndependenceTester();
+            default -> new AdaptativeTester();
+        };
     }
 }

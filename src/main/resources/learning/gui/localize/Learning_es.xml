@@ -41,6 +41,7 @@
             </IndependenceTest>
             <IncorrectParameter
                     value="Ha de introducir un valor numérico entre 0 y 1 para el parámetro alfa y el nivel de confianza."/>
+            <Adaptive value="Adaptativo"/>
             <G2 value="G² (suavizado de Laplace)"/>
             <CrossEntropy value="Entropía cruzada"/>
             <IndependenceTest value="Test de independencia"/>
