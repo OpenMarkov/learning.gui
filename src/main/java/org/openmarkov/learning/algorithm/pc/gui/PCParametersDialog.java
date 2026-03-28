@@ -43,7 +43,8 @@ import java.util.ArrayList;
     /**
      * Implemented independence tester.
      */
-    public static final String[] independenceTesters = {"Adaptive", "G2", "Cross entropy"};
+    /** Localization key suffixes for each tester, in display order (first = default). */
+    public static final String[] independenceTesters = {"CrossEntropy", "G2", "Adaptive"};
     private String independenceTester = independenceTesters[0];
     private String significanceLevel = "0.05";
     private boolean useANM = true;
@@ -88,8 +89,8 @@ import java.util.ArrayList;
         testerLabel.setText(stringDatabase.getString("Learning.PC.IndependenceTest"));
         // independenceTesterComboBox.setModel(new
         // javax.swing.DefaultComboBoxModel(LearningManager.independenceTesters));
-        for (String tester : independenceTesters) {
-            independenceTesterComboBox.addItem(tester);
+        for (String testerKey : independenceTesters) {
+            independenceTesterComboBox.addItem(stringDatabase.getString("Learning.PC." + testerKey));
         }
         alphaText.setText("0.5");
         jLabel7.setText(stringDatabase.getString("Learning.Alpha") + ":");
@@ -242,8 +243,8 @@ import java.util.ArrayList;
     private IndependenceTester buildSelectedTester() {
         return switch (independenceTesterComboBox.getSelectedIndex()) {
             case 1 -> new G2IndependenceTester();
-            case 2 -> new CrossEntropyIndependenceTester();
-            default -> new AdaptativeTester();
+            case 2 -> new AdaptativeTester();
+            default -> new CrossEntropyIndependenceTester();
         };
     }
 }
