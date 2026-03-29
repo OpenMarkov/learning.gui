@@ -23,6 +23,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 
+/**
+ * Dialog showing the options and parameters of the Selective Naive Bayes algorithm.
+ */
 @SuppressWarnings("serial")
 @AlgorithmConfiguration(algorithm = SelectiveNBAlgorithm.class)
 public class SelectiveNBParametersDialog extends AlgorithmParametersDialog {

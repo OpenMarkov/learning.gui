@@ -37,6 +37,9 @@ import java.util.Collections;
 import java.util.List;
 
 /**
+ * Table component that displays candidate learning edits ranked by their score.
+ * Supports sorting by column and notifies listeners when an edit row is selected.
+ *
  * @author Inigo
  */
 @SuppressWarnings("serial")

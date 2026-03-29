@@ -23,6 +23,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 
+/**
+ * Dialog showing the options and parameters of the Tree Augmented Naive Bayes (TAN) algorithm.
+ */
 @SuppressWarnings("serial")
 @AlgorithmConfiguration(algorithm = TreeAugmentedNBAlgorithm.class)
 public class TreeAugmentedNBParametersDialog extends AlgorithmParametersDialog {

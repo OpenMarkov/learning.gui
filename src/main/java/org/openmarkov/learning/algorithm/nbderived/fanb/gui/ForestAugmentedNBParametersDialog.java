@@ -22,6 +22,9 @@ import java.util.Arrays;
 import static org.openmarkov.learning.algorithm.nbderived.common.util.CommonUtils.LINE_SEPARATOR;
 import static org.openmarkov.learning.algorithm.nbderived.common.util.CommonUtils.getStringFromCamelCaseExpression;
 
+/**
+ * Dialog showing the options and parameters of the Forest Augmented Naive Bayes algorithm.
+ */
 @SuppressWarnings("serial")
 @AlgorithmConfiguration(algorithm = ForestAugmentedNBAlgorithm.class)
 public class ForestAugmentedNBParametersDialog extends AlgorithmParametersDialog {

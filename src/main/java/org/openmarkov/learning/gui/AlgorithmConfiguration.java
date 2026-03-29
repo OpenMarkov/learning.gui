@@ -14,6 +14,10 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
+/**
+ * Marks an {@link AlgorithmParametersDialog} subclass as the configuration dialog for a
+ * specific learning algorithm. Used by {@link AlgorithmConfigurationManager} for discovery.
+ */
 @Retention(RetentionPolicy.RUNTIME) @Target(ElementType.TYPE) public @interface AlgorithmConfiguration {
 	Class<? extends LearningAlgorithm> algorithm();
 }

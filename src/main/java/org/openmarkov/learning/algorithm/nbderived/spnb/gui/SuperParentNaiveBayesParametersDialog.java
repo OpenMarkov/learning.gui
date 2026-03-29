@@ -23,6 +23,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 
+/**
+ * Dialog showing the options and parameters of the Super Parent Naive Bayes algorithm.
+ */
 @SuppressWarnings("serial")
 @AlgorithmConfiguration(algorithm = SuperParentNBAlgorithm.class)
 public class SuperParentNaiveBayesParametersDialog extends AlgorithmParametersDialog {

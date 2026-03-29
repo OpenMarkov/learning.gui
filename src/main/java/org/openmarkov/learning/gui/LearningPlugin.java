@@ -9,6 +9,10 @@ import org.openmarkov.gui.window.MainGUI;
 
 import javax.swing.*;
 
+/**
+ * Tool plugin that adds a "Learning" entry to the Tools menu, launching
+ * the multi-tab learning dialog for structure and parameter learning.
+ */
 public final class LearningPlugin implements ToolPlugin {
     
     public @Nullable Character mnemonic() {

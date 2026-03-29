@@ -5,6 +5,9 @@ import org.openmarkov.core.exception.IBundledOpenMarkovException;
 
 import java.util.List;
 
+/**
+ * Thrown when a file format is not supported for learning operations.
+ */
 public class FormatNotSupportedException extends OpenMarkovException {
     
     public FormatNotSupportedException(String extension, List<String> allowedNetFormats) {

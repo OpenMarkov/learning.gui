@@ -20,6 +20,9 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Arrays;
 
+/**
+ * Dialog showing the options and parameters of the KDB (K-Dependence Bayesian) algorithm.
+ */
 @SuppressWarnings("serial")
 @AlgorithmConfiguration(algorithm = KDBAlgorithm.class)
 public class KDBParametersDialog extends AlgorithmParametersDialog {

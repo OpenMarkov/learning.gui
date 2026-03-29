@@ -43,6 +43,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
+ * Dialog for interactive (step-by-step) structure learning. Presents candidate edits
+ * ranked by score and lets the user approve, reject, or block each one.
+ *
  * @author Inigo
  */
 @SuppressWarnings("serial") public class InteractiveLearningDialog extends JDialog

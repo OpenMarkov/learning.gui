@@ -17,6 +17,11 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.List;
 import java.util.stream.Stream;
 
+/**
+ * Registry that discovers {@link AlgorithmParametersDialog} classes annotated with
+ * {@link AlgorithmConfiguration} and provides factory methods to instantiate
+ * the appropriate dialog for a given learning algorithm.
+ */
 public class AlgorithmConfigurationManager {
     private List<Class<? extends AlgorithmParametersDialog>> algorithmConfigurations;
     private JFrame parent;
@@ -34,6 +39,12 @@ public class AlgorithmConfigurationManager {
         return plugin.getAnnotation(AlgorithmConfiguration.class);
     }
     
+    /**
+     * Finds and instantiates the parameters dialog for the given learning algorithm class.
+     *
+     * @param algorithmClass the learning algorithm class
+     * @return the corresponding parameters dialog, or {@code null} if none found
+     */
     public final AlgorithmParametersDialog instanciateForAlgorithm(Class<? extends LearningAlgorithm> algorithmClass) {
         return instanciate(algorithmConfigurations.stream().filter(config-> info(config).algorithm()==algorithmClass )
                                                   .findFirst().orElse(null));

@@ -25,6 +25,9 @@ import java.awt.*;
 import java.util.List;
 
 /**
+ * Dialog that displays information about edits that were blocked by structural constraints
+ * during interactive learning.
+ *
  * @author Inigo
  */
 @SuppressWarnings("serial") public class BlockedEditDialog extends javax.swing.JDialog {
