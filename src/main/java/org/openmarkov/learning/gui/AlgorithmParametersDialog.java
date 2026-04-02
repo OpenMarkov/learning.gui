@@ -55,8 +55,8 @@ public abstract class AlgorithmParametersDialog extends javax.swing.JDialog {
 	 * Dialog that shows the user the options and parameters of each learning
 	 * algorithm.
 	 *
-	 * @param parent
-	 * @param modal
+	 * @param parent the parent
+	 * @param modal the modal
 	 */
 	public AlgorithmParametersDialog(java.awt.Frame parent, boolean modal) {
 		super(parent, modal);
