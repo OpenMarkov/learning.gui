@@ -27,9 +27,9 @@ import java.util.Arrays;
 @AlgorithmConfiguration(algorithm = SelectiveNBAlgorithm.class)
 public class SelectiveNBParametersDialog extends AlgorithmParametersDialog {
     
-    private String metric = "Accuracy";
+    private final String metric = "Accuracy";
     private String significanceLevel = "0.05";
-    private MetricManager metricManager;
+    private final MetricManager metricManager;
 
     private JButton AcceptButton;
     private JLabel testerLabel;

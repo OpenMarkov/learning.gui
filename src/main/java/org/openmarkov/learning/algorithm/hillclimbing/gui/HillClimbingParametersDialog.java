@@ -35,7 +35,7 @@ import java.util.Set;
 @SuppressWarnings("serial") @AlgorithmConfiguration(algorithm = HillClimbingAlgorithm.class)
 public class HillClimbingParametersDialog
         extends AlgorithmParametersDialog {
-    private MetricManager metricManager;
+    private final MetricManager metricManager;
     private String metric = "";
     // Variables declaration
     private javax.swing.JButton AcceptButton;

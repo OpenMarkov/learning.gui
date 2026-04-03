@@ -24,10 +24,10 @@ import java.util.Arrays;
 @AlgorithmConfiguration(algorithm = KDBAlgorithm.class)
 public class KDBParametersDialog extends AlgorithmParametersDialog {
     
-    private String unconditionedMetric = "MutualInformation";
-    private String conditionedMetric = "ConditionalMutualInformation";
+    private final String unconditionedMetric = "MutualInformation";
+    private final String conditionedMetric = "ConditionalMutualInformation";
     private int kValue = 0;
-    private MetricManager metricManager;
+    private final MetricManager metricManager;
 
     private JButton AcceptButton;
     private JLabel kValueLabel;

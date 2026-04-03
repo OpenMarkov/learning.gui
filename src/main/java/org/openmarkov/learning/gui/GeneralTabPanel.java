@@ -23,20 +23,20 @@ import java.awt.event.KeyEvent;
  */
 class GeneralTabPanel extends JPanel {
 
-    JTextPane caseFileTextPane;
-    JLabel classVariableLabel;
-    JComboBox<Variable> variableListCombobox;
-    JComboBox<Class<? extends LearningAlgorithm>> algorithmComboBox;
-    ButtonGroup algorithmTypeGroup;
-    JRadioButton generativeAlgorithmType;
-    JRadioButton discriminativeAlgorithmType;
-    JPanel jPanel3;
-    JTextArea optionsTextArea;
-    JButton optionsButton;
-    JRadioButton interactiveLearningRadioButton;
-    JRadioButton automaticLearningRadioButton;
-    ButtonGroup learningTypeButtonGroup;
-    JButton loadCaseFileButton;
+    final JTextPane caseFileTextPane;
+    final JLabel classVariableLabel;
+    final JComboBox<Variable> variableListCombobox;
+    final JComboBox<Class<? extends LearningAlgorithm>> algorithmComboBox;
+    final ButtonGroup algorithmTypeGroup;
+    final JRadioButton generativeAlgorithmType;
+    final JRadioButton discriminativeAlgorithmType;
+    final JPanel jPanel3;
+    final JTextArea optionsTextArea;
+    final JButton optionsButton;
+    final JRadioButton interactiveLearningRadioButton;
+    final JRadioButton automaticLearningRadioButton;
+    final ButtonGroup learningTypeButtonGroup;
+    final JButton loadCaseFileButton;
 
     GeneralTabPanel(StringDatabase stringDatabase) {
         super();

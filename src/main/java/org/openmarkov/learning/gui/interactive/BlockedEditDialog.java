@@ -29,12 +29,9 @@ import java.util.List;
  */
 @SuppressWarnings("serial") public class BlockedEditDialog extends javax.swing.JDialog {
 
-	// Variables declaration - do not modify//GEN-BEGIN:variables
-	private javax.swing.JButton btnUnblockEdit;
-	private javax.swing.JScrollPane jScrollPane1;
-	private javax.swing.JTable jTable1;
-	private EditProposalTable editionsTable;
-	private InteractiveLearningDialog parent;
+    private javax.swing.JScrollPane jScrollPane1;
+    private final EditProposalTable editionsTable;
+	private final InteractiveLearningDialog parent;
 
 	/**
 	 * Creates new form InteractiveLearningGUI
@@ -56,9 +53,10 @@ import java.util.List;
 	// <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
 	private void initComponents() {
 
-		btnUnblockEdit = new javax.swing.JButton();
+        // Variables declaration - do not modify//GEN-BEGIN:variables
+        javax.swing.JButton btnUnblockEdit = new javax.swing.JButton();
 		jScrollPane1 = new javax.swing.JScrollPane();
-		jTable1 = new javax.swing.JTable();
+        javax.swing.JTable jTable1 = new javax.swing.JTable();
 
 		setResizable(true);
 		setMinimumSize(new Dimension(400, 200));

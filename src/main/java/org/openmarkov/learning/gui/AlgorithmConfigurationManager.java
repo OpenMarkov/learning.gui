@@ -18,8 +18,8 @@ import java.util.List;
 import java.util.stream.Stream;
 
 public class AlgorithmConfigurationManager {
-    private List<Class<? extends AlgorithmParametersDialog>> algorithmConfigurations;
-    private JFrame parent;
+    private final List<Class<? extends AlgorithmParametersDialog>> algorithmConfigurations;
+    private final JFrame parent;
     
     /**
      * Constructor for AlgorithmConfigurationManager.

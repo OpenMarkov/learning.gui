@@ -48,11 +48,11 @@ import java.util.List;
 @SuppressWarnings("serial") public class InteractiveLearningDialog extends JDialog
         implements EditSelectionListener, PNEditListener {
     
-    public static int SHOWING_EDIT_NUM = 50;
+    public static final int SHOWING_EDIT_NUM = 50;
     /**
      * String database
      */
-    protected StringDatabase stringDatabase = StringDatabase.getUniqueInstance();
+    protected final StringDatabase stringDatabase = StringDatabase.getUniqueInstance();
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private JButton btnBlockEdit;
     private JButton btnEdit;
@@ -66,10 +66,10 @@ import java.util.List;
     private JScrollPane jScrollPane1;
     private JTable jTable1;
     private JLabel lblScore;
-    private EditProposalTable editionsTable;
-    private LearningManager learningManager;
+    private final EditProposalTable editionsTable;
+    private final LearningManager learningManager;
     private boolean onlyAllowed = true, onlyPositive = true;
-    private BlockedEditDialog blockedEditDialog;
+    private final BlockedEditDialog blockedEditDialog;
     private boolean learningFinished = false;
     
     /**

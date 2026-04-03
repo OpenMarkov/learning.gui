@@ -26,9 +26,9 @@ import static org.openmarkov.learning.algorithm.nbderived.common.util.CommonUtil
 @AlgorithmConfiguration(algorithm = ForestAugmentedNBAlgorithm.class)
 public class ForestAugmentedNBParametersDialog extends AlgorithmParametersDialog {
 
-    private String unconditionedMetric = "MutualInformation";
-    private String conditionedMetric = "ConditionalMutualInformation";
-    private MetricManager metricManager;
+    private final String unconditionedMetric = "MutualInformation";
+    private final String conditionedMetric = "ConditionalMutualInformation";
+    private final MetricManager metricManager;
 
     private JButton AcceptButton;
     private JLabel alphaLabel;
