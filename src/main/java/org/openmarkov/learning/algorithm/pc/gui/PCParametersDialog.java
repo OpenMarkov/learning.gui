@@ -38,23 +38,15 @@ import java.util.ArrayList;
  *
  * @author joliva
  */
-@SuppressWarnings("serial") @AlgorithmConfiguration(algorithm = PCAlgorithm.class) public class PCParametersDialog
+@AlgorithmConfiguration(algorithm = PCAlgorithm.class) public class PCParametersDialog
         extends AlgorithmParametersDialog {
-    /**
-     * Implemented independence tester.
-     */
+
     /** Localization key suffixes for each tester, in display order (first = default). */
     public static final String[] independenceTesters = {"CrossEntropy", "G2", "Adaptive"};
     private String independenceTester = independenceTesters[0];
     private String significanceLevel = "0.05";
     private boolean useANM = true;
-    // Variables declaration
-    private javax.swing.JButton AcceptButton;
-    private javax.swing.JLabel testerLabel;
     private javax.swing.JTextField significanceLevelText;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
-    private javax.swing.JPanel jPanel1;
     private javax.swing.JComboBox<String> independenceTesterComboBox;
     private javax.swing.JCheckBox useANMCheckBox;
     
@@ -75,13 +67,14 @@ import java.util.ArrayList;
     // <editor-fold defaultstate="collapsed"
     // desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
-        jPanel1 = new javax.swing.JPanel();
-        testerLabel = new javax.swing.JLabel();
+        JPanel jPanel1 = new JPanel();
+        JLabel testerLabel = new JLabel();
         independenceTesterComboBox = new javax.swing.JComboBox<>();
         alphaText = new javax.swing.JTextField();
-        jLabel7 = new javax.swing.JLabel();
-        AcceptButton = new javax.swing.JButton();
-        jLabel8 = new javax.swing.JLabel();
+        JLabel jLabel7 = new JLabel();
+        // Variables declaration
+        JButton acceptButton = new JButton();
+        JLabel jLabel8 = new JLabel();
         significanceLevelText = new javax.swing.JTextField();
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle(stringDatabase.getString("Learning.PC.Title"));
@@ -95,8 +88,8 @@ import java.util.ArrayList;
         alphaText.setText("0.5");
         jLabel7.setText(stringDatabase.getString("Learning.Alpha") + ":");
         jLabel7.setToolTipText(stringDatabase.getString("Learning.Alpha.Tooltip"));
-        AcceptButton.setText(stringDatabase.getString("Learning.Ok"));
-        AcceptButton.addActionListener(evt -> {
+        acceptButton.setText(stringDatabase.getString("Learning.Ok"));
+        acceptButton.addActionListener(evt -> {
             try {
                 acceptButtonActionPerformed(evt);
             } catch (InvalidArgumentException e) {
@@ -125,7 +118,7 @@ import java.util.ArrayList;
                                                                                                   .addGroup(
                                                                                                           jPanel1Layout.createSequentialGroup()
                                                                                                                        .addGap(102, 102, 102)
-                                                                                                                       .addComponent(AcceptButton))
+                                                                                                                       .addComponent(acceptButton))
                                                                                                   .addGroup(jPanel1Layout.createSequentialGroup()
                                                                                                                          .addContainerGap()
                                                                                                                          .addGroup(
@@ -163,7 +156,7 @@ import java.util.ArrayList;
                                                                                                               javax.swing.GroupLayout.DEFAULT_SIZE,
                                                                                                               javax.swing.GroupLayout.PREFERRED_SIZE))
                                                                            .addGap(11, 11, 11)
-                                                                           .addComponent(AcceptButton)
+                                                                           .addComponent(acceptButton)
                                                                            .addContainerGap()));
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -218,10 +211,6 @@ import java.util.ArrayList;
         return significanceLevel;
     }
 
-    public String getAlphaParameter() {
-        return alphaParameter;
-    }
-    
     // End of variables declaration//GEN-END:variables
     
     @Override public LearningAlgorithm getInstance(ProbNet probNet, CaseDatabase database) {
