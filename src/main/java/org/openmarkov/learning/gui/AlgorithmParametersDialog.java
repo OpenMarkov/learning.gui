@@ -29,15 +29,15 @@ import java.util.ArrayList;
  *
  * @author joliva
  * @author ibermejo
+ * @author Manuel Arias
  */
 @ImplementationRequirements(requiresOneOfTheseConstructors = @RequiredConstructor({JFrame.class, boolean.class}))
-@SuppressWarnings("serial")
 public abstract class AlgorithmParametersDialog extends javax.swing.JDialog {
 
 	/**
 	 * String database
 	 */
-	protected StringDatabase stringDatabase = StringDatabase.getUniqueInstance();
+	protected final StringDatabase stringDatabase = StringDatabase.getUniqueInstance();
 
 	/**
 	 * Alpha (Laplace-like correction) parameter, shared by all algorithm dialogs.
@@ -55,8 +55,8 @@ public abstract class AlgorithmParametersDialog extends javax.swing.JDialog {
 	 * Dialog that shows the user the options and parameters of each learning
 	 * algorithm.
 	 *
-	 * @param parent
-	 * @param modal
+	 * @param parent the parent
+	 * @param modal the modal
 	 */
 	public AlgorithmParametersDialog(java.awt.Frame parent, boolean modal) {
 		super(parent, modal);

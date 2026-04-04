@@ -23,8 +23,8 @@ import java.util.stream.Stream;
  * the appropriate dialog for a given learning algorithm.
  */
 public class AlgorithmConfigurationManager {
-    private List<Class<? extends AlgorithmParametersDialog>> algorithmConfigurations;
-    private JFrame parent;
+    private final List<Class<? extends AlgorithmParametersDialog>> algorithmConfigurations;
+    private final JFrame parent;
     
     /**
      * Constructor for AlgorithmConfigurationManager.

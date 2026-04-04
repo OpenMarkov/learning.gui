@@ -30,8 +30,8 @@ import java.util.Arrays;
 @AlgorithmConfiguration(algorithm = SuperParentNBAlgorithm.class)
 public class SuperParentNaiveBayesParametersDialog extends AlgorithmParametersDialog {
 
-    private String metric = "Accuracy";
-    private MetricManager metricManager;
+    private final String metric = "Accuracy";
+    private final MetricManager metricManager;
 
     private JButton AcceptButton;
     private JCheckBox sameSPCheckbox;

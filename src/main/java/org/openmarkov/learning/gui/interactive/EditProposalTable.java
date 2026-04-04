@@ -51,8 +51,8 @@ public class EditProposalTable extends javax.swing.JTable {
     private boolean sortStatus = DESCENDING;
     private int sortColumn = 1;
     private List<EditionsTableRow> rows;
-    private List<EditSelectionListener> listeners;
-    private EditionsTableModel tableModel;
+    private final List<EditSelectionListener> listeners;
+    private final EditionsTableModel tableModel;
     
     /**
      * Creates new EditionsTable
@@ -156,10 +156,10 @@ public class EditProposalTable extends javax.swing.JTable {
     
     @SuppressWarnings("rawtypes") private class EditionsTableRow implements Comparable {
         
-        private PNEdit edit;
-        private String description;
-        private boolean isAllowed;
-        private LearningEditMotivation motivation;
+        private final PNEdit edit;
+        private final String description;
+        private final boolean isAllowed;
+        private final LearningEditMotivation motivation;
         
         public EditionsTableRow(LearningEditProposal editAndScore) {
             this.edit = editAndScore.getEdit();
@@ -241,8 +241,8 @@ public class EditProposalTable extends javax.swing.JTable {
     }
     
     public static class EditionEvent {
-        private Object source;
-        private PNEdit edition;
+        private final Object source;
+        private final PNEdit edition;
         
         public EditionEvent(Object source, PNEdit edition) {
             this.source = source;

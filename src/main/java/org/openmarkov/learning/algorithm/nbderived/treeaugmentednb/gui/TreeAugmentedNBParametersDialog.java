@@ -30,9 +30,9 @@ import java.util.Arrays;
 @AlgorithmConfiguration(algorithm = TreeAugmentedNBAlgorithm.class)
 public class TreeAugmentedNBParametersDialog extends AlgorithmParametersDialog {
 
-    private String metric = "ConditionalMutualInformation";
+    private final String metric = "ConditionalMutualInformation";
     private String significanceLevel = "0.05";
-    private MetricManager metricManager;
+    private final MetricManager metricManager;
 
     private JButton AcceptButton;
     private JLabel testerLabel;

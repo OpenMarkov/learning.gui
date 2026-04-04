@@ -18,16 +18,16 @@ import java.awt.event.KeyEvent;
  */
 class ModelNetTabPanel extends JPanel {
 
-    JCheckBox addLinkModelNet;
-    JCheckBox deleteLinksModelNet;
-    JRadioButton fromFileRadioButton;
-    JCheckBox invertLinksModelNet;
-    JButton loadModelNetButton;
-    JTextPane modelNetTextPane;
-    JRadioButton noModelNetRadioButton;
-    JCheckBox useNodePositionsCheckBox;
-    JCheckBox startFromModelNetCheckBox;
-    JRadioButton fromOpenMarkovRadioButton;
+    final JCheckBox addLinkModelNet;
+    final JCheckBox deleteLinksModelNet;
+    final JRadioButton fromFileRadioButton;
+    final JCheckBox invertLinksModelNet;
+    final JButton loadModelNetButton;
+    final JTextPane modelNetTextPane;
+    final JRadioButton noModelNetRadioButton;
+    final JCheckBox useNodePositionsCheckBox;
+    final JCheckBox startFromModelNetCheckBox;
+    final JRadioButton fromOpenMarkovRadioButton;
 
     ModelNetTabPanel(StringDatabase stringDatabase) {
         super();
