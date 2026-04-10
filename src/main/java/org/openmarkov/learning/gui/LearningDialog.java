@@ -30,6 +30,13 @@ import org.openmarkov.gui.exception.NotEnoughMemoryException;
 import org.openmarkov.gui.loader.element.OpenMarkovLogoIcon;
 import org.openmarkov.gui.window.MainGUI;
 import org.openmarkov.gui.window.edition.NetworkPanel;
+import org.openmarkov.java.function.PriorityComparator;
+import org.openmarkov.learning.algorithm.naivebayes.NaiveBayesAlgorithm;
+import org.openmarkov.learning.algorithm.nbderived.fanb.ForestAugmentedNBAlgorithm;
+import org.openmarkov.learning.algorithm.nbderived.kdb.KDBAlgorithm;
+import org.openmarkov.learning.algorithm.nbderived.snb.SelectiveNBAlgorithm;
+import org.openmarkov.learning.algorithm.nbderived.spnb.SuperParentNBAlgorithm;
+import org.openmarkov.learning.algorithm.nbderived.treeaugmentednb.TreeAugmentedNBAlgorithm;
 import org.openmarkov.learning.core.LearningManager;
 import org.openmarkov.learning.core.algorithm.LearningAlgorithm;
 import org.openmarkov.learning.core.exception.EmptyModelNetException;
@@ -51,6 +58,7 @@ import java.io.IOException;
 import java.util.*;
 import java.util.List;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * GUI to the learning option
@@ -85,7 +93,6 @@ public class LearningDialog extends JDialog {
     private final JRadioButton modelNetVariablesRadioButton;
     private final JPanel numIntervalsPanel;
     private final JSpinner numIntervalsSpinner;
-    private final JFileChooser savePreprocessFileChooser;
     private final JCheckBox selectDeselectCheckBox;
     private final JRadioButton selectedVariablesRadioButton;
     private final JPanel varSelectionPanel;
@@ -113,7 +120,6 @@ public class LearningDialog extends JDialog {
 
         databaseFileChooser = new DBReaderOMFileChooser(true); // COMMON_DB_READER_CHOOSER;
         modelNetFileChooser = new NetworkOMFileChooser(); // COMMON_NETWORK_FILE_CHOOSER;
-        savePreprocessFileChooser = new DBWriterOMFileChooser(false); // COMMON_DB_WRITER_CHOOSER;
         generalTabbedPane = new JTabbedPane();
 
         // --- Build GeneralTabPanel ---
@@ -555,7 +561,7 @@ public class LearningDialog extends JDialog {
                                                       org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
                                                  .addContainerGap()));
 
-        pack();
+
 
         setIconImage(OpenMarkovLogoIcon.getUniqueInstance().getOpenMarkovLogoIconImage16());
         varSelectionPanel.setLayout(new GridLayout(0, 1, 0, 20));
@@ -572,6 +578,8 @@ public class LearningDialog extends JDialog {
 
         modelNetVariablesRadioButton.setEnabled(modelNet != null);
         resetCaseDatabaseFile();
+        pack();
+        setMinimumSize(new Dimension(620, 522));
         /*
         if (databasePath != null) {
             try {
@@ -1023,8 +1031,22 @@ public class LearningDialog extends JDialog {
         generalTabPanel.variableListCombobox.setVisible(discriminative);
         generalTabPanel.classVariableLabel.setVisible(discriminative);
         generalTabPanel.algorithmComboBox.removeAllItems();
-        (discriminative ? LearningManager.getDiscriminativeAlgorithms() : LearningManager.getGenerativeAlgorithms())
-                .forEach(generalTabPanel.algorithmComboBox::addItem);
+        
+        Stream<Class<? extends LearningAlgorithm>> algorithms;
+        if (discriminative) {
+            algorithms = LearningManager.getDiscriminativeAlgorithms()
+                                        .sorted(new PriorityComparator<>(
+                                                NaiveBayesAlgorithm.class,
+                                                SelectiveNBAlgorithm.class,
+                                                KDBAlgorithm.class,
+                                                TreeAugmentedNBAlgorithm.class,
+                                                ForestAugmentedNBAlgorithm.class,
+                                                SuperParentNBAlgorithm.class
+                                        ));
+        } else {
+            algorithms = LearningManager.getGenerativeAlgorithms();
+        }
+        algorithms.forEach(generalTabPanel.algorithmComboBox::addItem);
 
         generalTabPanel.variableListCombobox.setModel(new DefaultComboBoxModel(getSelectedVariables().toArray()));
         if (!discriminative) {

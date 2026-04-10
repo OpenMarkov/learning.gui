@@ -152,7 +152,7 @@ class GeneralTabPanel extends JPanel {
                                                .add(jPanel3Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
                                                                  .add(jPanel3Layout.createSequentialGroup()
                                                                                    .add(classVariableLabel)
-                                                                                   .add(40, 40, 40)
+                                                                                   .add(10, 10, 10)
                                                                                    .add(variableListCombobox, GroupLayout.PREFERRED_SIZE, 200, GroupLayout.PREFERRED_SIZE)
                                                                                    .add(0, 0, Short.MAX_VALUE))))
         );

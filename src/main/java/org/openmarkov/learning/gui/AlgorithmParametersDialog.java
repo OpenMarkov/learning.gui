@@ -65,7 +65,7 @@ public abstract class AlgorithmParametersDialog extends javax.swing.JDialog {
 	/**
 	 * Validates the content of {@code alphaText}, and if valid, stores the
 	 * value in {@code alphaParameter}. Throws {@link InvalidArgumentException}
-	 * if the text cannot be parsed as a number in [0, 1].
+     * if the foreground cannot be parsed as a number in [0, 1].
 	 */
 	protected void applyAlpha() {
 		@Nullable Double alpha;

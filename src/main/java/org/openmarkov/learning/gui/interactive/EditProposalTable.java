@@ -20,6 +20,7 @@ package org.openmarkov.learning.gui.interactive;
 import org.openmarkov.core.action.base.PNEdit;
 import org.openmarkov.core.exception.UnrecoverableException;
 import org.openmarkov.core.localize.StringDatabase;
+import org.openmarkov.gui.configuration.GUIColors;
 import org.openmarkov.learning.core.util.LearningEditMotivation;
 import org.openmarkov.learning.core.util.LearningEditProposal;
 
@@ -140,9 +141,9 @@ public class EditProposalTable extends javax.swing.JTable {
             Component comp = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, col);
             
             if (!rows.get(row).isAllowed) {
-                comp.setForeground(Color.red);
+                comp.setForeground(GUIColors.General.WRONG.getColor());
             } else if (isSelected) {
-                comp.setForeground(Color.white);
+                comp.setForeground(GUIColors.General.WRONG.getColor());
             } else {
                 comp.setForeground(null);
             }
