@@ -78,7 +78,7 @@ public class LearningController {
                 learningAlgorithm.setClassVariableName(classVariable);
             }
         } else {
-            learningAlgorithm = learningManager.instanciate(algorithm);
+            learningAlgorithm = learningManager.instantiate(algorithm);
         }
         learningManager.init(learningAlgorithm);
         return learningManager;
