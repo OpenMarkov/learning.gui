@@ -48,7 +48,7 @@ import java.util.List;
  *
  * @author Inigo
  */
-@SuppressWarnings("serial") public class InteractiveLearningDialog extends JDialog
+public class InteractiveLearningDialog extends JDialog
         implements EditSelectionListener, PNEditListener {
     
     public static final int SHOWING_EDIT_NUM = 50;
@@ -87,7 +87,7 @@ import java.util.List;
         editionsTable.addEditSelectionListener(this);
         initComponents();
         jScrollPane1.setViewportView(editionsTable);
-        updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
+        updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getLearningAlgorithm().getBlockedEdits());
         if (parent != null) {
             this.setLocation(parent.getLocationOnScreen().x + parent.getSize().width - this.getSize().width,
                              140 + parent.getLocationOnScreen().y);
@@ -311,7 +311,7 @@ import java.util.List;
     private void btnBlockEditActionPerformed(
             ActionEvent evt) {//GEN-FIRST:event_btnBlockEditActionPerformed
         if (editionsTable.getSelectedEdit() != null) {
-            learningManager.blockEdit(editionsTable.getSelectedEditProposal());
+            learningManager.getLearningAlgorithm().blockEdit(editionsTable.getSelectedEditProposal());
             updateUI();
         }
     }//GEN-LAST:event_btnBlockEditActionPerformed
@@ -335,8 +335,8 @@ import java.util.List;
     private void btnNextPhaseActionPerformed(
             ActionEvent evt) {//GEN-FIRST:event_btnNextPhaseActionPerformed
         learningManager.getLearnedNet().getPNESupport().removeListener(this);
-        learningManager.goToNextPhase();
-        updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
+        learningManager.getLearningAlgorithm().runTillNextPhase();
+        updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getLearningAlgorithm().getBlockedEdits());
         learningManager.getLearnedNet().getPNESupport().addListener(this);
         updateUI();
     }//GEN-LAST:event_btnNextPhaseActionPerformed
@@ -348,7 +348,7 @@ import java.util.List;
     // End of variables declaration//GEN-END:variables
     
     public void editionUnblocked(LearningEditProposal edit) {
-        learningManager.unblockEdit(edit);
+        learningManager.getLearningAlgorithm().unblockEdit(edit);
         updateUI();
     }
     
@@ -364,7 +364,7 @@ import java.util.List;
     private @Nullable PNEdit dontUpdateUIOnThisEdit = null;
     
     public void updateUI() {
-        updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getBlockedEdits());
+        updateEditionsTable(onlyAllowed, onlyPositive, learningManager.getLearningAlgorithm().getBlockedEdits());
         btnRedo.setEnabled(learningManager.getLearnedNet().getPNESupport().getCurrentEditHistory().canRedo());
         btnUndo.setEnabled(learningManager.getLearnedNet().getPNESupport().getCurrentEditHistory().canUndo());
     }
@@ -384,10 +384,10 @@ import java.util.List;
     private void updateEditionsTable(boolean onlyAllowed, boolean onlyPositive,
                                      List<LearningEditProposal> blockedEdits) {
         ArrayList<LearningEditProposal> showableEditProposals = new ArrayList<>();
-        LearningEditProposal bestEdition = learningManager.getBestEdit(onlyAllowed, onlyPositive);
+        LearningEditProposal bestEdition = learningManager.getLearningAlgorithm().getBestEdit(onlyAllowed, onlyPositive);
         while (showableEditProposals.size() < SHOWING_EDIT_NUM && bestEdition != null) {
             showableEditProposals.add(bestEdition);
-            bestEdition = learningManager.getNextEdit(onlyAllowed, onlyPositive);
+            bestEdition = learningManager.getLearningAlgorithm().getNextEdit(onlyAllowed, onlyPositive);
         }
         editionsTable.fill(showableEditProposals);
         if (showableEditProposals.isEmpty()) {

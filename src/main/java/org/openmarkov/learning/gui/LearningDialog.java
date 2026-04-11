@@ -39,6 +39,7 @@ import org.openmarkov.learning.algorithm.nbderived.spnb.SuperParentNBAlgorithm;
 import org.openmarkov.learning.algorithm.nbderived.treeaugmentednb.TreeAugmentedNBAlgorithm;
 import org.openmarkov.learning.core.LearningManager;
 import org.openmarkov.learning.core.algorithm.LearningAlgorithm;
+import org.openmarkov.learning.core.algorithm.LearningAlgorithmManager;
 import org.openmarkov.learning.core.exception.EmptyModelNetException;
 import org.openmarkov.learning.core.exception.UnobservedVariablesException;
 import org.openmarkov.learning.core.preprocess.Discretization;
@@ -638,7 +639,7 @@ public class LearningDialog extends JDialog {
      * that is consumed by the bayesian derived models
      */
     private void updateVariableListCombobox() {
-        boolean discriminativeAlgorithm = LearningManager.getDiscriminativeAlgorithms()
+        boolean discriminativeAlgorithm = LearningAlgorithmManager.INSTANCE.getDiscriminativeAlgorithms()
                                                          .collect(Collectors.toSet())
                                                          .contains((Class<? extends LearningAlgorithm>) generalTabPanel.algorithmComboBox.getSelectedItem());
         //jScrollPane1.setVisible(!discriminativeAlgorithm);
@@ -1034,7 +1035,7 @@ public class LearningDialog extends JDialog {
         
         Stream<Class<? extends LearningAlgorithm>> algorithms;
         if (discriminative) {
-            algorithms = LearningManager.getDiscriminativeAlgorithms()
+            algorithms = LearningAlgorithmManager.INSTANCE.getDiscriminativeAlgorithms()
                                         .sorted(new PriorityComparator<>(
                                                 NaiveBayesAlgorithm.class,
                                                 SelectiveNBAlgorithm.class,
@@ -1044,7 +1045,7 @@ public class LearningDialog extends JDialog {
                                                 SuperParentNBAlgorithm.class
                                         ));
         } else {
-            algorithms = LearningManager.getGenerativeAlgorithms();
+            algorithms = LearningAlgorithmManager.INSTANCE.getGenerativeAlgorithms();
         }
         algorithms.forEach(generalTabPanel.algorithmComboBox::addItem);
 
