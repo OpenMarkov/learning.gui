@@ -1,18 +1,14 @@
 package org.openmarkov.learning.algorithm.nbderived.fanb.gui;
 
-import org.openmarkov.core.exception.UnreachableException;
 import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.learning.algorithm.nbderived.fanb.ForestAugmentedNBAlgorithm;
-import org.openmarkov.learning.metric.Metric;
 import org.openmarkov.learning.metric.annotation.MetricManager;
 import org.openmarkov.learning.core.algorithm.LearningAlgorithm;
 import org.openmarkov.learning.gui.AlgorithmConfiguration;
 import org.openmarkov.learning.gui.AlgorithmParametersDialog;
 
 import javax.swing.*;
-import java.lang.reflect.InvocationTargetException;
-import java.util.Arrays;
 
 import static org.openmarkov.learning.algorithm.nbderived.common.util.CommonUtils.getStringFromCamelCaseExpression;
 
@@ -21,12 +17,9 @@ import static org.openmarkov.learning.algorithm.nbderived.common.util.CommonUtil
  *
  * @author Manuel Arias
  */
-@SuppressWarnings("serial")
 @AlgorithmConfiguration(algorithm = ForestAugmentedNBAlgorithm.class)
 public class ForestAugmentedNBParametersDialog extends AlgorithmParametersDialog {
 
-    private final String unconditionedMetric = "MutualInformation";
-    private final String conditionedMetric = "ConditionalMutualInformation";
     private final MetricManager metricManager;
 
     public ForestAugmentedNBParametersDialog(JFrame parent, boolean modal) {
@@ -37,33 +30,19 @@ public class ForestAugmentedNBParametersDialog extends AlgorithmParametersDialog
 
     @Override
     public String getDescription() {
+        String[] metrics = algorithmMetrics();
         return stringDatabase.getString("Learning.FANB.Metrics") + ": "
-                + getStringFromCamelCaseExpression(unconditionedMetric) + ", "
-                + getStringFromCamelCaseExpression(conditionedMetric) + System.lineSeparator()
+                + getStringFromCamelCaseExpression(metrics[1]) + ", "
+                + getStringFromCamelCaseExpression(metrics[0]) + System.lineSeparator()
                 + stringDatabase.getString("Learning.Alpha") + ": " + alphaParameter;
     }
 
     @Override
     public LearningAlgorithm getInstance(ProbNet probNet, CaseDatabase database) {
+        String[] metrics = algorithmMetrics();
         return new ForestAugmentedNBAlgorithm(probNet, database,
-                getMetricByName(conditionedMetric),
-                getMetricByName(unconditionedMetric),
+                metricManager.createInstance(metrics[0]),
+                metricManager.createInstance(metrics[1]),
                 Double.parseDouble(alphaParameter));
-    }
-
-    private Metric getMetricByName(String metricName) {
-        try {
-            return (Metric) Arrays.stream(metricManager.getMetricByName(metricName).getConstructors())
-                                  .iterator()
-                                  .next()
-                                  .newInstance();
-        } catch (InstantiationException | IllegalAccessException | IllegalArgumentException |
-                 InvocationTargetException e) {
-            throw new UnreachableException(e);
-        }
-    }
-
-    public String getMetric() {
-        return unconditionedMetric;
     }
 }

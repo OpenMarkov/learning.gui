@@ -1,32 +1,25 @@
 package org.openmarkov.learning.algorithm.nbderived.kdb.gui;
 
 import org.openmarkov.core.exception.InvalidArgumentException;
-import org.openmarkov.core.exception.UnreachableException;
 import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.learning.algorithm.nbderived.kdb.KDBAlgorithm;
 import org.openmarkov.learning.algorithm.nbderived.common.util.CommonUtils;
-import org.openmarkov.learning.metric.Metric;
 import org.openmarkov.learning.metric.annotation.MetricManager;
 import org.openmarkov.learning.core.algorithm.LearningAlgorithm;
 import org.openmarkov.learning.gui.AlgorithmConfiguration;
 import org.openmarkov.learning.gui.AlgorithmParametersDialog;
 
 import javax.swing.*;
-import java.lang.reflect.InvocationTargetException;
-import java.util.Arrays;
 
 /**
  * Dialog showing the options and parameters of the K-Dependence Bayesian (KDB) algorithm.
  *
  * @author Manuel Arias
  */
-@SuppressWarnings("serial")
 @AlgorithmConfiguration(algorithm = KDBAlgorithm.class)
 public class KDBParametersDialog extends AlgorithmParametersDialog {
 
-    private final String unconditionedMetric = "MutualInformation";
-    private final String conditionedMetric = "ConditionalMutualInformation";
     private int kValue = 0;
     private final MetricManager metricManager;
     private final JTextField kValueField;
@@ -59,32 +52,20 @@ public class KDBParametersDialog extends AlgorithmParametersDialog {
 
     @Override
     public String getDescription() {
+        String[] metrics = algorithmMetrics();
         return stringDatabase.getString("Learning.KDB.Metrics") + ": "
-                + CommonUtils.getStringFromCamelCaseExpression(unconditionedMetric) + ", "
-                + CommonUtils.getStringFromCamelCaseExpression(conditionedMetric) + System.lineSeparator()
+                + CommonUtils.getStringFromCamelCaseExpression(metrics[1]) + ", "
+                + CommonUtils.getStringFromCamelCaseExpression(metrics[0]) + System.lineSeparator()
                 + stringDatabase.getString("Learning.Alpha") + ": " + alphaParameter + System.lineSeparator()
                 + stringDatabase.getString("Learning.KDB.kValue") + ": " + kValue;
     }
 
     @Override
     public LearningAlgorithm getInstance(ProbNet probNet, CaseDatabase database) {
-        return new KDBAlgorithm(probNet, database, getMetricByName(conditionedMetric), getMetricByName(unconditionedMetric),
-                                Double.parseDouble(alphaParameter), kValue);
-    }
-
-    private Metric getMetricByName(String metricName) {
-        try {
-            return (Metric) Arrays.stream(metricManager.getMetricByName(metricName).getConstructors())
-                                  .iterator()
-                                  .next()
-                                  .newInstance();
-        } catch (InstantiationException | IllegalAccessException | IllegalArgumentException |
-                 InvocationTargetException e) {
-            throw new UnreachableException(e);
-        }
-    }
-
-    public String getMetric() {
-        return unconditionedMetric;
+        String[] metrics = algorithmMetrics();
+        return new KDBAlgorithm(probNet, database,
+                metricManager.createInstance(metrics[0]),
+                metricManager.createInstance(metrics[1]),
+                Double.parseDouble(alphaParameter), kValue);
     }
 }
