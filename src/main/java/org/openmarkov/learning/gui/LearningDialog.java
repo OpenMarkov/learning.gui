@@ -500,9 +500,8 @@ public class LearningDialog extends JDialog {
             try {
                 learnButtonActionPerformed(evt);
             } catch (LearningException.NoDatabasePresent | LearningException.NoChosenVariables |
-                     IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther |
-                     NonProjectablePotentialException | NotEvaluableNetworkException.NotApplicableNetwork |
-                     NotEvaluableNetworkException.UnsatisfiedConstraints | ConstraintViolatedException e) {
+                     IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther | NonProjectablePotentialException |
+                     NotEvaluableNetworkException.NotApplicableNetwork | ConstraintViolatedException e) {
                 throw new UnrecoverableException(e);
             }
         });
@@ -798,7 +797,7 @@ public class LearningDialog extends JDialog {
     }//GEN-LAST:event_cancelButtonActionPerformed
 
     private void learnButtonActionPerformed(
-            ActionEvent evt) throws LearningException.NoDatabasePresent, LearningException.NoChosenVariables, IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, NotEvaluableNetworkException.UnsatisfiedConstraints, ConstraintViolatedException {// GEN-FIRST:event_learnButtonActionPerformed
+            ActionEvent evt) throws LearningException.NoDatabasePresent, LearningException.NoChosenVariables, IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, ConstraintViolatedException {// GEN-FIRST:event_learnButtonActionPerformed
         if ((databasePath == null) || (databasePath.isEmpty())) {
             throw new LearningException.NoDatabasePresent();
         }
@@ -866,7 +865,7 @@ public class LearningDialog extends JDialog {
             this.setVisible(false);
         } catch (OutOfMemoryError e1) {
             throw new UnreachableException(new NotEnoughMemoryException(e1));
-        } catch (CannotNormalizePotentialException | UnobservedVariablesException | EmptyModelNetException e) {
+        } catch (UnobservedVariablesException | EmptyModelNetException | CannotNormalizePotentialException e) {
             throw new UnreachableException(e);
         }
     }// GEN-LAST:event_learnButtonActionPerformed

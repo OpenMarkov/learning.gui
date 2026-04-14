@@ -131,10 +131,9 @@ public class InteractiveLearningDialog extends JDialog
         btnEdit.addActionListener(evt -> {
             try {
                 btnEditActionPerformed(evt);
-            } catch (DoEditException | CannotNormalizePotentialException |
-                     IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther | NonProjectablePotentialException |
-                     NotEvaluableNetworkException.NotApplicableNetwork |
-                     NotEvaluableNetworkException.UnsatisfiedConstraints e) {
+            } catch (DoEditException | IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther |
+                     NonProjectablePotentialException | NotEvaluableNetworkException.NotApplicableNetwork |
+                     CannotNormalizePotentialException e) {
                 throw new UnrecoverableException(e);
             }
         });
@@ -197,7 +196,9 @@ public class InteractiveLearningDialog extends JDialog
         btnRun.addActionListener(evt -> {
             try {
                 btnRunActionPerformed(evt);
-            } catch (RuntimeException e) {
+            } catch (IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther | NonProjectablePotentialException |
+                     CannotNormalizePotentialException | NotEvaluableNetworkException.NotApplicableNetwork |
+                     ConstraintViolatedException e) {
                 throw new UnrecoverableException(e);
             }
         });
@@ -265,7 +266,7 @@ public class InteractiveLearningDialog extends JDialog
         pack();
     }// </editor-fold>//GEN-END:initComponents
     
-    private void btnEditActionPerformed(ActionEvent evt) throws DoEditException, IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, NotEvaluableNetworkException.UnsatisfiedConstraints {
+    private void btnEditActionPerformed(ActionEvent evt) throws DoEditException, IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, CannotNormalizePotentialException {
         applySelected(); // applySelected() already calls updateUI() internally
     }
     
@@ -324,12 +325,15 @@ public class InteractiveLearningDialog extends JDialog
         updateUI();
     }//GEN-LAST:event_btnShowBlockedActionPerformed
     
-    private void btnRunActionPerformed(ActionEvent evt) {//GEN-FIRST:event_btnRunActionPerformed
-        if (!learningFinished) {
-            learningManager.learn();
+    private void btnRunActionPerformed(ActionEvent evt) throws IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, CannotNormalizePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, ConstraintViolatedException {//GEN-FIRST:event_btnRunActionPerformed
+        try {
+            if (!learningFinished) {
+                learningManager.learn();
+                this.setVisible(false);
+            }
+        } finally {
             this.setVisible(false);
         }
-        this.setVisible(false);
     }//GEN-LAST:event_btnRunActionPerformed
     
     private void btnNextPhaseActionPerformed(
@@ -342,7 +346,7 @@ public class InteractiveLearningDialog extends JDialog
     }//GEN-LAST:event_btnNextPhaseActionPerformed
     
     @Override
-    public void editionPerformed(EditionEvent editionEvent) throws DoEditException, IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, NotEvaluableNetworkException.UnsatisfiedConstraints {
+    public void editionPerformed(EditionEvent editionEvent) throws DoEditException, IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, CannotNormalizePotentialException {
         applySelected();
     }
     // End of variables declaration//GEN-END:variables
@@ -352,7 +356,7 @@ public class InteractiveLearningDialog extends JDialog
         updateUI();
     }
     
-    private void applySelected() throws DoEditException, IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, NotEvaluableNetworkException.UnsatisfiedConstraints {
+    private void applySelected() throws DoEditException, IncompatibleEvidenceException.EvidenceIsIncompatibleWithOther, NonProjectablePotentialException, NotEvaluableNetworkException.NotApplicableNetwork, CannotNormalizePotentialException {
         if (editionsTable.getSelectedEdit() != null) {
             dontUpdateUIOnThisEdit = editionsTable.getSelectedEdit();
             learningManager.applyEdit(editionsTable.getSelectedEdit());
