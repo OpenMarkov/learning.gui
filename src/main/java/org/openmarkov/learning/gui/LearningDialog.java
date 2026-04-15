@@ -829,7 +829,16 @@ public class LearningDialog extends JDialog {
             selectedClassVariable = classVariable;
 
             long start = System.currentTimeMillis();
-
+            
+            ProbNet probNet = learningManager.getLearnedNet();
+            int dotIndex = databaseName.lastIndexOf('.');
+            String baseName = dotIndex >= 0 ? databaseName.substring(0, dotIndex) : databaseName;
+            probNet.setName(baseName + stringDatabase.getString("Learning.NetSuffix"));
+            NetworkPanel networkPanel = MainGUI.INSTANCE.mainPanel.getMainPanelListenerAssistant()
+                                                                  .createNewFrame(probNet);
+            networkPanel.setModified(false);
+            networkPanel.getMainPanel().getMainPanelMenuAssistant().updateOptionsNetworkModified(false, false);
+            
             if (generalTabPanel.automaticLearningRadioButton.isSelected()) {
                 learningManager.learn();
                 long elapsedTimeMillis = System.currentTimeMillis() - start;
@@ -841,7 +850,7 @@ public class LearningDialog extends JDialog {
             } else {
                 // INTERACTIVE LEARNING
                 InteractiveLearningDialog interactiveLearningGUI = new InteractiveLearningDialog(
-                        this.parent, false, learningManager);
+                        this.parent, false, learningManager, networkPanel);
                 if ((modelNetUse == null) || (!modelNetUse.isUseNodePositions())) {
                     LearningController.placeNodesInCircle(learningManager.getLearnedNet(), selectedClassVariable);
                 }
@@ -854,14 +863,7 @@ public class LearningDialog extends JDialog {
                     learningManager.runParametricLearning();
                 }
             }
-            ProbNet probNet = learningManager.getLearnedNet();
-            int dotIndex = databaseName.lastIndexOf('.');
-            String baseName = dotIndex >= 0 ? databaseName.substring(0, dotIndex) : databaseName;
-            probNet.setName(baseName + stringDatabase.getString("Learning.NetSuffix"));
-            NetworkPanel networkPanel = MainGUI.INSTANCE.mainPanel.getMainPanelListenerAssistant()
-                                                                  .createNewFrame(probNet);
-            networkPanel.setModified(false);
-            networkPanel.getMainPanel().getMainPanelMenuAssistant().updateOptionsNetworkModified(false, false);
+
             this.setVisible(false);
         } catch (OutOfMemoryError e1) {
             throw new UnreachableException(new NotEnoughMemoryException(e1));
