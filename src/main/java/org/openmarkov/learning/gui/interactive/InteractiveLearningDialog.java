@@ -25,7 +25,7 @@ import org.openmarkov.core.action.base.PNEditListener;
 import org.openmarkov.core.exception.*;
 import org.openmarkov.core.localize.StringDatabase;
 import org.openmarkov.core.model.network.type.BayesianNetworkType;
-import org.openmarkov.gui.window.edition.NetworkPanel;
+import org.openmarkov.gui.window.edition.networkEditorPanel.NetworkEditorPanel;
 import org.openmarkov.learning.core.LearningManager;
 import org.openmarkov.learning.core.util.LearningEditProposal;
 import org.openmarkov.learning.gui.interactive.EditProposalTable.EditSelectionListener;
@@ -79,7 +79,7 @@ public class InteractiveLearningDialog extends JDialog
     /**
      * Creates new form InteractiveLearningGUI
      */
-    public InteractiveLearningDialog(JFrame parent, boolean modal, LearningManager learningManager, NetworkPanel networkPanel) {
+    public InteractiveLearningDialog(JFrame parent, boolean modal, LearningManager learningManager, NetworkEditorPanel networkPanel) {
         super(parent, modal);
         this.learningManager = learningManager;
         this.learningManager.getLearnedNet().getPNESupport().setWithUndo(true);

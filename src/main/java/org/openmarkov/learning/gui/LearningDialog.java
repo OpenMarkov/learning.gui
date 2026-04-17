@@ -29,7 +29,7 @@ import org.openmarkov.gui.exception.CorruptNetworkFile;
 import org.openmarkov.gui.exception.NotEnoughMemoryException;
 import org.openmarkov.gui.loader.element.OpenMarkovLogoIcon;
 import org.openmarkov.gui.window.MainGUI;
-import org.openmarkov.gui.window.edition.NetworkPanel;
+import org.openmarkov.gui.window.edition.networkEditorPanel.NetworkEditorPanel;
 import org.openmarkov.java.function.PriorityComparator;
 import org.openmarkov.learning.algorithm.naivebayes.NaiveBayesAlgorithm;
 import org.openmarkov.learning.algorithm.nbderived.fanb.ForestAugmentedNBAlgorithm;
@@ -169,7 +169,7 @@ public class LearningDialog extends JDialog {
 
         modelNetTabPanel.fromOpenMarkovRadioButton.setEnabled(MainGUI.INSTANCE.mainPanel.
                                                      getMainPanelListenerAssistant().
-                                                     getCurrentNetworkPanel() != null);
+                                                     getCurrentNetworkEditorPanel() != null);
 
         generalTabbedPane.addTab(stringDatabase.getString("Learning.ModelNet"), modelNetTabPanel);
 
@@ -834,7 +834,7 @@ public class LearningDialog extends JDialog {
             int dotIndex = databaseName.lastIndexOf('.');
             String baseName = dotIndex >= 0 ? databaseName.substring(0, dotIndex) : databaseName;
             probNet.setName(baseName + stringDatabase.getString("Learning.NetSuffix"));
-            NetworkPanel networkPanel = MainGUI.INSTANCE.mainPanel.getMainPanelListenerAssistant()
+            NetworkEditorPanel networkPanel = MainGUI.INSTANCE.mainPanel.getMainPanelListenerAssistant()
                                                                   .createNewFrame(probNet);
             networkPanel.setModified(false);
             networkPanel.getMainPanel().getMainPanelMenuAssistant().updateOptionsNetworkModified(false, false);
@@ -947,7 +947,7 @@ public class LearningDialog extends JDialog {
             ActionEvent evt) {//GEN-FIRST:event_fromOpenMarkovRadioButtonActionPerformed
         modelNet = MainGUI.INSTANCE.mainPanel.
                 getMainPanelListenerAssistant().
-                getCurrentNetworkPanel().getProbNet();
+                getCurrentNetworkEditorPanel().getProbNet();
         modelNetTabPanel.modelNetTextPane.setText(null);
         modelNetTabPanel.loadModelNetButton.setEnabled(false);
         modelNetSelected();
