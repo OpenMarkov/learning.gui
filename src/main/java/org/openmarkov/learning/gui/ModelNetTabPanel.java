@@ -59,7 +59,7 @@ class ModelNetTabPanel extends JPanel {
         jLabel2.setText(stringDatabase.getString("Learning.ModelNet") + ":");
 
         loadModelNetButton.setText(stringDatabase.getString("Learning.Open"));
-        loadModelNetButton.setMnemonic(KeyEvent.VK_O);
+        loadModelNetButton.setMnemonic(KeyEvent.VK_N);
         loadModelNetButton.setEnabled(false);
 
         org.jdesktop.layout.GroupLayout jPanel2Layout = new org.jdesktop.layout.GroupLayout(jPanel2);

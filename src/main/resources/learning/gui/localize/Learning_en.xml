@@ -106,6 +106,8 @@
         <HillClimbing>
             <Metric value="Metric"/>
             <Title value="Hillclimbing algorithm: Options"/>
+            <MaxNumParents value="Maximum number of parents"/>
+            <MaxNumParents.Tooltip value="Maximum number of parents allowed for any node (0 = unlimited)"/>
         </HillClimbing>
         <SaveDatabase value="Save dataset"/>
         <Alpha value="Alpha parameter (Laplace-like correction)"/>

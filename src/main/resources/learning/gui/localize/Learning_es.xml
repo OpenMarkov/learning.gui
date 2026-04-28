@@ -106,6 +106,8 @@
         <HillClimbing>
             <Metric value="Métrica"/>
             <Title value="Algoritmo del gradiente: Opciones"/>
+            <MaxNumParents value="Número máximo de padres"/>
+            <MaxNumParents.Tooltip value="Número máximo de padres permitido por nodo (0 = sin límite)"/>
         </HillClimbing>
         <SaveDatabase value="Guardar base de datos"/>
         <Alpha value="Parámetro alpha"/>

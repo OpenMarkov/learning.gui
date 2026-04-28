@@ -38,6 +38,7 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.util.ArrayList;
@@ -135,6 +136,7 @@ public class InteractiveLearningDialog extends JDialog
         });
         
         btnEdit.setText(stringDatabase.getString("Learning.Interactive.ApplyEdit"));
+        btnEdit.setMnemonic(KeyEvent.VK_A);
         btnEdit.addActionListener(evt -> {
             try {
                 btnEditActionPerformed(evt);
@@ -146,6 +148,7 @@ public class InteractiveLearningDialog extends JDialog
         });
         
         btnUndo.setText(stringDatabase.getString("Learning.Interactive.Undo"));
+        btnUndo.setMnemonic(KeyEvent.VK_D);
         btnUndo.setEnabled(false);
         btnUndo.addActionListener(new ActionListener() {
             @Override public void actionPerformed(ActionEvent evt) {
@@ -175,6 +178,7 @@ public class InteractiveLearningDialog extends JDialog
         jScrollPane1.setViewportView(jTable1);
         
         btnRedo.setText(stringDatabase.getString("Learning.Interactive.Redo"));
+        btnRedo.setMnemonic(KeyEvent.VK_R);
         btnRedo.setEnabled(false);
         btnRedo.addActionListener(new ActionListener() {
             @Override public void actionPerformed(ActionEvent evt) {
@@ -183,6 +187,7 @@ public class InteractiveLearningDialog extends JDialog
         });
         
         btnBlockEdit.setText(stringDatabase.getString("Learning.Interactive.BlockEdit"));
+        btnBlockEdit.setMnemonic(KeyEvent.VK_B);
         btnBlockEdit.addActionListener(new ActionListener() {
             @Override public void actionPerformed(ActionEvent evt) {
                 btnBlockEditActionPerformed(evt);
@@ -190,6 +195,7 @@ public class InteractiveLearningDialog extends JDialog
         });
         
         btnShowBlocked.setText(stringDatabase.getString("Learning.Interactive.ShowBlocked"));
+        btnShowBlocked.setMnemonic(KeyEvent.VK_M);
         btnShowBlocked.addActionListener(new ActionListener() {
             @Override public void actionPerformed(ActionEvent evt) {
                 btnShowBlockedActionPerformed(evt);
@@ -200,6 +206,7 @@ public class InteractiveLearningDialog extends JDialog
         lblScore.setVisible(false);
         
         btnRun.setText(stringDatabase.getString("Learning.Interactive.Run"));
+        btnRun.setMnemonic(KeyEvent.VK_E);
         btnRun.addActionListener(evt -> {
             try {
                 btnRunActionPerformed(evt);
@@ -212,6 +219,7 @@ public class InteractiveLearningDialog extends JDialog
         btnRun.setToolTipText(stringDatabase.getString("Learning.Interactive.Run.ToolTip"));
         
         btnNextPhase.setText(stringDatabase.getString("Learning.Interactive.NextPhase"));
+        btnNextPhase.setMnemonic(KeyEvent.VK_S);
         btnNextPhase.setToolTipText("");
         btnNextPhase.addActionListener(new ActionListener() {
             @Override public void actionPerformed(ActionEvent evt) {

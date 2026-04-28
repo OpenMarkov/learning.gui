@@ -54,6 +54,8 @@ import javax.swing.event.ChangeEvent;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.File;
 import java.io.IOException;
 import java.util.*;
@@ -81,6 +83,14 @@ public class LearningDialog extends JDialog {
     private AlgorithmParametersDialog optionsGUI;
     private Class<? extends LearningAlgorithm> selectedAlgorithm;
     private String selectedClassVariable;
+
+    /**
+     * Directories last used by the database / model-net file choosers. Static so
+     * that they persist across {@code LearningDialog} instances within a single
+     * program run (no on-disk persistence).
+     */
+    private static File lastDatabaseDirectory;
+    private static File lastModelNetDirectory;
 
     private final StringDatabase stringDatabase = StringDatabase.getUniqueInstance();
     private final JRadioButton allVariablesRadioButton;
@@ -121,6 +131,12 @@ public class LearningDialog extends JDialog {
 
         databaseFileChooser = new DBReaderOMFileChooser(true); // COMMON_DB_READER_CHOOSER;
         modelNetFileChooser = new NetworkOMFileChooser(); // COMMON_NETWORK_FILE_CHOOSER;
+        if (lastDatabaseDirectory != null) {
+            databaseFileChooser.setCurrentDirectory(lastDatabaseDirectory);
+        }
+        if (lastModelNetDirectory != null) {
+            modelNetFileChooser.setCurrentDirectory(lastModelNetDirectory);
+        }
         generalTabbedPane = new JTabbedPane();
 
         // --- Build GeneralTabPanel ---
@@ -580,6 +596,15 @@ public class LearningDialog extends JDialog {
         resetCaseDatabaseFile();
         pack();
         setMinimumSize(new Dimension(620, 522));
+
+        // Initial focus on the "Open" button so the user can pick a database
+        // immediately by pressing Enter or Space.
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowOpened(WindowEvent e) {
+                generalTabPanel.loadCaseFileButton.requestFocusInWindow();
+            }
+        });
         /*
         if (databasePath != null) {
             try {
@@ -623,6 +648,7 @@ public class LearningDialog extends JDialog {
         }
         databasePath = databaseFileChooser.getSelectedFile().getAbsolutePath();
         databaseName = databaseFileChooser.getSelectedFile().getName();
+        lastDatabaseDirectory = databaseFileChooser.getCurrentDirectory();
         generalTabPanel.caseFileTextPane.setText(databaseName);
         try {
             loadCaseFile(databaseFileChooser.getSelectedFile());
@@ -734,6 +760,7 @@ public class LearningDialog extends JDialog {
         if (modelNetFileChooser.showOpenDialog(this.parent) != JFileChooser.APPROVE_OPTION) {
             return null;
         }
+        lastModelNetDirectory = modelNetFileChooser.getCurrentDirectory();
         return modelNetFileChooser.getSelectedFile();
     }
 

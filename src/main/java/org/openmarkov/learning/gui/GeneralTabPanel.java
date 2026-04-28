@@ -115,7 +115,7 @@ class GeneralTabPanel extends JPanel {
                 jPanel6Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING).add(0, 0, Short.MAX_VALUE));
 
         optionsTextArea.setColumns(20);
-        optionsTextArea.setRows(3);
+        optionsTextArea.setRows(4);
         jScrollPane1.setViewportView(optionsTextArea);
 
         optionsButton.setText(stringDatabase.getString("Learning.Options"));
