@@ -24,8 +24,10 @@ import org.openmarkov.core.localize.StringDatabase;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.VariableType;
+import org.openmarkov.gui.action.AutoArrangeEdit;
 import org.openmarkov.gui.dialog.io.*;
 import org.openmarkov.gui.exception.CorruptNetworkFile;
+import org.openmarkov.gui.layout.bayesian.StressLayout;
 import org.openmarkov.gui.exception.NotEnoughMemoryException;
 import org.openmarkov.gui.loader.element.OpenMarkovLogoIcon;
 import org.openmarkov.gui.window.MainGUI;
@@ -872,7 +874,12 @@ public class LearningDialog extends JDialog {
                 System.out.print(stringDatabase.getString("Learning.LearningFinished") +
                         LearningController.formatElapsedTime(elapsedTimeMillis) + "\n");
                 if (modelNetUse == null || !modelNetUse.isUseModelNet()) {
-                    LearningController.placeNodesInCircle(learningManager.getLearnedNet(), selectedClassVariable);
+                    ProbNet learnedNet = learningManager.getLearnedNet();
+                    var positions = new StressLayout().compute(learnedNet);
+                    if (!positions.isEmpty()) {
+                        new AutoArrangeEdit(learnedNet, positions).executeEdit();
+                        networkPanel.repaint();
+                    }
                 }
             } else {
                 // INTERACTIVE LEARNING
@@ -894,7 +901,8 @@ public class LearningDialog extends JDialog {
             this.setVisible(false);
         } catch (OutOfMemoryError e1) {
             throw new UnreachableException(new NotEnoughMemoryException(e1));
-        } catch (UnobservedVariablesException | EmptyModelNetException | CannotNormalizePotentialException e) {
+        } catch (UnobservedVariablesException | EmptyModelNetException | CannotNormalizePotentialException
+                 | DoEditException e) {
             throw new UnreachableException(e);
         }
     }// GEN-LAST:event_learnButtonActionPerformed
