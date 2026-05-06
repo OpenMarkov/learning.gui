@@ -865,9 +865,7 @@ public class LearningDialog extends JDialog {
             probNet.setName(baseName + stringDatabase.getString("Learning.NetSuffix"));
             NetworkEditorPanel networkPanel = MainGUI.INSTANCE.mainPanel.getMainPanelListenerAssistant()
                                                                   .createNewFrame(probNet);
-            networkPanel.setModified(false);
             networkPanel.getMainPanel().getMainPanelMenuAssistant().updateOptionsNetworkModified(false, false);
-            
             if (generalTabPanel.automaticLearningRadioButton.isSelected()) {
                 learningManager.learn();
                 long elapsedTimeMillis = System.currentTimeMillis() - start;
