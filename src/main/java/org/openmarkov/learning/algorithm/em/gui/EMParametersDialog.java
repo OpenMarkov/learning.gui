@@ -7,7 +7,7 @@
 
 package org.openmarkov.learning.algorithm.em.gui;
 
-import org.openmarkov.core.io.database.CaseDatabase;
+import org.openmarkov.core.model.database.CaseDatabase;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.learning.algorithm.em.EMAlgorithm;
 import org.openmarkov.learning.core.algorithm.LearningAlgorithm;

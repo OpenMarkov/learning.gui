@@ -1,6 +1,6 @@
 package org.openmarkov.learning.algorithm.nbderived.spnb.gui;
 
-import org.openmarkov.core.io.database.CaseDatabase;
+import org.openmarkov.core.model.database.CaseDatabase;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.learning.algorithm.nbderived.spnb.SuperParentNBAlgorithm;
 import org.openmarkov.learning.metric.annotation.MetricManager;

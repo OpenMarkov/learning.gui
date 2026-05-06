@@ -8,7 +8,7 @@
 package org.openmarkov.learning.algorithm.pc.gui;
 
 import org.openmarkov.core.exception.InvalidArgumentException;
-import org.openmarkov.core.io.database.CaseDatabase;
+import org.openmarkov.core.model.database.CaseDatabase;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.learning.algorithm.pc.PCAlgorithm;
 import org.openmarkov.learning.algorithm.pc.independencetester.ANMCausalDirectionTester;

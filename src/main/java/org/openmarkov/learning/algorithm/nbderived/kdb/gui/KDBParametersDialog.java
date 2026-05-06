@@ -1,7 +1,7 @@
 package org.openmarkov.learning.algorithm.nbderived.kdb.gui;
 
 import org.openmarkov.core.exception.InvalidArgumentException;
-import org.openmarkov.core.io.database.CaseDatabase;
+import org.openmarkov.core.model.database.CaseDatabase;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.learning.algorithm.nbderived.kdb.KDBAlgorithm;
 import org.openmarkov.learning.algorithm.nbderived.common.util.CommonUtils;

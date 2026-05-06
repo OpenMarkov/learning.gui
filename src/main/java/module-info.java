@@ -11,6 +11,7 @@ open module org.openmarkov.learning.gui {
     requires java.desktop;
     requires org.openmarkov.annotation_processing;
     requires org.apache.poi.poi;
+    requires org.openmarkov.io;
     
     exports org.openmarkov.learning.gui;
 	exports org.openmarkov.learning.gui.localize;

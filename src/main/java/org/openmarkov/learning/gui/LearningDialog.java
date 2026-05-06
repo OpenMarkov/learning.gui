@@ -15,7 +15,7 @@ package org.openmarkov.learning.gui;
 
 import org.apache.commons.io.FilenameUtils;
 import org.openmarkov.core.exception.*;
-import org.openmarkov.core.io.database.CaseDatabase;
+import org.openmarkov.core.model.database.CaseDatabase;
 import org.openmarkov.core.io.database.CaseDatabaseReader;
 import org.openmarkov.core.io.database.plugin.CaseDatabaseManager;
 import org.openmarkov.core.io.exception.NoWriterForExtensionException;
@@ -748,7 +748,7 @@ public class LearningDialog extends JDialog {
             throw new UnrecoverableException(new FormatNotSupportedException(FilenameUtils.getExtension(filePath), LearningDialog.ALLOWED_NET_FORMATS));
         }
         modelNetTabPanel.modelNetTextPane.setText(fileName);
-        modelNet = NetsIO.openNetworkFile(filePath).getProbNet();
+        modelNet = NetsIO.openNetworkFile(filePath).probNetInfo().getProbNet();
         modelNetSelected();
     }//GEN-LAST:event_loadModelNetButtonActionPerformed
 
