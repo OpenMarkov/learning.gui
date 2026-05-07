@@ -748,7 +748,7 @@ public class LearningDialog extends JDialog {
             throw new UnrecoverableException(new FormatNotSupportedException(FilenameUtils.getExtension(filePath), LearningDialog.ALLOWED_NET_FORMATS));
         }
         modelNetTabPanel.modelNetTextPane.setText(fileName);
-        modelNet = NetsIO.openNetworkFile(filePath).probNetInfo().getProbNet();
+        modelNet = NetsIO.openNetworkFile(filePath).probNet();
         modelNetSelected();
     }//GEN-LAST:event_loadModelNetButtonActionPerformed
 
